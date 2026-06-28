@@ -1,0 +1,269 @@
+.signUp-terms {
+    display: flex;
+    flex-direction: column;
+    min-height: 146.7vw;
+    gap: 5.3vw;
+
+    .terms-loading,
+    .terms-error {
+        font-family: 'Pretendard';
+        font-size: 4vw;
+        color: var(--color-gray-650);
+        margin: 4vw 0;
+    }
+
+    .terms-error {
+        color: var(--color-red-dark);
+    }
+
+    .terms-title {
+        margin: 2.7vw 0;
+
+        .title-text {
+            font-family: 'Pretendard';
+            font-weight: 700;
+            font-size: 5.9vw;
+            color: var(--color-gray-750);
+
+            .text-highlight {
+                color: var(--color-primary);
+            }
+        }
+    }
+
+    .terms-contents {
+        width: 100%;
+        padding: 1.1vw;
+
+        .contents-allAgree {
+            display: flex;
+            align-items: center;
+            height: 14.4vw;
+            background-color: var(--color-gray-100);
+            border-radius: 4.3vw;
+            padding: 3.2vw;
+            cursor: pointer;
+
+            .allAgree-check {
+                width: 6.4vw;
+                height: 6.4vw;
+            }
+
+            .allAgree-text {
+                margin: 0 4.3vw;
+                font-family: 'Pretendard';
+                font-weight: 700;
+                font-size: 4.3vw;
+                color: var(--color-gray-650);
+
+                &.active {
+                    color: var(--color-primary);
+                }
+            }
+        }
+
+        .contents-list {
+            margin-top: 4.3vw;
+
+            .list-item {
+                margin-left: 3.2vw;
+                min-height: 8.5vw;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                align-content: flex-start;
+                justify-content: space-between;
+                cursor: pointer;
+                -webkit-user-select: none;
+                user-select: none;
+
+                .item-left {
+                    display: flex;
+                    align-items: center;
+
+                    .item-check {
+                        width: 6.4vw;
+                        height: 6.4vw;
+
+                        .check-image {
+                            width: 6.4vw;
+                            height: 6.4vw;
+                        }
+                    }
+
+                    .item-text {
+                        margin-left: 4.3vw;
+                        font-family: 'Pretendard';
+                        font-weight: 400;
+                        font-size: 3.7vw;
+                        color: var(--color-gray-400);
+
+                        .text-highlight {
+                            font-weight: 600;
+                        }
+
+                        .text-highlight.optional {
+                            font-weight: 400;
+                        }
+
+                        &.active {
+                            color: var(--color-gray-600);
+                        }
+                    }
+                }
+
+                .item-arrow {
+                    width: 5.3vw;
+                    height: 5.3vw;
+                    flex-shrink: 0;
+                    cursor: pointer;
+
+                    .arrow-image {
+                        width: 5.3vw;
+                        height: 5.3vw;
+                    }
+
+                    &.expanded .arrow-image {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                .item-detail {
+                    width: 100%;
+                    flex: 1 1 100%;
+                    padding: 2.7vw 0 2.7vw 10.7vw;
+                    border-top: 1px solid var(--color-gray-210);
+                    margin-top: 2.1vw;
+                }
+
+                .item-detail-content {
+                    font-family: 'Pretendard';
+                    font-size: 3.2vw;
+                    color: var(--color-gray-650);
+                    line-height: 1.5;
+                    white-space: pre-wrap;
+                    max-height: 40vw;
+                    overflow-y: auto;
+                }
+            }
+        }
+    }
+
+    .term-button {
+        width: 100%;
+        height: 14.4vw;
+        border: none;
+        border-radius: 4.3vw;
+        background-color: var(--color-primary-light);
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.8vw;
+        color: var(--color-white);
+        margin-top: auto;
+        margin-bottom: 2.7vw;
+        cursor: not-allowed;
+
+        &.active {
+            background-color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        &.active:active {
+            background-color: var(--color-primary-hover);
+        }
+    }
+}
+
+/* 태블릿 이상 (768px~) */
+@media screen and (min-width: 690px) {
+    .signUp-terms {
+        min-height: 550px;
+        gap: 20px;
+
+        .terms-title {
+            margin: 10px 0;
+
+            .title-text {
+                font-size: 22px;
+            }
+        }
+
+        .terms-contents {
+            padding: 4px;
+
+            .contents-allAgree {
+                height: 54px;
+                border-radius: 16px;
+                padding: 12px;
+
+                .allAgree-check {
+                    width: 24px;
+                    height: 24px;
+                }
+
+                .allAgree-text {
+                    margin: 0 16px;
+                    font-size: 16px;
+                }
+            }
+
+            .contents-list {
+                margin-top: 16px;
+
+                .list-item {
+                    margin-left: 12px;
+                    min-height: 32px;
+
+                    .item-left {
+                        .item-check {
+                            width: 24px;
+                            height: 24px;
+
+                            .check-image {
+                                width: 24px;
+                                height: 24px;
+                            }
+                        }
+
+                        .item-text {
+                            margin-left: 16px;
+                            font-size: 14px;
+                        }
+                    }
+
+                    .item-arrow {
+                        width: 20px;
+                        height: 20px;
+
+                        .arrow-image {
+                            width: 20px;
+                            height: 20px;
+                        }
+
+                        &.expanded .arrow-image {
+                            transform: rotate(180deg);
+                        }
+                    }
+
+                    .item-detail {
+                        padding: 10px 0 10px 40px;
+                        margin-top: 8px;
+                    }
+
+                    .item-detail-content {
+                        font-size: 12px;
+                        max-height: 200px;
+                    }
+                }
+            }
+        }
+
+        .term-button {
+            height: 54px;
+            border-radius: 16px;
+            font-size: 18px;
+            margin-top: auto;
+            margin-bottom: 10px;
+        }
+    }
+}

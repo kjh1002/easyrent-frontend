@@ -1,0 +1,43 @@
+.myDetail{
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background-color: var(--color-white);
+
+  .myDetail-content{
+    width: 100%;
+    padding: 15.2vw 4.3vw 13.4vw 4.3vw;
+    background-color: var(--color-gray-100);
+
+    .content-profile{
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 5.3vw 0;
+      .profile-image{
+        width: 19.5vw;
+        height: 19.5vw;
+        border-radius: 16vw;
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .myDetail {
+    padding-bottom: 40px;
+
+    .myDetail-content{
+      padding: 57px 16px 50px 16px;
+      .content-profile{
+        padding: 20px 0;
+        .profile-image{
+          width: 73px;
+          height: 73px;
+          border-radius: 60px;
+        }
+      }
+    }
+  }
+}

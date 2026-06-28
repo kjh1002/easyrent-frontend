@@ -1,0 +1,189 @@
+.recordsListMoneyCalc {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--color-gray-100);
+  display: flex;
+  flex-direction: column;
+  animation: recordsFadeIn 0.4s ease forwards;
+
+  /* 헤더와 본문 구분 — HeaderSimple 기본에 하단 보더만 덧붙임. 타이틀은 SemiBold→Medium */
+  .recordsListMoneyCalc-header {
+    border-bottom: 1px solid var(--overlay-black-06);
+
+    .title-text {
+      font-weight: 500;
+    }
+  }
+
+  .recordsListMoneyCalc-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 19.4vw 4.3vw 8.5vw 4.3vw;
+  }
+
+  .records-empty {
+    text-align: center;
+    padding: 16vw 0;
+    font-family: 'Pretendard';
+    font-weight: 500;
+    font-size: 3.7vw;
+    color: var(--color-gray-600);
+  }
+
+  /* ============ 기록 리스트 ============ */
+  .records-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1vw;
+  }
+
+  /* 카드: 흰 배경 + 둥근 모서리 + 옅은 보더 */
+  .records-item {
+    background-color: var(--color-white);
+    border: 1px solid var(--overlay-black-10);
+    border-radius: 4.3vw;
+    padding: 5.3vw 4.3vw 6vw 4.3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 4.3vw;
+  }
+
+  /* 날짜 + 삭제 칩 + 하단 구분선 */
+  .item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2.1vw;
+    border-bottom: 1px solid var(--overlay-black-06);
+
+    .item-date {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.5vw;
+      color: var(--color-gray-750);
+      letter-spacing: -0.04em;
+    }
+
+    /* 삭제: pill 칩 버튼. 기본은 회색, hover/active/focus 시 빨강 (피그마 동일) */
+    .item-delete {
+      flex-shrink: 0;
+      height: 6.4vw;
+      padding: 0 2.7vw;
+      border: none;
+      outline: none;
+      border-radius: 8vw;
+      background-color: var(--color-gray-100);
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.2vw;
+      color: var(--color-gray-800);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* 메트릭 3행 */
+  .item-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+  }
+
+  .metrics-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .metrics-label {
+      font-family: 'Pretendard';
+      font-weight: 400;
+      font-size: 4.3vw;
+      color: var(--color-gray-650);
+      letter-spacing: -0.04em;
+    }
+
+    .metrics-value {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.3vw;
+      color: var(--color-gray-650);
+      letter-spacing: -0.04em;
+    }
+
+    /* 마지막 줄(실제 가용 금액)은 파란색만. weight 는 다른 행과 동일 */
+    &.metrics-row--highlight {
+      .metrics-label,
+      .metrics-value {
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+@keyframes recordsFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 호버/액티브/포커스: 일부 환경에서 native CSS nesting `&:hover` 가 파싱 실패할 수 있어 flat 셀렉터로 분리 */
+.recordsListMoneyCalc .item-head .item-delete:hover,
+.recordsListMoneyCalc .item-head .item-delete:active,
+.recordsListMoneyCalc .item-head .item-delete:focus-visible {
+  background-color: var(--color-error);
+  color: var(--color-white);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .recordsListMoneyCalc {
+    .recordsListMoneyCalc-scroll {
+      padding: 73px 16px 32px 16px;
+    }
+
+    .records-empty {
+      padding: 60px 0;
+      font-size: 14px;
+    }
+
+    .records-list {
+      gap: 8px;
+    }
+
+    .records-item {
+      border-radius: 16px;
+      padding: 20px 16px 23px 16px;
+      gap: 16px;
+    }
+
+    .item-head {
+      padding-bottom: 8px;
+
+      .item-date {
+        font-size: 17px;
+      }
+
+      .item-delete {
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 30px;
+        font-size: 12px;
+      }
+    }
+
+    .item-metrics {
+      gap: 12px;
+    }
+
+    .metrics-row {
+      .metrics-label,
+      .metrics-value {
+        font-size: 16px;
+      }
+    }
+  }
+}

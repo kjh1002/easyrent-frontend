@@ -1,0 +1,23 @@
+.myEdit {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background-color: var(--color-white);
+
+  .myEdit-content {
+    width: 100%;
+    padding: 15.2vw 4.3vw 13.4vw 4.3vw;
+    background-color: var(--color-gray-100);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .myEdit {
+    padding-bottom: 40px;
+
+    .myEdit-content {
+      padding: 57px 16px 50px 16px;
+    }
+  }
+}

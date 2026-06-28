@@ -1,0 +1,102 @@
+.counsel-buttonCounsel {
+  width: 100%;
+  padding: 5.3vw 4.3vw 5.9vw 4.3vw;
+
+  .buttonCounsel-text {
+    .text-title {
+      height: 8vw;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .text-description {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.2vw;
+      color: var(--color-gray-650);
+    }
+  }
+
+  .buttonCounsel-buttonList {
+    display: flex;
+    justify-content: space-between;
+    gap: 2.4vw;
+    margin-top: 5.3vw;
+
+    .buttonList-button {
+      width: 100%;
+      height: 21.9vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.1vw;
+      border-radius: 4.3vw;
+      background-color: var(--color-gray-50);
+
+      .button-icon {
+        width: 7.5vw;
+        height: 7.5vw;
+      }
+
+      .button-text {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.2vw;
+        color: var(--color-gray-700);
+      }
+
+      &.phone:active {
+        background-color: var(--color-primary-lighter);
+      }
+
+      &.email:active {
+        background-color: var(--color-success-bg);
+      }
+
+      &.kakao:active {
+        background-color: var(--color-warning-pale);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .counsel-buttonCounsel {
+    padding: 20px 16px 22px 16px;
+
+    .buttonCounsel-text {
+      .text-title {
+        height: 30px;
+        font-size: 16px;
+      }
+
+      .text-description {
+        font-size: 12px;
+      }
+    }
+
+    .buttonCounsel-buttonList {
+      gap: 9px;
+      margin-top: 20px;
+
+      .buttonList-button {
+        height: 82px;
+        gap: 8px;
+        border-radius: 16px;
+
+        .button-icon {
+          width: 28px;
+          height: 28px;
+        }
+
+        .button-text {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+.myDetail-noticeSection {
+  padding: 10.7vw 4.3vw 0 4.3vw;
+  background-color: var(--color-white);
+
+  .myDetail-noticeTitle {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-650);
+  }
+
+  .myDetail-noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 2.1vw;
+
+    .myDetail-notice {
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+
+      .myDetail-noticeIcon {
+        width: 3.2vw;
+        height: 3.2vw;
+      }
+
+      .myDetail-noticeText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-600);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .myDetail-noticeSection {
+    padding: 40px 16px 0 16px;
+
+    .myDetail-noticeTitle {
+      font-size: 14px;
+    }
+
+    .myDetail-noticeList {
+      gap: 6px;
+      margin-top: 8px;
+
+      .myDetail-notice {
+        gap: 2px;
+
+        .myDetail-noticeIcon {
+          width: 12px;
+          height: 12px;
+        }
+
+        .myDetail-noticeText {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

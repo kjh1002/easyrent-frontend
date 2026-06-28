@@ -1,0 +1,24 @@
+.coupon{
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: 15.2vw;
+  padding-bottom: 11.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 95%, var(--color-white) 100%);
+
+  .coupon-content{
+    width: 100%;
+    padding: 0 4.3vw;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .coupon {
+    padding-top: 57px;
+    padding-bottom: 40px;
+
+    .coupon-content{
+      padding: 0 16px;
+    }
+  }
+}

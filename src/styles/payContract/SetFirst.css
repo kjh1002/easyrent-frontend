@@ -1,0 +1,196 @@
+.payContract-setAmount {
+  margin: 5.3vw 4.3vw;
+
+  .setAmount-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-bottom: 16vw;
+
+    .text-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 5.3vw;
+      color: var(--color-primary);
+    }
+
+    .text-description {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.8vw;
+      color: var(--color-gray-750);
+    }
+  }
+
+  .setAmount-inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 13.9vw;
+
+    .inputGroup-input {
+      .input-title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 3.2vw;
+
+        .title-text {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.5vw;
+          color: var(--color-gray-700);
+        }
+
+        .title-select {
+          display: flex;
+          align-items: center;
+          gap: 1.1vw;
+
+          .select-text {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 4.3vw;
+            color: var(--color-gray-700);
+          }
+
+          .select-image {
+            width: 5.3vw;
+            height: 5.3vw;
+          }
+        }
+      }
+
+      .input-container {
+        width: 100%;
+        border-bottom: 0.5vw solid var(--color-gray-250);
+        margin-bottom: 2.1vw;
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          width: 100%;
+          border: none;
+          outline: none;
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.3vw;
+          color: var(--color-gray-600);
+          margin-bottom: 2.1vw;
+        }
+
+        .input-field::placeholder {
+          color: var(--color-gray-250);
+        }
+      }
+
+      .input-description {
+        width: 100%;
+        text-align: end;
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-600);
+      }
+
+      .input-managementFee.fade-in {
+        animation: setAmountFadeSlideIn 0.3s ease forwards;
+      }
+
+      .input-managementFee.fade-out {
+        animation: setAmountFadeSlideOut 0.3s ease forwards;
+      }
+    }
+  }
+}
+
+@keyframes setAmountFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes setAmountFadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payContract-setAmount {
+    margin: 20px 16px;
+
+    .setAmount-text {
+      gap: 4px;
+      margin-bottom: 60px;
+
+      .text-title {
+        font-size: 20px;
+      }
+
+      .text-description {
+        font-size: 18px;
+      }
+    }
+
+    .setAmount-inputGroup {
+      gap: 52px;
+
+      .inputGroup-input {
+        .input-title {
+          margin-bottom: 12px;
+
+          .title-text {
+            font-size: 17px;
+          }
+
+          .title-select {
+            gap: 4px;
+
+            .select-text {
+              font-size: 16px;
+            }
+
+            .select-image {
+              width: 20px;
+              height: 20px;
+            }
+          }
+        }
+
+        .input-container {
+          border-bottom: 2px solid var(--color-gray-250);
+          margin-bottom: 8px;
+
+          &.has-value {
+            border-bottom-color: var(--color-primary);
+          }
+
+          .input-field {
+            font-size: 16px;
+            margin-bottom: 8px;
+          }
+        }
+
+        .input-description {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

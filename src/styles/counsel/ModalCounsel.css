@@ -1,0 +1,172 @@
+.modal-counsel-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  animation: modalCounselFadeIn 0.2s ease-out;
+}
+
+@keyframes modalCounselFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCounselSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalCounselFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalCounselSlideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.modal-counsel-overlay.closing {
+  animation: modalCounselFadeOut 0.2s ease-out forwards;
+}
+
+.modal-counsel.closing {
+  animation: modalCounselSlideUp 0.2s ease-out forwards;
+}
+
+.modal-counsel {
+  animation: modalCounselSlideDown 0.3s ease-out;
+  width: 87.5vw;
+  height: 30.1vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.3vw;
+  background-color: var(--color-white);
+  border-radius: 4.3vw;
+
+  position: absolute;
+  top: calc(50vh - 30.1vw);
+
+  .modal-title {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-750);
+  }
+
+  .modal-button {
+    display: flex;
+    align-items: center;
+    gap: 1.6vw;
+
+    .modal-closeButton {
+      width: 38.7vw;
+      height: 10.7vw;
+      text-align: center;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      background-color: var(--color-gray-100);
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-500);
+    }
+
+    .modal-openButton {
+      width: 38.7vw;
+      height: 10.7vw;
+      text-align: center;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      background-color: var(--color-primary);
+
+      .openButton-text {
+        text-decoration: none;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-white);
+      }
+
+      &.email {
+        background-color: var(--color-success-alt);
+      }
+
+      &.kakao {
+        background-color: var(--color-warning-bright);
+
+        .openButton-text {
+          color: var(--color-brown);
+
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .modal-counsel {
+    width: 328px;
+    height: 113px;
+    gap: 16px;
+    border-radius: 16px;
+    top: calc(50vh - 113px);
+
+    .modal-title {
+      font-size: 14px;
+    }
+
+    .modal-button {
+      gap: 6px;
+
+      .modal-closeButton {
+        width: 145px;
+        height: 40px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+
+      .modal-openButton {
+        width: 145px;
+        height: 40px;
+        border-radius: 16px;
+
+        .openButton-text {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}

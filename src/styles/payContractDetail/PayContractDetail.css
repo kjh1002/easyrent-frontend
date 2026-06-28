@@ -1,0 +1,14 @@
+.payContractDetail {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 53.3vw;
+  background-color: var(--color-white);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payContractDetail {
+    padding-bottom: 200px;
+  }
+}

@@ -1,0 +1,257 @@
+.lottoRent {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 15.2vw 4.3vw 6.4vw 6.4vw;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+
+  .lottoRent-intro {
+    margin-top: 5.3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+
+    .intro-title {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 5.3vw;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .intro-description {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.4vw;
+      color: var(--color-gray-650);
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+  }
+
+  .lottoRent-hero {
+    margin-top: 8.5vw;
+    width: 100%;
+    height: 77.3vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .hero-image {
+      width: 77.3vw;
+      height: 77.3vw;
+      object-fit: contain;
+    }
+
+    .hero-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3.7vw;
+
+      .loading-sparkle {
+        width: 15.7vw;
+        height: 15.7vw;
+        animation: lottoRentSparklePulse 0.7s ease-in-out infinite;
+      }
+
+      .loading-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.7vw;
+        color: var(--color-primary);
+        letter-spacing: -0.04em;
+        /* MESSAGE_INTERVAL_MS(700ms) 와 동일한 한 사이클 페이드. key={messageIndex} 로 매번 재마운트되어 1회만 재생 */
+        animation: lottoRentTextFade 0.7s ease-in-out;
+      }
+    }
+  }
+
+  .lottoRent-button {
+    margin-top: 9.6vw;
+    width: 100%;
+    height: 12.8vw;
+    border: none;
+    outline: none;
+    border-radius: 4.3vw;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.1vw;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &.loading {
+      background-color: var(--color-primary-alt);
+      cursor: progress;
+    }
+
+    .button-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+
+      &.spinning {
+        animation: lottoRentSpin 0.8s linear infinite;
+      }
+    }
+
+    .button-text {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+    }
+  }
+
+  .lottoRent-disclaimer {
+    margin-top: 10.6vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1vw;
+
+    .disclaimer-heading {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-650);
+      letter-spacing: -0.04em;
+    }
+
+    .disclaimer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .disclaimer-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5vw;
+
+        .item-dot {
+          width: 3.2vw;
+          height: 3.2vw;
+          margin-top: 0.5vw;
+          flex-shrink: 0;
+        }
+
+        .item-text {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 2.9vw;
+          color: var(--color-gray-800);
+          letter-spacing: -0.04em;
+          line-height: 1.3;
+        }
+      }
+    }
+  }
+}
+
+@keyframes lottoRentSparklePulse {
+  0% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(0.96); }
+}
+
+@keyframes lottoRentTextFade {
+  0% { opacity: 0; transform: translateY(4px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes lottoRentSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .lottoRent {
+    width: 690px;
+    padding: 57px 16px 24px 24px;
+
+    .lottoRent-intro {
+      margin-top: 20px;
+      gap: 4px;
+
+      .intro-title {
+        font-size: 20px;
+      }
+
+      .intro-description {
+        font-size: 13px;
+      }
+    }
+
+    .lottoRent-hero {
+      margin-top: 32px;
+      height: 290px;
+
+      .hero-image {
+        width: 290px;
+        height: 290px;
+      }
+
+      .hero-loading {
+        gap: 14px;
+
+        .loading-sparkle {
+          width: 59px;
+          height: 59px;
+        }
+
+        .loading-text {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .lottoRent-button {
+      margin-top: 36px;
+      height: 48px;
+      border-radius: 16px;
+      gap: 8px;
+
+      .button-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .button-text {
+        font-size: 16px;
+      }
+    }
+
+    .lottoRent-disclaimer {
+      margin-top: 40px;
+      gap: 8px;
+
+      .disclaimer-heading {
+        font-size: 14px;
+      }
+
+      .disclaimer-list {
+        gap: 8px;
+
+        .disclaimer-item {
+          gap: 2px;
+
+          .item-dot {
+            width: 12px;
+            height: 12px;
+            margin-top: 2px;
+          }
+
+          .item-text {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+}

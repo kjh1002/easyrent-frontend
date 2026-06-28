@@ -1,0 +1,33 @@
+import React, { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import iconBack from '@img/signUp/iconBack.svg'
+
+import '../../styles/_common/HeaderSimple.css'
+
+
+export default function HeaderSimplePayDetail({ title, contractId, category }) {
+  const navigate = useNavigate()
+
+  const handleBack = () => {
+    navigate(-1)
+  }
+
+  const handleEdit = () => {
+    navigate(`/pay/contract/edit/${contractId}`, { state: { redirectPath: `/pay?tab=${category}` } })
+  }
+
+  return (
+    <header className='headerSimple'>
+      <button className='headerSimple-back' onClick={handleBack}>
+        <img className='back-image' src={iconBack} alt='뒤로가기' />
+      </button>
+      <div className='headerSimple-title'>
+        <span className='title-text'>{title}</span>
+      </div>
+      <button className='headerSimple-edit' onClick={handleEdit}>
+        수정
+      </button>
+    </header>
+  )
+}

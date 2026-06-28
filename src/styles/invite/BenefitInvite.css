@@ -1,0 +1,94 @@
+.invite-benefitInvite {
+  width: 100%;
+  height: 45.6vw;
+  background-color: var(--color-primary);
+  position: relative;
+  padding-top: 15.2vw;
+
+  .invite-bg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 45.6vw;
+  }
+
+  .invite-benefitContainer {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    height: 45.6vw;
+    padding: 7.5vw 8.5vw 11.2vw 8.5vw;
+
+    .invite-benefitTitle {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+    }
+
+    .invite-benefitList {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+      margin-top: 3.2vw;
+
+      .invite-benefitItem {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5vw;
+
+        .invite-benefitLabel {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.5vw;
+          color: var(--color-white);
+        }
+
+        .invite-benefitText {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 2.9vw;
+          color: var(--color-primary-pale);
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .invite-benefitInvite {
+    height: 171px;
+    padding-top: 57px;
+
+    .invite-bg {
+      height: 171px;
+    }
+
+    .invite-benefitContainer {
+      height: 171px;
+      padding: 28px 32px 42px 32px;
+
+      .invite-benefitTitle {
+        font-size: 16px;
+      }
+
+      .invite-benefitList {
+        gap: 8px;
+        margin-top: 12px;
+
+        .invite-benefitItem {
+          gap: 2px;
+
+          .invite-benefitLabel {
+            font-size: 13px;
+          }
+
+          .invite-benefitText {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+}

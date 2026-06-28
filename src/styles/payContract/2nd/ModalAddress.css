@@ -1,0 +1,290 @@
+@keyframes modalAddressBgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalAddressBgFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalAddressSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalAddressSlideDown {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.setSecond-modalBg {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  animation: modalAddressBgFadeIn 0.3s ease-out;
+
+  &.closing {
+    animation: modalAddressBgFadeOut 0.3s ease-out forwards;
+  }
+}
+
+.setSecond-modalAddress {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  bottom: 0;
+  left: calc(50% - 43.7vw);
+  width: 87.5vw;
+  border-radius: 4.3vw 4.3vw 0 0;
+  background-color: var(--color-white);
+  padding-bottom: 5.3vw;
+  z-index: 100;
+  animation: modalAddressSlideUp 0.3s ease-out;
+
+  &.closing {
+    animation: modalAddressSlideDown 0.3s ease-out forwards;
+  }
+
+  .modalAddress-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.2vw 4.3vw;
+    border-bottom: 0.13vw solid var(--color-gray-100);
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-close {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+
+  .modalAddress-search {
+    width: calc(100% - 8.5vw);
+    height: 10.7vw;
+    display: flex;
+    align-items: center;
+    padding: 0 4.3vw;
+    margin: 4.3vw;
+    background-color: var(--color-gray-100);
+    border-radius: 5.3vw;
+    gap: 1.1vw;
+
+    .search-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.3vw;
+      color: var(--color-gray-600);
+      background-color: transparent;
+      border: none;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--color-gray-400);
+    }
+  }
+
+  .modalAddress-result {
+    width: calc(100% - 8.5vw);
+    height: 102.4vw;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+
+    .result-init {
+      .init-title {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-500);
+        margin-top: 1.3vw;
+        margin-bottom: 4.3vw;
+      }
+
+      .init-example {
+        display: flex;
+        align-items: center;
+        gap: 3.2vw;
+        margin-bottom: 2.1vw;
+
+        .example-badge {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 20vw;
+          height: 7vw;
+          border-radius: 2.7vw;
+          background-color: var(--color-gray-100);
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.2vw;
+          color: var(--color-gray-500);
+        }
+
+        .example-text {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.2vw;
+          color: var(--color-gray-500);
+        }
+      }
+    }
+
+    .result-address {
+      width: 100%;
+      padding: 4.3vw 4.8vw;
+      border: 0.27vw solid var(--color-gray-250);
+      border-radius: 4.3vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      .address-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4vw;
+        color: var(--color-gray-700);
+        margin-bottom: 1.6vw;
+      }
+
+      .address-name {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-500);
+      }
+
+      &.active {
+        border-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .setSecond-modalAddress {
+    left: calc(50% - 334px);
+    width: 668px;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: 20px;
+
+    .modalAddress-header {
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--color-gray-100);
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .header-close {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .modalAddress-search {
+      width: calc(100% - 32px);
+      height: 40px;
+      padding: 0 16px;
+      margin: 16px;
+      border-radius: 20px;
+      gap: 4px;
+
+      .search-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .search-input {
+        font-size: 16px;
+      }
+    }
+
+    .modalAddress-result {
+      width: calc(100% - 32px);
+      height: 384px;
+      gap: 6px;
+
+      .result-init {
+        .init-title {
+          font-size: 13px;
+          margin-top: 5px;
+          margin-bottom: 16px;
+        }
+
+        .init-example {
+          gap: 12px;
+          margin-bottom: 8px;
+
+          .example-badge {
+            min-width: 75px;
+            height: 26px;
+            border-radius: 10px;
+            font-size: 12px;
+          }
+
+          .example-text {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .result-address {
+        padding: 16px 18px;
+        border: 1px solid var(--color-gray-250);
+        border-radius: 16px;
+
+        .address-title {
+          font-size: 15px;
+          margin-bottom: 6px;
+        }
+
+        .address-name {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

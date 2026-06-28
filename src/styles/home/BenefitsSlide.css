@@ -1,0 +1,170 @@
+.home-benefitsSlide {
+  padding-top: 2.1vw;
+  margin-bottom: 3.2vw;
+  overflow: hidden;
+
+  .benefits-header {
+    margin: 0 8.5vw 2.1vw 8.5vw;
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4vw;
+      color: var(--color-gray-750);
+    }
+  }
+
+  .benefits-slider {
+    width: 100%;
+    padding: 0 4.3vw;
+  }
+
+  .benefits-card.slide-out-left {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  .benefits-card.slide-out-right {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  .benefits-card.slide-in-right {
+    animation: benefitsSlideInRight 0.3s ease forwards;
+  }
+
+  .benefits-card.slide-in-left {
+    animation: benefitsSlideInLeft 0.3s ease forwards;
+  }
+
+  .benefits-card {
+    padding: 4.5vw 4.3vw;
+    border-radius: 4.3vw;
+    background-color: var(--color-white);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    .card-main {
+      display: flex;
+      align-items: center;
+      gap: 5.3vw;
+
+      .card-icon {
+        width: 9.9vw;
+        height: 9.9vw;
+      }
+
+      .card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1.3vw;
+
+        .text-title {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.5vw;
+          color: var(--color-gray-600);
+        }
+
+        .text-description {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.7vw;
+          color: var(--color-gray-700);
+        }
+      }
+    }
+
+    .card-tail {
+      .tail-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-400);
+
+        .highlight {
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+}
+
+
+@keyframes benefitsSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes benefitsSlideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .home-benefitsSlide {
+    padding-top: 8px;
+    margin-bottom: 12px;
+
+    .benefits-header {
+      margin: 0 32px 8px 32px;
+
+      .header-title {
+        font-size: 15px;
+      }
+    }
+
+    .benefits-slider {
+      padding: 0 16px;
+    }
+
+    .benefits-card {
+      padding: 17px 16px;
+      border-radius: 16px;
+
+      .card-main {
+        gap: 20px;
+
+        .card-icon {
+          width: 37px;
+          height: 37px;
+        }
+
+        .card-text {
+          gap: 5px;
+
+          .text-title {
+            font-size: 13px;
+          }
+
+          .text-description {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .card-tail {
+        .tail-text {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

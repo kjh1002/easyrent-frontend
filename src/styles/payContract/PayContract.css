@@ -1,0 +1,150 @@
+.payContract {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+
+  .payContract-header {
+    width: 100%;
+    background-color: var(--color-white);
+    position: fixed;
+    padding: 4.5vw 2.7vw;
+
+    .header-back {
+      height: 5.3vw;
+      width: 5.3vw;
+    }
+  }
+
+  .payContract-content{
+    padding-top: 16vw;
+    padding-bottom: 37.3vw;
+
+    &.slide-out-left{
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    &.slide-out-right{
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    &.slide-in-right{
+      animation: payContractSlideInRight 0.3s ease forwards;
+    }
+    &.slide-in-left{
+      animation: payContractSlideInLeft 0.3s ease forwards;
+    }
+  }
+
+  .payContract-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5.3vw 4.3vw 10.7vw 4.3vw;
+    gap: 5.3vw;
+    width: 100%;
+    background-color: var(--overlay-gray-100-50);
+    position: fixed;
+    bottom: 0;
+
+    .footer-indicator {
+      display: flex;
+      align-items: center;
+      justify-items: center;
+      gap: 1.6vw;
+
+      .indicator-circle {
+        width: 1.6vw;
+        height: 1.6vw;
+        border-radius: 100%;
+        background-color: var(--color-gray-400);
+
+        &.active {
+          background-color: var(--color-primary);
+        }
+      }
+    }
+
+    .footer-button {
+      width: 100%;
+      height: 12.8vw;
+      text-align: center;
+      border: none;
+      border-radius: 4.3vw;
+      outline: none;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+      background-color: var(--color-primary-light);
+
+      &.active {
+        background-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+@keyframes payContractSlideInRight{
+  from{
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to{
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes payContractSlideInLeft{
+  from{
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to{
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payContract {
+    .payContract-header {
+      padding: 17px 10px;
+
+      .header-back {
+        height: 20px;
+        width: 20px;
+      }
+    }
+
+    .payContract-content{
+      padding-top: 60px;
+      padding-bottom: 140px;
+    }
+
+    .payContract-footer {
+      width: 690px;
+      padding: 20px 16px 40px 16px;
+      gap: 20px;
+
+      .footer-indicator {
+        gap: 6px;
+
+        .indicator-circle {
+          width: 6px;
+          height: 6px;
+        }
+      }
+
+      .footer-button {
+        height: 48px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

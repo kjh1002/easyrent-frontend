@@ -1,0 +1,185 @@
+.coupon-couponList {
+  width: 100%;
+
+  .coupon-section {
+    width: 100%;
+    padding: 5.3vw 0;
+
+    .section-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-700);
+    }
+
+    .section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2vw;
+      margin-top: 2.1vw;
+
+      .list-container {
+        position: relative;
+        height: 26.1vw;
+
+        .list-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 26.1vw;
+        }
+
+        .list-card {
+          position: absolute;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          height: 26.1vw;
+          padding: 4.3vw;
+
+          .card-info {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .info-text {
+              display: flex;
+              flex-direction: column;
+              gap: 0.5vw;
+
+              .text-title {
+                font-family: 'Pretendard';
+                font-weight: 600;
+                font-size: 3.7vw;
+                color: var(--color-gray-700);
+              }
+
+              .text-description {
+                font-family: 'Pretendard';
+                font-weight: 500;
+                font-size: 3.2vw;
+                color: var(--color-gray-600);
+              }
+            }
+
+            .info-expiry {
+              font-family: 'Pretendard';
+              font-weight: 500;
+              font-size: 2.9vw;
+              color: var(--color-gray-650);
+            }
+          }
+
+          .card-discount {
+            width: 16.5vw;
+            height: 16.5vw;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+
+            .discount-value {
+              font-family: 'Pretendard';
+              font-weight: 600;
+              font-size: 4.3vw;
+              color: var(--color-white);
+            }
+          }
+        }
+      }
+    }
+
+    &.used {
+      .section-list {
+        .list-container {
+          .list-card {
+            .card-info {
+              .info-text {
+                .text-title {
+                  color: var(--color-gray-400);
+                }
+
+                .text-description {
+                  color: var(--color-gray-250);
+                }
+              }
+
+              .info-expiry {
+                color: var(--color-gray-400);
+              }
+            }
+
+            .card-discount {
+              background-color: var(--color-gray-400);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .coupon-couponList {
+    .coupon-section {
+      padding: 20px 0;
+
+      .section-title {
+        font-size: 14px;
+      }
+
+      .section-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+
+        .list-container {
+          width: calc(50% - 6px);
+          height: 98px;
+
+          .list-bg {
+            height: 98px;
+          }
+
+          .list-card {
+            height: 98px;
+            padding: 16px;
+
+            .card-info {
+              .info-text {
+                gap: 2px;
+
+                .text-title {
+                  font-size: 14px;
+                }
+
+                .text-description {
+                  font-size: 12px;
+                }
+              }
+
+              .info-expiry {
+                font-size: 11px;
+              }
+            }
+
+            .card-discount {
+              width: 62px;
+              height: 62px;
+
+              .discount-value {
+                font-size: 16px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

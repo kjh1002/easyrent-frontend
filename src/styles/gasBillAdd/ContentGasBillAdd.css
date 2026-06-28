@@ -1,0 +1,153 @@
+.gasBillAdd-content {
+  padding: 15.2vw 4.3vw 24vw 4.3vw;
+
+  .content-text {
+    margin: 5.3vw 0 16vw 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2vw;
+
+    .text-title {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 5.3vw;
+      color: var(--color-primary);
+    }
+
+    .text-description {
+      font-family: 'Pretendard';
+      font-weight: 400;
+      font-size: 3.7vw;
+      color: var(--color-gray-700);
+      white-space: pre-line;
+    }
+  }
+
+  .content-inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5.1vw;
+
+    .inputGroup-input {
+      .input-title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 3.2vw;
+
+        .title-text {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.5vw;
+          color: var(--color-gray-700);
+        }
+      }
+
+      .input-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        border-bottom: 0.5vw solid var(--color-gray-250);
+        margin-bottom: 2.1vw;
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          flex: 1;
+          border: none;
+          outline: none;
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.3vw;
+          color: var(--color-gray-800);
+          margin-bottom: 2.1vw;
+        }
+
+        .input-field::placeholder {
+          color: var(--color-gray-250);
+        }
+
+        .input-unit {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.3vw;
+          color: var(--color-gray-600);
+          margin-bottom: 2.1vw;
+
+          &.has-value{
+            color: var(--color-gray-800);
+          }
+        }
+      }
+
+      .input-description {
+        width: 100%;
+        text-align: end;
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-600);
+
+        &.has-value{
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .gasBillAdd-content {
+    padding: 57px 16px 60px 16px;
+
+    .content-text {
+      margin: 20px 0 60px 0;
+      gap: 7px;
+
+      .text-title {
+        font-size: 20px;
+      }
+
+      .text-description {
+        font-size: 14px;
+      }
+    }
+
+    .content-inputGroup {
+      gap: 20px;
+
+      .inputGroup-input {
+        .input-title {
+          margin-bottom: 12px;
+
+          .title-text {
+            font-size: 17px;
+          }
+        }
+
+        .input-container {
+          border-bottom: 2px solid var(--color-gray-250);
+          margin-bottom: 8px;
+
+          .input-field {
+            font-size: 16px;
+            margin-bottom: 8px;
+          }
+
+          .input-unit {
+            font-size: 16px;
+            margin-bottom: 8px;
+          }
+        }
+
+        .input-description {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

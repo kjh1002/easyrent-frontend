@@ -1,0 +1,157 @@
+.setThird-setLessorBank {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  .setLessorBank-select {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .select-text {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.5vw;
+      color: var(--color-gray-700);
+    }
+
+    .select-button {
+      width: 18.7vw;
+      height: 9.9vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-gray-100);
+      border: none;
+      outline: none;
+      border-radius: 2.7vw;
+
+      .button-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.7vw;
+        color: var(--color-gray-650);
+      }
+
+      .button-image {
+        width: auto;
+        height: 100%;
+        left: 0;
+      }
+
+      &.select {
+        background-color: transparent;
+        justify-content: flex-end;
+      }
+    }
+
+    .select-button:active {
+      background-color: var(--color-gray-500);
+
+      .button-text {
+        color: var(--color-white);
+      }
+    }
+  }
+
+  .setLessorBank-input {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+    animation: setLessorBankFadeSlideIn 0.3s ease forwards;
+
+    .input-title {
+      .title-text {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.5vw;
+        color: var(--color-gray-700);
+      }
+    }
+
+    .input-container {
+      width: 100%;
+      padding-bottom: 2.1vw;
+      border-bottom: 0.5vw solid var(--color-gray-250);
+
+      &.has-value {
+        border-bottom-color: var(--color-primary);
+      }
+
+      .input-field {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-gray-600);
+      }
+
+      .input-field::placeholder {
+        color: var(--color-gray-250);
+      }
+    }
+  }
+}
+
+@keyframes setLessorBankFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .setThird-setLessorBank {
+    .setLessorBank-select {
+      .select-text {
+        font-size: 17px;
+      }
+
+      .select-button {
+        width: 93px;
+        height: 37px;
+        border-radius: 10px;
+
+        .button-text {
+          font-size: 14px;
+        }
+
+        .button-image {
+          width: auto;
+          height: 100%;
+        }
+      }
+    }
+
+    .setLessorBank-input {
+      gap: 12px;
+
+      .input-title {
+        .title-text {
+          font-size: 17px;
+        }
+      }
+
+      .input-container {
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--color-gray-250);
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}

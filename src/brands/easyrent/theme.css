@@ -1,0 +1,28 @@
+/* 이지렌트(easyrent) 브랜드 색상 토큰 */
+:root {
+   /* ========================
+     Primary (Blue)
+     ======================== */
+   --color-primary: #3f33b7;
+   --color-primary-hover: #392ea5;
+   --color-primary-dark: #2f2689;
+   --color-primary-darker: #161240;
+   --color-primary-alt: #622ee6;
+   --color-primary-accent: #772eff;
+   --color-primary-light: #c3c0e9;
+   --color-primary-lighter: #ecebf8;
+   --color-primary-bg: #f8f3ff;
+   --color-primary-bg-alt: #f8f5ff;
+   --color-primary-pale: #c8c0ff;
+   --color-primary-tint: #e5d8ff;
+   --color-primary-eff6ff: #f3efff;
+
+   /* ========================
+     Primary overlays (브랜드 색 파생)
+     ======================== */
+   --overlay-primary-06: rgba(63, 51, 183, 0.06);
+   --overlay-primary-50: #3f33b780;
+   --overlay-primary-01: #3f33b702;
+   --overlay-primary-lighter-19: #f3ebff30;
+   --overlay-primary-eff6ff-19: #f5efff30;
+}

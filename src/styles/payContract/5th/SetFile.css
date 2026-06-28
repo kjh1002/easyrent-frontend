@@ -1,0 +1,74 @@
+.setFifth-setFile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vw;
+
+  .setFile-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .button-icon {
+      width: 8vw;
+      height: 8vw;
+    }
+  }
+
+  .setFile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+
+    .text-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.5vw;
+      color: var(--color-gray-700);
+    }
+
+    .text-desciption {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4vw;
+      color: var(--color-gray-650);
+    }
+  }
+
+  .setFile-fileList {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    min-height: 23.2vw;
+  }
+}
+
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .setFifth-setFile {
+    gap: 4px;
+
+    .setFile-content {
+      .button-icon {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    .setFile-text {
+      gap: 4px;
+
+      .text-title {
+        font-size: 17px;
+      }
+
+      .text-desciption {
+        font-size: 15px;
+      }
+    }
+
+    .setFile-fileList{
+      min-height: 87px;
+    }
+  }
+}

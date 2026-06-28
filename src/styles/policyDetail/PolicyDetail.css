@@ -1,0 +1,13 @@
+.policyDetail {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background-color: var(--color-white);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .policyDetail {
+    padding-bottom: 40px;
+  }
+}

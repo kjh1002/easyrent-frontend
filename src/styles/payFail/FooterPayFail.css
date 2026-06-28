@@ -1,0 +1,64 @@
+.payFail-noticeSection {
+  margin: 10.7vw 4.3vw 0 4.3vw;
+
+  .payFail-noticeTitle {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-650);
+  }
+
+  .payFail-noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 2.1vw;
+
+    .payFail-notice {
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+
+      .payFail-noticeIcon {
+        width: 3.2vw;
+        height: 3.2vw;
+      }
+
+      .payFail-noticeText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-600);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payFail-noticeSection {
+    margin: 40px 16px 0 16px;
+
+    .payFail-noticeTitle {
+      font-size: 14px;
+    }
+
+    .payFail-noticeList {
+      gap: 6px;
+      margin-top: 8px;
+
+      .payFail-notice {
+        gap: 2px;
+
+        .payFail-noticeIcon {
+          width: 12px;
+          height: 12px;
+        }
+
+        .payFail-noticeText {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

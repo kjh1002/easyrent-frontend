@@ -1,0 +1,57 @@
+.policy {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 95%, var(--color-white) 100%);
+
+  .policy-content {
+    width: 100%;
+    padding: 15.2vw 0 13.4vw 0;
+    background-color: var(--color-white);
+
+    .policy-banner {
+      width: 100%;
+      padding: 4.8vw 4.3vw;
+      background-color: var(--color-primary-lighter);
+
+      .banner-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-primary-dark);
+        margin-bottom: 0.5vw;
+      }
+
+      .banner-description {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.7vw;
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .policy {
+    padding-bottom: 40px;
+
+    .policy-content {
+      padding: 57px 0 50px 0;
+
+      .policy-banner {
+        padding: 18px 16px;
+
+        .banner-title {
+          font-size: 16px;
+          margin-bottom: 2px;
+        }
+
+        .banner-description {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}

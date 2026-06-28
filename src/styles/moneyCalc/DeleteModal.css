@@ -1,0 +1,173 @@
+.deleteModal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4.3vw;
+
+  .deleteModal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: var(--overlay-black-20);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: auto;
+  }
+
+  .deleteModal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 91.1vw;
+    background-color: var(--color-white);
+    border-radius: 4.3vw;
+    padding: 6.4vw 4.3vw 4.3vw 4.3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 4.3vw;
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: auto;
+  }
+
+  &.open {
+    .deleteModal-backdrop {
+      opacity: 1;
+    }
+
+    .deleteModal-panel {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .deleteModal-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5vw;
+
+    .head-icon {
+      width: 4.8vw;
+      height: 4.8vw;
+    }
+
+    .head-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-750);
+      text-align: center;
+      letter-spacing: -0.04em;
+      margin-top: 0.5vw;
+    }
+  }
+
+  .deleteModal-desc {
+    font-family: 'Pretendard';
+    font-weight: 500;
+    font-size: 3.2vw;
+    color: var(--color-gray-650);
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: -0.04em;
+    white-space: pre-line;
+
+    strong {
+      display: block;
+      font-weight: 700;
+      color: var(--color-error);
+    }
+  }
+
+  .deleteModal-actions {
+    display: flex;
+    gap: 1.6vw;
+    margin-top: 1vw;
+
+    .action-cancel,
+    .action-confirm {
+      flex: 1;
+      height: 10.6vw;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-cancel {
+      background-color: var(--color-gray-100);
+      color: var(--color-gray-500);
+
+      &:hover,
+      &:active {
+        background-color: var(--color-gray-200);
+      }
+    }
+
+    .action-confirm {
+      background-color: var(--color-error);
+      color: var(--color-white);
+
+      &:hover,
+      &:active {
+        background-color: var(--color-error-dark);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .deleteModal {
+    padding: 0 16px;
+
+    .deleteModal-panel {
+      max-width: 328px;
+      border-radius: 16px;
+      padding: 24px 16px 16px 16px;
+      gap: 16px;
+    }
+
+    .deleteModal-head {
+      gap: 2px;
+
+      .head-icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .head-title {
+        font-size: 14px;
+        margin-top: 2px;
+      }
+    }
+
+    .deleteModal-desc {
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .deleteModal-actions {
+      gap: 6px;
+      margin-top: 4px;
+
+      .action-cancel,
+      .action-confirm {
+        height: 40px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

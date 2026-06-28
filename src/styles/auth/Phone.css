@@ -1,0 +1,217 @@
+.signUp-phone{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 146.7vw;
+    gap: 5.3vw;
+    .phone-title{
+        margin: 2.7vw 0;
+        .title-text{
+            font-family: 'Pretendard';
+            font-weight: 700;
+            font-size: 5.9vw;
+            color: var(--color-gray-750);
+            .text-highlight{
+                color: var(--color-primary);
+            }
+        }
+        .title-sub{
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 4.8vw;
+            color: var(--color-gray-600);
+            margin-top: 4vw;
+        }
+    }
+    .phone-inputgroup{
+        height: 64vw;
+        .phone-input{
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 0.5vw solid var(--color-gray-250);
+            padding: 2.7vw 0;
+            margin-bottom: 11.2vw;
+            &.has-value{
+                border-bottom-color: var(--color-primary);
+            }
+            &.sent{
+                border-bottom-color: var(--color-primary-bg-alt);
+            }
+            .input-field{
+                border: none;
+                outline: none;
+                width: 50vw;
+                height: 5.3vw;
+                font-family: 'Pretendard';
+                font-weight: 600;
+                font-size: 4.3vw;
+                color: var(--color-gray-600);
+            }
+            .input-field::placeholder{
+                color: var(--color-gray-250);
+            }
+            .input-resend{
+                width: fit-content;
+                height: fit-content;
+                border-bottom: 0.3vw solid var(--color-gray-650);
+                cursor: pointer;
+                white-space: nowrap;
+                flex-shrink: 0;
+                .resend-text{
+                    font-family: 'Pretendard';
+                    font-weight: 600;
+                    font-size: 3.2vw;
+                    color: var(--color-gray-650);
+                }
+                &.error{
+                    border-bottom-color: var(--color-primary);
+                    animation: phoneBlink 1s ease-in-out infinite;
+                    .resend-text{
+                        color: var(--color-primary);
+                    }
+                }
+                &.disabled{
+                    cursor: not-allowed;
+                    opacity: 0.5;
+                }
+            }
+            .input-time{
+                white-space: nowrap;
+                flex-shrink: 0;
+                .time-text{
+                    font-family: 'Pretendard';
+                    font-weight: 500;
+                    font-size: 3.2vw;
+                    color: var(--color-error-alt);
+                }
+            }
+            .input-verify{
+                display: flex;
+                align-items: center;
+                gap: 0.5vw;
+                .verify-icon{
+                    width: 3.2vw;
+                    height: 3.2vw;
+                    margin-top: 1px;
+                }
+                .verify-text{
+                    font-family: 'Pretendard';
+                    font-weight: 500;
+                    font-size: 3.2vw;
+                }
+                &.success .verify-text{
+                    color: var(--color-success);
+                }
+                &.error .verify-text{
+                    color: var(--color-error);
+                }
+            }
+            &.error{
+                border-bottom-color: var(--color-error);
+            }
+        }
+    }
+    .phone-button{
+        text-align: center;
+        height: 14.4vw;
+        border: none;
+        border-radius: 4.3vw;
+        background-color: var(--color-primary-light);
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.8vw;
+        color: var(--color-white);
+        margin: 2.7vw 0;
+        cursor: not-allowed;
+        &.active{
+            background-color: var(--color-primary);
+            cursor: pointer;
+        }
+        &.active:active{
+            background-color: var(--color-primary-hover);
+        }
+    }
+}
+
+@keyframes phoneBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes phoneFadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.phone-input.fade-in {
+    animation: phoneFadeSlideIn 0.3s ease forwards;
+}
+
+/* 태블릿 이상 (768px~) */
+@media screen and (min-width: 690px) {
+    .signUp-phone{
+        height: 550px;
+        gap: 20px;
+        .phone-title{
+            margin: 10px 0;
+            .title-text{
+                font-size: 22px;
+            }
+            .title-sub{
+                font-size: 18px;
+                margin-top: 15px;
+            }
+        }
+        .phone-inputgroup{
+            height: 240px;
+            .phone-input{
+                border-bottom: 2px solid var(--color-gray-250);
+                padding: 10px 0;
+                margin-bottom: 42px;
+                .input-field{
+                    width: 245px;
+                    height: 20px;
+                    font-size: 16px;
+                }
+                .input-resend{
+                    border-bottom: 1px solid var(--color-gray-400);
+                    .resend-text{
+                        font-size: 12px;
+                    }
+                }
+                .input-time{
+                    .time-text{
+                        font-size: 12px;
+                    }
+                }
+                .input-verify{
+                    gap: 2px;
+                    .verify-icon{
+                        width: 12px;
+                        height: 12px;
+                    }
+                    .verify-text{
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+        .phone-button{
+            height: 54px;
+            border-radius: 16px;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    }
+}

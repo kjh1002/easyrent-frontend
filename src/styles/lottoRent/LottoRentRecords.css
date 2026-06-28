@@ -1,0 +1,110 @@
+.lottoRentRecords {
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: 15.2vw;
+  background-color: var(--color-gray-100);
+  display: flex;
+  flex-direction: column;
+
+  .lottoRentRecords-content {
+    flex: 1;
+    width: 100%;
+    padding: 5.5vw 4.4vw 35vw 4.4vw;
+    display: flex;
+    flex-direction: column;
+    gap: 5.5vw;
+
+    .lottoRentRecords-status {
+      margin-top: 8vw;
+      text-align: center;
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.9vw;
+      color: #8a8a8a;
+      letter-spacing: -0.04em;
+    }
+
+    .records-round {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2vw;
+
+      .round-time {
+        text-align: center;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.9vw;
+        color: var(--color-gray-700);
+        letter-spacing: -0.04em;
+      }
+    }
+  }
+
+  .lottoRentRecords-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    width: 100%;
+    padding: 5.5vw 4.4vw 11vw 4.4vw;
+    background-color: var(--color-white);
+    border-top: 1px solid var(--overlay-black-05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .footer-button {
+      width: 100%;
+      max-width: 100%;
+      height: 13.3vw;
+      border: none;
+      outline: none;
+      border-radius: 4.4vw;
+      background-color: var(--color-primary);
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.4vw;
+      color: var(--color-white);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover { background-color: var(--color-primary-alt); }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .lottoRentRecords {
+    width: 690px;
+    padding-top: 57px;
+
+    .lottoRentRecords-content {
+      padding: 20px 16px 130px 16px;
+      gap: 20px;
+
+      .records-round {
+        gap: 8px;
+
+        .round-time {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .lottoRentRecords-footer {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: 690px;
+      padding: 20px 16px 40px 16px;
+
+      .footer-button {
+        height: 48px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+.moneyCalcSalary {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24vw;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, var(--color-off-white) 80%, var(--color-white) 100%);
+  animation: moneyCalcSalaryFadeIn 0.4s ease forwards;
+
+  .moneyCalcSalary-content {
+    padding: 15.2vw 4.3vw 0 4.3vw;
+
+    .content-text {
+      margin: 5.3vw 0 16vw 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vw;
+
+      .text-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 5.3vw;
+        color: var(--color-primary);
+      }
+
+      .text-description {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 4.8vw;
+        color: var(--color-gray-750);
+        white-space: pre-line;
+      }
+    }
+
+    .content-inputGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 5.1vw;
+
+      .inputGroup-input {
+        .input-title {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 3.2vw;
+
+          .title-text {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.5vw;
+            color: var(--color-gray-700);
+          }
+        }
+
+        .input-container {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          border-bottom: 0.5vw solid var(--color-gray-250);
+          margin-bottom: 2.1vw;
+
+          &.has-value {
+            border-bottom-color: var(--color-primary);
+          }
+
+          .input-field {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-gray-800);
+            margin-bottom: 2.1vw;
+            padding: 0;
+          }
+
+          .input-field::placeholder {
+            color: var(--color-gray-250);
+          }
+
+          .input-unit {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-gray-800);
+            margin-bottom: 2.1vw;
+          }
+        }
+
+        .input-description {
+          width: 100%;
+          text-align: end;
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.5vw;
+          color: var(--color-gray-800);
+
+          &.active {
+            color: var(--color-primary);
+          }
+        }
+      }
+    }
+  }
+
+  .moneyCalcSalary-footer {
+    margin: auto 4.3vw 0 4.3vw;
+
+    .moneyCalcSalary-button {
+      width: 100%;
+      height: 12.8vw;
+      text-align: center;
+      border: none;
+      border-radius: 4.3vw;
+      outline: none;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+      background-color: var(--color-primary-light);
+
+      &.active {
+        background-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+@keyframes moneyCalcSalaryFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .moneyCalcSalary {
+    padding-bottom: 60px;
+
+    .moneyCalcSalary-content {
+      padding: 57px 16px 0 16px;
+
+      .content-text {
+        margin: 20px 0 60px 0;
+        gap: 4px;
+
+        .text-title {
+          font-size: 20px;
+        }
+
+        .text-description {
+          font-size: 18px;
+        }
+      }
+
+      .content-inputGroup {
+        gap: 20px;
+
+        .inputGroup-input {
+          .input-title {
+            margin-bottom: 12px;
+
+            .title-text {
+              font-size: 17px;
+            }
+          }
+
+          .input-container {
+            border-bottom: 2px solid var(--color-gray-250);
+            margin-bottom: 8px;
+
+            .input-field {
+              font-size: 16px;
+              margin-bottom: 8px;
+            }
+
+            .input-unit {
+              font-size: 16px;
+              margin-bottom: 8px;
+            }
+          }
+
+          .input-description {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    .moneyCalcSalary-footer {
+      margin: auto 16px 0 16px;
+
+      .moneyCalcSalary-button {
+        height: 48px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+.my-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7.5vw;
+
+  .info-profile {
+    display: flex;
+    align-items: center;
+
+    .profile-image {
+      width: 15.2vw;
+      height: 15.2vw;
+      border-radius: 8vw;
+    }
+
+    .profile-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vw;
+      margin-left: 5.3vw;
+
+      .text-name {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 5.9vw;
+        color: var(--color-gray-750);
+      }
+
+      .text-email {
+        font-family: 'Pretendard';
+        font-weight: 400;
+        font-size: 3.2vw;
+        color: var(--color-gray-650);
+      }
+    }
+  }
+
+  .info-detail {
+    .detail-icon {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .my-info {
+    margin-top: 28px;
+
+    .info-profile {
+      .profile-image {
+        width: 57px;
+        height: 57px;
+        border-radius: 30px;
+      }
+
+      .profile-text {
+        gap: 4px;
+        margin-left: 20px;
+
+        .text-name {
+          font-size: 22px;
+        }
+
+        .text-email {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .info-detail .detail-icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

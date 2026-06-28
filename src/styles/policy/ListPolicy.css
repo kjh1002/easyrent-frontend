@@ -1,0 +1,100 @@
+.policy-listPolicy {
+  padding: 0 4.3vw 13.9vw 4.3vw;
+  min-height: 80vw;
+
+  .listPolicy-container {
+    padding: 5.3vw 0;
+
+    .container-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+      margin-bottom: 2.7vw;
+    }
+
+    .container-policy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6vw;
+
+      .policy-container {
+        width: 100%;
+        height: 17.6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4.3vw;
+        border-radius: 4.3vw;
+        background-color: var(--color-gray-50);
+        text-decoration: none;
+
+        .container-text {
+          .text-title {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 3.7vw;
+            color: var(--color-gray-700);
+            margin-bottom: 1.1vw;
+          }
+
+          .text-description {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-gray-600);
+          }
+        }
+
+        .container-icon {
+          width: 6.4vw;
+          height: 6.4vw;
+          transform: rotate(90deg);
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .policy-listPolicy {
+    padding: 0 16px 52px 16px;
+    min-height: 300px;
+
+    .listPolicy-container {
+      padding: 20px 0;
+
+      .container-title {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .container-policy {
+        gap: 6px;
+
+        .policy-container {
+          height: 66px;
+          padding: 0 16px;
+          border-radius: 16px;
+
+          .container-text {
+            .text-title {
+              font-size: 14px;
+              margin-bottom: 4px;
+            }
+
+            .text-description {
+              font-size: 12px;
+            }
+          }
+
+          .container-icon {
+            width: 24px;
+            height: 24px;
+          }
+        }
+      }
+    }
+  }
+}

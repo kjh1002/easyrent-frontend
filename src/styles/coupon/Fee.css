@@ -1,0 +1,82 @@
+.coupon-fee {
+  height: 27.7vw;
+  position: relative;
+  margin: 5.3vw 0;
+
+  .fee-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 27.7vw;
+    border-radius: 4.3vw;
+  }
+
+  .fee-feeCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 4.3vw;
+    width: 100%;
+    height: 100%;
+
+    .feeCard-info {
+      .info-label {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.2vw;
+        color: var(--color-white);
+        margin-bottom: 0.5vw;
+      }
+
+      .info-value {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 6.9vw;
+        color: var(--color-white);
+      }
+    }
+
+    .feeCard-description {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 2.9vw;
+      color: var(--color-white);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .coupon-fee {
+    height: 104px;
+    margin: 20px 0;
+
+    .fee-bg {
+      height: 104px;
+      border-radius: 16px;
+    }
+
+    .fee-feeCard {
+      padding: 16px;
+
+      .feeCard-info {
+        .info-label {
+          font-size: 12px;
+          margin-bottom: 2px;
+        }
+
+        .info-value {
+          font-size: 26px;
+        }
+      }
+
+      .feeCard-description {
+        font-size: 11px;
+      }
+    }
+  }
+}

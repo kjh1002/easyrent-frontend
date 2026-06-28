@@ -1,0 +1,167 @@
+.modal-pointInfo-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  animation: modalPointInfoFadeIn 0.2s ease-out;
+}
+
+@keyframes modalPointInfoFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPointInfoSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPointInfoFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPointInfoSlideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.modal-pointInfo-overlay.closing {
+  animation: modalPointInfoFadeOut 0.2s ease-out forwards;
+}
+
+.modal-pointInfo.closing {
+  animation: modalPointInfoSlideUp 0.2s ease-out forwards;
+}
+
+.modal-pointInfo {
+  animation: modalPointInfoSlideDown 0.3s ease-out;
+  width: 61.1vw;
+  height: 27.3vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-radius: 4.3vw;
+  padding: 0 4.3vw;
+
+  position: absolute;
+  top: 45.1vw;
+  left: 10.7vw;
+
+  .modal-content {
+    .content-header {
+      display: flex;
+      align-items: center;
+      height: 5.3vw;
+      gap: 1.1vw;
+      margin-bottom: 1.1vw;
+
+      .haeder-icon {
+        width: 4.3vw;
+        height: 4.3vw;
+      }
+
+      .header-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.7vw;
+        color: var(--color-gray-700);
+      }
+    }
+
+    .content-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vw;
+
+      .body-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-650);
+      }
+    }
+  }
+  .modal-closeButton{
+    border: none;
+    outline: none;
+    background-color: transparent;
+
+    .closeButton-icon{
+      width: 4.3vw;
+      height: 4.3vw;
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .modal-pointInfo {
+    width: 229px;
+    height: 102px;
+    border-radius: 16px;
+    padding: 0 16px;
+    top: 169px;
+    left: calc(50vw - 345px + 36px);
+
+    .modal-content {
+      .content-header {
+        height: 20px;
+        gap: 4px;
+        margin-bottom: 4px;
+
+        .haeder-icon {
+          width: 16px;
+          height: 16px;
+        }
+
+        .header-title {
+          font-size: 14px;
+        }
+      }
+
+      .content-body {
+        gap: 4px;
+
+        .body-text {
+          font-size: 11px;
+        }
+      }
+    }
+    .modal-closeButton{
+      .closeButton-icon{
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}

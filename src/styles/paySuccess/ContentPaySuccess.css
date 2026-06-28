@@ -1,0 +1,184 @@
+.paySuccess-content {
+  width: 100%;
+  padding: 15.2vw 4.3vw 13.4vw 4.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-50) 80%, var(--color-white) 100%);
+
+  .content-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 6.4vw;
+
+    .title-icon {
+      width: 18.7vw;
+      height: 18.7vw;
+    }
+
+    .title-name {
+      font-family: 'Pretendard';
+      font-weight: 700;
+      font-size: 5.3vw;
+      color: var(--color-gray-750);
+      margin-top: 4.3vw;
+    }
+
+    .title-desciption {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4vw;
+      color: var(--color-gray-650);
+      margin-top: 1.6vw;
+    }
+
+    .title-value {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 7.5vw;
+      color: var(--color-primary);
+      margin-top: 8.5vw;
+    }
+  }
+
+  .content-info {
+    width: 100%;
+    border-radius: 4.3vw;
+    background-color: var(--color-white);
+    padding: 4.3vw;
+    margin-top: 4.3vw;
+
+    .info-title {
+      padding-bottom: 1.6vw;
+      border-bottom: 0.3vw solid var(--color-gray-100);
+
+      .title-text {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.5vw;
+        color: var(--color-gray-750);
+      }
+    }
+
+    .info-infoList {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2vw;
+      margin-top: 3.2vw;
+
+      .info-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .info-name {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.7vw;
+          color: var(--color-gray-650);
+        }
+
+        .info-value {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.7vw;
+          color: var(--color-gray-650);
+        }
+      }
+    }
+  }
+
+  .content-footer {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-top: 11.2vw;
+
+    .footer-code {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.5vw;
+      color: var(--color-gray-400);
+    }
+
+    .footer-info {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.2vw;
+      color: var(--color-gray-500);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .paySuccess-content {
+    padding: 57px 16px 50px 16px;
+
+    .content-title {
+      margin-top: 24px;
+
+      .title-icon {
+        width: 70px;
+        height: 70px;
+      }
+
+      .title-name {
+        font-size: 20px;
+        margin-top: 16px;
+      }
+
+      .title-desciption {
+        font-size: 15px;
+        margin-top: 6px;
+      }
+
+      .title-value {
+        font-size: 28px;
+        margin-top: 32px;
+      }
+    }
+
+    .content-info {
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+
+      .info-title {
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--color-gray-100);
+
+        .title-text {
+          font-size: 17px;
+        }
+      }
+
+      .info-infoList {
+        gap: 12px;
+        margin-top: 12px;
+
+        .info-container {
+          .info-name {
+            font-size: 14px;
+          }
+
+          .info-value {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .content-footer {
+      gap: 4px;
+      margin-top: 42px;
+
+      .footer-code {
+        font-size: 13px;
+      }
+
+      .footer-info {
+        font-size: 12px;
+      }
+    }
+  }
+}

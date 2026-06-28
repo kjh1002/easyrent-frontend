@@ -1,0 +1,90 @@
+.gasBill-tip {
+  width: 100%;
+  margin: 0 4.3vw;
+  width: calc(100% - 8.5vw);
+  padding: 4.3vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4.3vw;
+  background-color: var(--color-white);
+  border: 1px solid var(--overlay-black-10);
+  border-radius: 4.3vw;
+
+  .tip-title {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-700);
+  }
+
+  .tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4.3vw;
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 2.7vw;
+
+      .item-number {
+        width: 4.3vw;
+        height: 4.3vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-gray-100);
+        border-radius: 100%;
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.2vw;
+        color: var(--color-gray-600);
+      }
+
+      .item-text {
+        font-family: 'Pretendard';
+        font-weight: 400;
+        font-size: 3.7vw;
+        color: var(--color-gray-700);
+        word-break: keep-all;
+
+        .highlight {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .gasBill-tip {
+    margin: 0 16px;
+    width: calc(100% - 32px);
+    padding: 16px;
+    gap: 16px;
+    border-radius: 16px;
+
+    .tip-title {
+      font-size: 14px;
+    }
+
+    .tip-list {
+      gap: 16px;
+
+      .list-item {
+        gap: 10px;
+
+        .item-number {
+          width: 16px;
+          height: 16px;
+          font-size: 12px;
+        }
+
+        .item-text {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}

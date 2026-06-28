@@ -1,0 +1,23 @@
+.gasBillAdd {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 24vw;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, var(--color-off-white) 80%, var(--color-white) 100%);
+  animation: gasBillFadeIn 0.4s ease forwards;
+}
+
+@keyframes gasBillFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (min-width: 690px) {
+  .gasBillAdd {
+    padding-bottom: 60px;
+  }
+}

@@ -1,0 +1,14 @@
+.payInfo{
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 21vw;
+  background: linear-gradient(to bottom, var(--color-gray-250) 80%, var(--color-white) 100%);
+  overflow-y: auto;
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payInfo{
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,191 @@
+.lottoLinesCard {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--overlay-black-10);
+  border-radius: 4.4vw;
+  background-color: var(--color-white);
+  padding: 13.3vw 4.4vw 3.6vw 4.4vw;
+
+  .card-saveAll {
+    position: absolute;
+    top: 3.3vw;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8vw;
+    padding: 1.1vw 1.6vw;
+    border: none;
+    outline: none;
+    border-radius: 60px;
+    background-color: var(--color-gray-100);
+    cursor: pointer;
+
+    .saveAll-icon {
+      width: 4.4vw;
+      height: 4.4vw;
+    }
+
+    .saveAll-text {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.3vw;
+      color: var(--color-gray-800);
+      letter-spacing: -0.04em;
+    }
+  }
+
+  .card-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3.3vw;
+
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+
+      .line-label {
+        flex-shrink: 0;
+        width: 3.3vw;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.3vw;
+        color: var(--color-primary);
+        letter-spacing: -0.04em;
+        text-align: left;
+      }
+
+      .line-numbers {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.3vw;
+
+        .number {
+          flex-shrink: 0;
+          width: 8.9vw;
+          height: 8.9vw;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.3vw;
+          color: var(--color-white);
+          letter-spacing: -0.04em;
+
+          &.number-yellow { background-color: var(--color-warning-dark); }
+          &.number-blue   { background-color: var(--color-info-blue); }
+          &.number-red    { background-color: var(--color-orange); }
+          &.number-gray   { background-color: var(--color-neutral-8e8e8e); }
+          &.number-green  { background-color: var(--color-success-light); }
+        }
+
+        .line-plus {
+          flex-shrink: 0;
+          width: 5vw;
+          height: 5vw;
+        }
+      }
+
+      .line-like {
+        flex-shrink: 0;
+        width: 5vw;
+        height: 5vw;
+        margin-left: 1.2vw;
+        border: none;
+        outline: none;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .like-icon {
+          width: 100%;
+          height: 100%;
+          transition: transform 0.15s ease;
+        }
+
+        &:active .like-icon { transform: scale(1.15); }
+      }
+    }
+  }
+
+  /* 5개 줄을 동시에 띄움 (이전: 줄별 80ms stagger → 마지막 줄 0.64s 지연으로 답답).
+     줄 안의 볼들은 좌→우로 cascade pop. 사용자가 한 볼 한 볼 인지할 수 있도록 약간 여유 있게. */
+  &.animate .card-lines .line {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: lottoLineFadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  }
+
+  &.animate .card-lines .line-numbers > * {
+    opacity: 0;
+    transform: scale(0.5);
+    animation: lottoBallPop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+  }
+  &.animate .card-lines .line-numbers > *:nth-child(1) { animation-delay: 0.08s; }
+  &.animate .card-lines .line-numbers > *:nth-child(2) { animation-delay: 0.18s; }
+  &.animate .card-lines .line-numbers > *:nth-child(3) { animation-delay: 0.28s; }
+  &.animate .card-lines .line-numbers > *:nth-child(4) { animation-delay: 0.38s; }
+  &.animate .card-lines .line-numbers > *:nth-child(5) { animation-delay: 0.48s; }
+  &.animate .card-lines .line-numbers > *:nth-child(6) { animation-delay: 0.58s; }
+  &.animate .card-lines .line-numbers > *:nth-child(7) { animation-delay: 0.7s; }
+  &.animate .card-lines .line-numbers > *:nth-child(8) { animation-delay: 0.8s; }
+}
+
+@keyframes lottoLineFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lottoBallPop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .lottoLinesCard {
+    padding: 48px 16px 13px 16px;
+    border-radius: 16px;
+
+    .card-saveAll {
+      top: 12px;
+      padding: 4px 6px;
+      gap: 3px;
+
+      .saveAll-icon { width: 16px; height: 16px; }
+      .saveAll-text { font-size: 12px; }
+    }
+
+    .card-lines {
+      gap: 12px;
+
+      .line {
+        gap: 6px;
+
+        .line-label { width: 12px; font-size: 12px; }
+
+        .line-numbers {
+          gap: 2px;
+
+          .number { width: 32px; height: 32px; font-size: 12px; }
+          .line-plus { width: 18px; height: 18px; }
+        }
+
+        .line-like {
+          width: 18px;
+          height: 18px;
+          margin-left: 10px;
+        }
+      }
+    }
+  }
+}

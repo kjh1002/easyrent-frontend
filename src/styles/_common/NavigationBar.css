@@ -1,0 +1,51 @@
+.navigationBar{
+  height: 21.3vw;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: var(--color-white);
+  border-radius: 2.7vw 2.7vw 0 0;
+
+  .navigationBar-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+
+    .item-icon{
+      height: 6.4vw;
+    }
+    .item-label{
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.2vw;
+      text-decoration: none;
+      color: var(--color-gray-500);
+      &.on{
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .navigationBar{
+    width: 690px;
+    height: 80px;
+    border-radius: 10px 10px 0 0;
+
+    .navigationBar-item{
+      .item-icon{
+        height: 24px;
+      }
+      .item-label{
+        font-size: 12px;
+      }
+    }
+  }
+}

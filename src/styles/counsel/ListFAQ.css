@@ -1,0 +1,95 @@
+.counsel-FAQ {
+  padding: 4.8vw 4.3vw 0 4.3vw;
+
+  .FAQ-title {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4.3vw;
+    color: var(--color-gray-700);
+    height: 8vw;
+    margin-bottom: 1.6vw;
+  }
+
+  .FAQ-questionList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+
+    .questionList-question {
+      width: 100%;
+      height: 16.8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4.3vw;
+      border-radius: 4.3vw;
+      background-color: var(--color-gray-50);
+      text-decoration: none;
+
+      .question-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1vw;
+
+        .text-type {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 2.9vw;
+          color: var(--color-primary);
+        }
+
+        .text-title {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.2vw;
+          color: var(--color-gray-700);
+        }
+      }
+      .question-icon{
+        width: 5.9vw;
+        height: 5.9vw;
+        transform: rotate(90deg);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .counsel-FAQ {
+    padding: 18px 16px 0 16px;
+
+    .FAQ-title {
+      font-size: 16px;
+      height: 30px;
+      margin-bottom: 6px;
+    }
+
+    .FAQ-questionList {
+      gap: 6px;
+
+      .questionList-question {
+        height: 63px;
+        padding: 0 16px;
+        border-radius: 16px;
+
+        .question-text {
+          gap: 4px;
+
+          .text-type {
+            font-size: 11px;
+          }
+
+          .text-title {
+            font-size: 12px;
+          }
+        }
+
+        .question-icon{
+          width: 22px;
+          height: 22px;
+        }
+      }
+    }
+  }
+}

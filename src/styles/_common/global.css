@@ -1,0 +1,56 @@
+@import "../_fonts/fonts.css";
+@import "./variables.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root {
+  min-height: 100dvh;
+}
+
+.app {
+  width: 100vw;
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background-color: var(--color-white);
+  font-family: 'Pretendard', sans-serif;
+  position: relative;
+}
+
+* {
+  -webkit-tap-highlight-color: var(--overlay-transparent);
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .app{
+    width: 690px;
+  }
+}

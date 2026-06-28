@@ -1,0 +1,14 @@
+.payProceed {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 32vw;
+  background-color: var(--color-white);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payProceed {
+    padding-bottom: 120px;
+  }
+}

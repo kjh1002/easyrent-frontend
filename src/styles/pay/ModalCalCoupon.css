@@ -1,0 +1,300 @@
+@keyframes modalCalCouponBgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCalCouponBgFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalCalCouponSlideUp {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes modalCalCouponSlideDown {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.pay-modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 102;
+  animation: modalCalCouponBgFadeIn 0.3s ease-out;
+
+  &.closing {
+    animation: modalCalCouponBgFadeOut 0.3s ease-out forwards;
+  }
+}
+
+.pay-modalCalCoupon {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 87.5vw;
+  border-radius: 4.3vw;
+  background-color: var(--color-white);
+  padding-bottom: 5.3vw;
+  z-index: 102;
+  animation: modalCalCouponSlideUp 0.3s ease-out;
+
+  &.closing {
+    animation: modalCalCouponSlideDown 0.3s ease-out forwards;
+  }
+
+  .modalCalCoupon-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.2vw 4.3vw;
+    border-bottom: 0.13vw solid var(--color-gray-100);
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-close {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+
+  .modalCalCoupon-content {
+    width: 100%;
+    padding: 0 4.3vw;
+
+    .content-couponList {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2vw;
+      margin-top: 2.1vw;
+      width: 100%;
+      max-height: 105.6vw;
+      overflow: scroll;
+
+      .list-container {
+        position: relative;
+        height: 26.1vw;
+
+        .list-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 26.1vw;
+        }
+
+        .list-card {
+          position: absolute;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          height: 26.1vw;
+          padding: 4.3vw;
+          padding-right: 3.2vw;
+
+          .card-info {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .info-text {
+              display: flex;
+              flex-direction: column;
+              gap: 0.5vw;
+
+              .text-title {
+                font-family: 'Pretendard';
+                font-weight: 600;
+                font-size: 3.7vw;
+                color: var(--color-gray-700);
+              }
+
+              .text-description {
+                font-family: 'Pretendard';
+                font-weight: 500;
+                font-size: 3.2vw;
+                color: var(--color-gray-600);
+              }
+            }
+
+            .info-expiry {
+              font-family: 'Pretendard';
+              font-weight: 500;
+              font-size: 2.9vw;
+              color: var(--color-gray-650);
+            }
+          }
+
+          .card-discount {
+            width: 16.5vw;
+            height: 16.5vw;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+
+            .discount-value {
+              font-family: 'Pretendard';
+              font-weight: 600;
+              font-size: 4.3vw;
+              color: var(--color-white);
+            }
+          }
+        }
+
+        &.selected {
+          .card-info {
+            .info-text {
+              .text-title {
+                color: var(--color-primary);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .content-button {
+      width: 100%;
+      height: 11.7vw;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      text-align: center;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+      background-color: var(--color-primary);
+      margin-top: 4.3vw;
+    }
+
+    .content-button:active {
+      background-color: var(--color-primary-hover);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .pay-modalCalCoupon {
+    width: 328px;
+    border-radius: 16px;
+    padding-bottom: 20px;
+
+    .modalCalCoupon-header {
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--color-gray-100);
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .header-close {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .modalCalCoupon-content {
+      padding: 0 16px;
+
+      .content-couponList {
+        gap: 12px;
+        margin-top: 8px;
+        padding: 0;
+        max-height: 396px;
+
+        .list-container {
+          height: 98px;
+
+          .list-bg {
+            height: 98px;
+          }
+
+          .list-card {
+            height: 98px;
+            padding: 16px;
+            padding-right: 12px;
+
+            .card-info {
+              .info-text {
+                gap: 2px;
+
+                .text-title {
+                  font-size: 14px;
+                }
+
+                .text-description {
+                  font-size: 12px;
+                }
+              }
+
+              .info-expiry {
+                font-size: 11px;
+              }
+            }
+
+            .card-discount {
+              width: 62px;
+              height: 62px;
+
+              .discount-value {
+                font-size: 16px;
+              }
+            }
+          }
+        }
+      }
+
+      .content-button {
+        height: 44px;
+        border-radius: 16px;
+        font-size: 16px;
+        margin-top: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+.my {
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: 15.2vw;
+  padding-bottom: 21.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 80%, var(--color-white) 100%);
+
+  .my-content {
+    padding: 0 4.3vw 12vw 4.3vw;
+
+    .content-version {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .version-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.2vw;
+        color: var(--color-gray-600);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .my {
+    padding-top: 57px;
+    padding-bottom: 80px;
+
+    .my-content {
+      padding: 0 16px 45px 16px;
+
+      .content-version .version-text {
+        font-size: 12px;
+      }
+    }
+  }
+}

@@ -1,0 +1,313 @@
+.myEdit-container {
+  margin-top: 10.7vw;
+  min-height: 98.1vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .container-content {
+    .myEdit-title {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.8vw;
+      color: var(--color-gray-700);
+      margin-bottom: 4.8vw;
+    }
+
+    .myEdit-inputContainer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .inputContainer-name {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.7vw;
+        color: var(--color-primary);
+      }
+
+      .inputContainer-input {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 0.5vw solid var(--color-gray-250);
+        margin-bottom: 11.2vw;
+        width: 100%;
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          width: 100%;
+          border: none;
+          outline: none;
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.3vw;
+          color: var(--color-gray-600);
+          margin-bottom: 3.2vw;
+          background-color: transparent;
+
+          &.birth {
+            width: 100%;
+          }
+        }
+
+        .input-field::placeholder {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4.3vw;
+          color: var(--color-gray-250);
+        }
+
+        .input-resend {
+          border-bottom: 0.3vw solid var(--color-gray-400);
+          white-space: nowrap;
+          flex-shrink: 0;
+
+          .resend-text {
+            font-family: 'Pretendard';
+            font-weight: 700;
+            font-size: 3.2vw;
+            color: var(--color-gray-400);
+          }
+
+          &.error {
+            border-bottom-color: var(--color-primary);
+            animation: myEditBlink 1s ease-in-out infinite;
+
+            .resend-text {
+              color: var(--color-primary);
+            }
+          }
+        }
+
+        .input-verify {
+          display: flex;
+          align-items: center;
+          gap: 0.5vw;
+
+          .verify-icon {
+            width: 3.2vw;
+            height: 3.2vw;
+            margin-top: 1px;
+          }
+
+          .verify-text {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+          }
+
+          &.success .verify-text {
+            color: var(--color-success);
+          }
+
+          &.error .verify-text {
+            color: var(--color-error);
+          }
+        }
+
+        &.error {
+          border-bottom-color: var(--color-error);
+        }
+
+        .input-time {
+          white-space: nowrap;
+          flex-shrink: 0;
+          .time-text {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-error);
+          }
+        }
+      }
+    }
+
+    .myEdit-checkContainer {
+      .checkContainer {
+        margin-bottom: 3.2vw;
+
+        .checkContainer-check {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          .check-title {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 4.3vw;
+            color: var(--color-gray-700);
+          }
+
+          .check-icon {
+            width: 6.4vw;
+            height: 6.4vw;
+          }
+        }
+
+        .checkContainer-description {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 2.9vw;
+          color: var(--color-gray-600);
+        }
+      }
+    }
+  }
+
+  .myEdit-submit {
+    width: 100%;
+    height: 12.8vw;
+    text-align: center;
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4.3vw;
+    color: var(--color-white);
+    background-color: var(--color-primary-light);
+    border: none;
+    outline: none;
+    border-radius: 4.3vw;
+
+    &.active {
+      background-color: var(--color-primary);
+    }
+  }
+
+  .myEdit-birthInput {
+    display: flex;
+    justify-content: space-between;
+    gap: 2.1vw;
+  }
+}
+
+@keyframes myEditBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes myEditFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.myEdit-inputContainer.fade-in {
+  animation: myEditFadeSlideIn 0.3s ease forwards;
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .myEdit-container {
+    margin-top: 40px;
+    min-height: 368px;
+
+    .container-content {
+      .myEdit-title {
+        font-size: 18px;
+        margin-bottom: 18px;
+      }
+
+      .myEdit-inputContainer {
+        gap: 8px;
+
+        .inputContainer-name {
+          font-size: 14px;
+        }
+
+        .inputContainer-input {
+          border-bottom: 2px solid var(--color-gray-250);
+          margin-bottom: 42px;
+
+          &.has-value {
+            border-bottom-color: var(--color-primary);
+          }
+
+          .input-field {
+            font-size: 16px;
+            margin-bottom: 12px;
+          }
+
+          .input-field::placeholder {
+            font-size: 16px;
+          }
+
+          .input-resend {
+            border-bottom: 1px solid var(--color-gray-400);
+
+            .resend-text {
+              font-size: 12px;
+            }
+          }
+
+          .input-time {
+            .time-text {
+              font-size: 12px;
+            }
+          }
+
+          .input-verify {
+            gap: 2px;
+
+            .verify-icon {
+              width: 12px;
+              height: 12px;
+            }
+
+            .verify-text {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+
+      .myEdit-checkContainer {
+        .checkContainer {
+          margin-bottom: 12px;
+
+          .checkContainer-check {
+            .check-title {
+              font-size: 16px;
+            }
+
+            .check-icon {
+              width: 24px;
+              height: 24px;
+            }
+          }
+
+          .checkContainer-description {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+
+    .myEdit-submit {
+      height: 48px;
+      font-size: 16px;
+      border-radius: 16px;
+    }
+
+    .myEdit-birthInput {
+      gap: 8px;
+    }
+  }
+}

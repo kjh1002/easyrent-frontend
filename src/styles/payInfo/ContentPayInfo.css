@@ -1,0 +1,220 @@
+.payInfo-content {
+  padding: 15.2vw 0 5.3vw 0;
+  background-color: var(--color-gray-250);
+
+  .payInfo-container {
+    width: 100%;
+    padding: 5.3vw 4.3vw;
+    padding-bottom: 0;
+
+    .container-title {
+      padding: 4.8vw 4.3vw 3.7vw 4.3vw;
+      border-radius: 2.7vw 2.7vw 0 0;
+      background-color: var(--color-primary);
+      display: flex;
+      justify-content: space-between;
+
+      .title-main {
+        display: flex;
+        gap: 1.6vw;
+
+        .title-icon {
+          width: 5.3vw;
+          height: 5.3vw;
+        }
+
+        .title-text {
+          display: flex;
+          flex-direction: column;
+          gap: 1.6vw;
+
+          .text-address {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-white);
+          }
+
+          .text-detail {
+            font-family: 'Pretendard';
+            font-weight: 400;
+            font-size: 3.7vw;
+            color: var(--color-white);
+          }
+        }
+      }
+
+      .title-arrow {
+        width: 5.3vw;
+        height: 5.3vw;
+      }
+    }
+
+    .container-main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.2vw;
+      border-radius: 0 0 2.7vw 2.7vw;
+      background-color: var(--color-white);
+      padding: 4.3vw;
+      padding-top: 5.3vw;
+
+      .container-info {
+        display: flex;
+        justify-content: space-between;
+
+        .info-text {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4vw;
+          color: var(--color-gray-700);
+
+          &.thin{
+            font-weight: 500;
+          }
+
+          &.light {
+            color: var(--color-gray-600);
+          }
+
+          &.highlight {
+            color: var(--color-primary);
+          }
+        }
+      }
+
+      .container-divider {
+        margin: 1.1vw 0;
+        border: none;
+        border-top: 0.3vw solid var(--color-gray-250);
+      }
+
+      .container-button {
+        margin-top: 1.1vw;
+        width: 100%;
+        height: 11.7vw;
+        border: none;
+        outline: none;
+        border-radius: 4.3vw;
+        background-color: var(--color-primary);
+        text-align: center;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-white);
+      }
+    }
+  }
+
+  .payInfo-notification {
+    margin: 2.1vw 4.3vw;
+    padding: 3.7vw 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.9vw;
+    background-color: var(--color-gray-100);
+    border-radius: 3.7vw;
+
+    .notification-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+    }
+
+    .notification-text {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.7vw;
+      color: var(--color-primary);
+
+      .highlight {
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payInfo-content {
+    padding: 57px 0 20px 0;
+
+    .payInfo-container {
+      padding: 20px 16px;
+      padding-bottom: 0;
+
+      .container-title {
+        padding: 18px 16px 14px 16px;
+        border-radius: 10px 10px 0 0;
+
+        .title-main {
+          gap: 6px;
+
+          .title-icon {
+            width: 20px;
+            height: 20px;
+          }
+
+          .title-text {
+            gap: 6px;
+
+            .text-address {
+              font-size: 16px;
+            }
+
+            .text-detail {
+              font-size: 14px;
+            }
+          }
+        }
+
+        .title-arrow {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .container-main {
+        gap: 12px;
+        border-radius: 0 0 10px 10px;
+        padding: 16px;
+        padding-top: 20px;
+
+        .container-info {
+          .info-text {
+            font-size: 15px;
+          }
+        }
+
+        .container-divider {
+          margin: 4px 0;
+          border-top: 1px solid var(--color-gray-250);
+        }
+
+        .container-button {
+          margin-top: 4px;
+          height: 44px;
+          border-radius: 16px;
+          font-size: 16px;
+        }
+      }
+    }
+
+    .payInfo-notification {
+      margin: 8px 16px;
+      padding: 14px 0;
+      gap: 7px;
+      border-radius: 14px;
+
+      .notification-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .notification-text {
+        font-size: 14px;
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+.gasBill-history {
+  width: 100%;
+  margin: 2.1vw 4.3vw;
+  width: calc(100% - 8.6vw);
+  padding: 4.3vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4.3vw;
+  background-color: var(--color-white);
+  border: 1px solid var(--overlay-black-10);
+  border-radius: 4.3vw;
+
+  .history-empty {
+    padding: 6vw 0;
+    text-align: center;
+    font-family: 'Pretendard';
+    font-weight: 500;
+    font-size: 3.5vw;
+    color: var(--color-gray-650, #8a8a8a);
+  }
+
+  .history-toggle {
+    margin-top: 1vw;
+    align-self: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 2vw 3vw;
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.4vw;
+    color: var(--color-primary);
+    letter-spacing: -0.04em;
+    cursor: pointer;
+  }
+
+  .history-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-count {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.2vw;
+      color: var(--color-gray-500);
+    }
+  }
+
+  .history-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+
+    .list-card {
+      padding: 4.3vw;
+      border: 0.3vw solid var(--color-primary);
+      background-color: var(--overlay-primary-eff6ff-19);
+      border-radius: 3.2vw;
+      display: flex;
+      flex-direction: column;
+      gap: 3.7vw;
+
+      .card-date {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.7vw;
+        color: var(--color-gray-750);
+      }
+
+      .card-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .content-months {
+          display: flex;
+          gap: 4.3vw;
+
+          .months-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1vw;
+
+            .item-label {
+              font-family: 'Pretendard';
+              font-weight: 400;
+              font-size: 3.2vw;
+              color: var(--color-gray-600);
+            }
+
+            .item-value {
+              font-family: 'Pretendard';
+              font-weight: 500;
+              font-size: 3.5vw;
+              color: var(--color-gray-700);
+            }
+          }
+        }
+
+        .content-predict {
+          display: flex;
+          flex-direction: column;
+          align-items: end;
+          gap: 1.1vw;
+
+          .predict-label {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-primary);
+          }
+
+          .predict-value {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4vw;
+            color: var(--color-primary);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .gasBill-history {
+    margin: 8px 16px;
+    width: calc(100% - 32px);
+    padding: 16px;
+    gap: 16px;
+    border-radius: 16px;
+
+    .history-header {
+      .header-title {
+        font-size: 14px;
+      }
+
+      .header-count {
+        font-size: 12px;
+      }
+    }
+
+    .history-toggle {
+      margin-top: 4px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .history-list {
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      gap: 12px;
+
+      .list-card {
+        padding: 16px;
+        border: 1px solid var(--color-primary);
+        border-radius: 12px;
+        gap: 14px;
+
+        .card-date {
+          font-size: 14px;
+        }
+
+        .card-content {
+          .content-months {
+            gap: 16px;
+
+            .months-item {
+              gap: 4px;
+
+              .item-label {
+                font-size: 12px;
+              }
+
+              .item-value {
+                font-size: 13px;
+              }
+            }
+          }
+
+          .content-predict {
+            gap: 4px;
+
+            .predict-label {
+              font-size: 12px;
+            }
+
+            .predict-value {
+              font-size: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

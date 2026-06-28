@@ -1,0 +1,53 @@
+.payContract-setThird {
+  margin: 5.3vw 4.3vw;
+
+  .setThird-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-bottom: 16vw;
+
+    .text-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 5.3vw;
+      color: var(--color-primary);
+    }
+
+    .text-description {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.8vw;
+      color: var(--color-gray-750);
+    }
+  }
+  .setThird-content{
+    display: flex;
+    flex-direction: column;
+    gap: 13.9vw;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payContract-setThird {
+    margin: 20px 16px;
+
+    .setThird-text {
+      gap: 4px;
+      margin-bottom: 60px;
+
+      .text-title {
+        font-size: 20px;
+      }
+
+      .text-description {
+        font-size: 18px;
+      }
+    }
+
+    .setThird-content {
+      gap: 52px;
+    }
+  }
+}

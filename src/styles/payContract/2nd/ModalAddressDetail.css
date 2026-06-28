@@ -1,0 +1,351 @@
+@keyframes modalAddressDetailBgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalAddressDetailBgFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalAddressDetailSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalAddressDetailSlideDown {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.modalAddress-modalBg {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  animation: modalAddressDetailBgFadeIn 0.3s ease-out;
+
+  &.closing {
+    animation: modalAddressDetailBgFadeOut 0.3s ease-out forwards;
+  }
+}
+
+.modalAddress-modalAddressDetail {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  bottom: 0;
+  left: calc(50% - 43.7vw);
+  width: 87.5vw;
+  max-height: 90vh;
+  border-radius: 4.3vw 4.3vw 0 0;
+  background-color: var(--color-white);
+  padding-bottom: 5.3vw;
+  z-index: 100;
+  animation: modalAddressDetailSlideUp 0.3s ease-out;
+
+  &.closing {
+    animation: modalAddressDetailSlideDown 0.3s ease-out forwards;
+  }
+
+  .modalAddressDetail-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.2vw 4.3vw;
+    border-bottom: 0.13vw solid var(--color-gray-100);
+    flex-shrink: 0;
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-close {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+
+  .modalAddressDetail-content {
+    width: 100%;
+    padding: 5.3vw 4.3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 8.5vw;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+
+    .content-address {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .address-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4vw;
+        color: var(--color-gray-700);
+      }
+
+      .address-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 4vw;
+        color: var(--color-gray-600);
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+      }
+    }
+
+    .content-input {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .input-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4vw;
+        color: var(--color-gray-700);
+      }
+
+      .input-container {
+        width: 100%;
+        margin-top: 1.1vw;
+        border-bottom: 0.5vw solid var(--color-gray-250);
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          width: 100%;
+          border: none;
+          outline: none;
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4vw;
+          color: var(--color-gray-600);
+          margin-bottom: 2.1vw;
+        }
+
+        .input-field::placeholder {
+          color: var(--color-gray-250);
+        }
+      }
+
+      .input-info {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-500);
+      }
+    }
+
+    .content-result {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .result-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4vw;
+        color: var(--color-gray-700);
+      }
+
+      .result-container {
+        width: 100%;
+        background-color: var(--color-gray-100);
+        border-radius: 4.3vw;
+        border: 0.3vw solid var(--color-gray-250);
+        padding: 4.3vw;
+
+        .result-text {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.5vw;
+          color: var(--color-gray-600);
+          word-break: break-all;
+          overflow-wrap: anywhere;
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  .modalAddressDetail-button {
+    width: 100%;
+    padding: 0 4.3vw;
+    padding-top: 3.2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.1vw;
+    flex-shrink: 0;
+
+    button {
+      text-align: center;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+    }
+
+    .button-cancel {
+      width: 25%;
+      height: 11.7vw;
+      color: var(--color-gray-600);
+      background-color: transparent;
+      border: 0.3vw solid var(--color-gray-250);
+    }
+
+    .top-edit:active {
+      border-color: var(--color-gray-600);
+    }
+
+    .button-confirm {
+      width: 75%;
+      height: 11.7vw;
+      color: var(--color-white);
+      background-color: var(--color-primary);
+    }
+
+    .top-prev:active {
+      background-color: var(--color-primary-hover);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .modalAddress-modalAddressDetail {
+    left: calc(50% - 334px);
+    width: 668px;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: 20px;
+
+    .modalAddressDetail-header {
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--color-gray-100);
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .header-close {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .modalAddressDetail-content {
+      padding: 20px 16px;
+      gap: 32px;
+
+      .content-address {
+        gap: 8px;
+
+        .address-title {
+          font-size: 15px;
+        }
+
+        .address-text {
+          font-size: 15px;
+        }
+      }
+
+      .content-input {
+        gap: 8px;
+
+        .input-title {
+          font-size: 15px;
+        }
+
+        .input-container {
+          margin-top: 4px;
+          border-bottom: 2px solid var(--color-gray-250);
+
+          .input-field {
+            font-size: 15px;
+            margin-bottom: 8px;
+          }
+        }
+
+        .input-info {
+          font-size: 11px;
+        }
+      }
+
+      .content-result {
+        gap: 8px;
+
+        .result-title {
+          font-size: 15px;
+        }
+
+        .result-container {
+          border-radius: 16px;
+          border: 1px solid var(--color-gray-250);
+          padding: 16px;
+
+          .result-text {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    .modalAddressDetail-button {
+      padding: 0 16px;
+      padding-top: 12px;
+      gap: 8px;
+
+      button {
+        border-radius: 16px;
+        font-size: 16px;
+      }
+
+      .button-cancel {
+        height: 44px;
+        border: 1px solid var(--color-gray-250);
+      }
+
+      .button-confirm {
+        height: 44px;
+      }
+    }
+  }
+}

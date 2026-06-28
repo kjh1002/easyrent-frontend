@@ -1,0 +1,116 @@
+.alarm {
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: 15.2vw;
+  padding-bottom: 11.3vw;
+  background-color: var(--color-white);
+
+  .alarm-list {
+    width: 100%;
+    margin-top: 6.4vw;
+
+    .alarm-item {
+      width: 100%;
+      height: 22.3vw;
+      display: flex;
+      align-items: center;
+      padding: 6.4vw;
+      background-color: var(--color-white);
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+
+      &.unread {
+        background-color: var(--overlay-primary-lighter-19);
+      }
+
+      &.read {
+        opacity: 0.5;
+      }
+
+      .alarm-itemIcon {
+        display: flex;
+        justify-content: center;
+
+        .icon-image {
+          width: 8.5vw;
+          height: 8.5vw;
+        }
+      }
+
+      .alarm-content {
+        margin-left: 2.7vw;
+        width: 100%;
+
+        .alarm-itemHeader {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 4px;
+
+          .alarm-itemLabel {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-gray-650);
+          }
+
+          .alarm-itemTime {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-gray-500);
+          }
+        }
+
+        .alarm-itemMessage {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.4vw;
+          color: var(--color-gray-700);
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .alarm {
+    padding-top: 57px;
+    padding-bottom: 80px;
+
+    .alarm-list {
+      margin-top: 24px;
+
+      .alarm-item {
+        height: 80px;
+        padding: 24px;
+
+        .alarm-itemIcon {
+          .icon-image {
+            width: 32px;
+            height: 32px;
+          }
+        }
+
+        .alarm-content {
+          margin-left: 10px;
+
+          .alarm-itemHeader {
+            .alarm-itemLabel {
+              font-size: 12px;
+            }
+
+            .alarm-itemTime {
+              font-size: 12px;
+            }
+          }
+
+          .alarm-itemMessage {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+}

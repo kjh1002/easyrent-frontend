@@ -1,0 +1,341 @@
+import { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import iconAnalysis from '@img/pay/iconAnalysis.svg'
+import iconAnalysisFail from '@img/pay/iconAnalysisFail.svg'
+import iconCheckGreen from '@img/pay/iconCheckGreen.svg'
+import iconCheckRed from '@img/pay/iconCheckRed.svg'
+import '../../styles/payContract/ModalAnalysis.css'
+import {
+  analyzeContractFileAsync,
+  FILE_TYPE_LABELS,
+  deleteDraftRent,
+} from '../../js/apis/contracts/contracts'
+import { createContract, updateContract, getUploadUrl } from '../../js/apis/contract'
+import { BANKS_BY_ID } from './3rd/banks'
+
+export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, redirectPath, isEditMode, contractId, pendingPatchBody, onUpdateComplete }) {
+  const navigate = useNavigate()
+
+  const [completedResults, setCompletedResults] = useState([])
+  const [totalFiles, setTotalFiles] = useState(0)
+  const [isCreatingContract, setIsCreatingContract] = useState(false)
+  const [createdContractId, setCreatedContractId] = useState(null)
+  // 신규 모드에서 mount 직후 생성된 PENDING 계약 ID
+  const [pendingContractId, setPendingContractId] = useState(null)
+  const pendingContractIdRef = useRef(null)
+  // mount 당 1회 실행 보장. files prop 이 매 렌더마다 새 배열 ref 로 전달돼
+  // useEffect 가 재실행되어 createContract 가 중복 호출되는 것을 방지.
+  const hasStartedRef = useRef(false)
+
+  const isComplete = totalFiles > 0 && completedResults.length === totalFiles
+  const hasFailed = completedResults.some(r => r.status === 'fail')
+
+  // 신규 생성 모드: draftData + rentId 있고 isEditMode 아님
+  const isNewMode = !isEditMode && !!draftData && !!rentId
+
+  useEffect(() => {
+    if (files.length === 0) return
+    if (hasStartedRef.current) return
+    hasStartedRef.current = true
+
+    setTotalFiles(files.length)
+    setCompletedResults([])
+    let isMounted = true
+
+    const run = async () => {
+      let analyzeContractId = isEditMode ? contractId : null
+
+      if (isNewMode) {
+        // 1) 모달이 뜬 즉시 파일 업로드 + 계약 생성 (status=PENDING)
+        //    → 사용자가 이탈/잠금하더라도 데이터는 살아남음
+        try {
+          const created = await uploadFilesAndCreateNewContract()
+          if (!isMounted) return
+          analyzeContractId = created.contractId
+          pendingContractIdRef.current = created.contractId
+          setPendingContractId(created.contractId)
+        } catch (err) {
+          if (!isMounted) return
+          if (import.meta.env.DEV) console.error('계약 사전 생성 실패:', err)
+          alert('계약 등록 중 오류가 발생했습니다. 다시 시도해주세요.')
+          return
+        }
+      }
+
+      // 2) 분석 잡 enqueue + 폴링. contractId 전달 시 워커가 분석 성공하면 PENDING → ACTIVE 전이
+      files.forEach((file) => {
+        analyzeContractFileAsync(file.file, file.type, {
+          contractId: analyzeContractId,
+        })
+          .then((result) => {
+            if (!isMounted) return
+            setCompletedResults((prev) => [
+              ...prev,
+              {
+                fileType: result.fileType,
+                fileName: result.fileName,
+                status: result.success ? 'success' : 'fail',
+                failReason: result.failReason,
+              }
+            ])
+          })
+          .catch(() => {
+            if (!isMounted) return
+            setCompletedResults((prev) => [
+              ...prev,
+              {
+                fileType: file.type,
+                fileName: file.file.name,
+                status: 'fail',
+                failReason: '네트워크 오류가 발생했습니다',
+              }
+            ])
+          })
+      })
+    }
+
+    run()
+
+    return () => {
+      isMounted = false
+      // 신규 모드는 contract 가 이미 영속화돼 있어 이탈해도 안전. 분석은 백그라운드에서 계속.
+    }
+  }, [files])
+
+  const firstFailReason = completedResults.find(r => r.status === 'fail')?.failReason
+
+  /** 신규 모드: 파일 업로드 + 신규 contract 생성 (status=PENDING). 분석 결과와 무관하게 즉시 수행. */
+  const uploadFilesAndCreateNewContract = async () => {
+    setIsCreatingContract(true)
+    try {
+      const uploadedFileUrls = []
+      for (const fileData of files) {
+        const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
+        await fetch(uploadUrl, {
+          method: 'PUT',
+          body: fileData.file,
+          headers: { 'Content-Type': fileData.file.type },
+        })
+        uploadedFileUrls.push(fileUrl)
+      }
+
+      const fileUrlMap = {}
+      files.forEach((fileData, index) => {
+        const url = uploadedFileUrls[index]
+        if (!url) return
+        if (fileData.type === 'lease' && !fileUrlMap.contractFileUrl) {
+          fileUrlMap.contractFileUrl = url
+        } else if (fileData.type === 'extension' && !fileUrlMap.extensionFileUrl) {
+          fileUrlMap.extensionFileUrl = url
+        } else if (fileData.type === 'business' && !fileUrlMap.businessFileUrl) {
+          fileUrlMap.businessFileUrl = url
+        }
+      })
+
+      const contractData = {
+        tenantName: draftData.firstData?.name || '',
+        landlordName: draftData.thirdData?.nameData?.lessorName || '',
+        landlordBankName: BANKS_BY_ID[draftData.thirdData?.bankData?.selectedBank]?.label || '',
+        landlordAccountNumber: draftData.thirdData?.bankData?.accountNumber || '',
+        landlordDepositorName: draftData.thirdData?.nameData?.depositorName || draftData.thirdData?.nameData?.lessorName || '',
+        propertyAddress: draftData.secondData?.addressSelection?.address?.title || '',
+        propertyAddressDetail: draftData.secondData?.addressSelection?.addressDetail || '',
+        propertyAddressAlias: draftData.secondData?.addressSelection?.alias || '',
+        isCorporate: draftData.thirdData?.nameData?.isCorporation || false,
+        rentAmount: draftData.fourthData?.isAmountDifferent && draftData.fourthData?.contractRent
+          ? parseInt(draftData.fourthData.contractRent.replace(/,/g, '') || '0')
+          : parseInt(draftData.firstData?.rent?.replace(/,/g, '') || '0'),
+        managementFee: draftData.firstData?.hasManagementFee ? parseInt(draftData.firstData?.managementFee?.replace(/,/g, '') || '0') : 0,
+        contractRentAmount: draftData.fourthData?.contractRent ? parseInt(draftData.fourthData?.contractRent?.replace(/,/g, '') || '0') : null,
+        isExtended: draftData.fourthData?.isContractExtended || false,
+        paymentType: draftData.secondData?.dateSelection?.autoDay ? 'RECURRING' : 'ONE_TIME',
+        paymentDay: draftData.secondData?.dateSelection?.autoDay || null,
+        oneTimePaymentDate: draftData.secondData?.dateSelection?.manualDate || null,
+        contractFileUrl: fileUrlMap.contractFileUrl || '',
+        extensionFileUrl: fileUrlMap.extensionFileUrl || null,
+        businessFileUrl: fileUrlMap.businessFileUrl || null,
+      }
+
+      const result = await createContract(contractData)
+      try { await deleteDraftRent(rentId) } catch (_) {}
+      return { contractId: result.id }
+    } finally {
+      setIsCreatingContract(false)
+    }
+  }
+
+  /**
+   * 수정 모드 흐름: 분석 성공/실패 후 PATCH. statusOverride 가 전달되면 PATCH body 에 포함되어
+   * 같은 트랜잭션에서 상태를 덮어쓴다 (수동 검수 요청 시 REVIEW_PENDING). 분리된 API 호출보다
+   * 안전 — onUpdateComplete 의 navigate 와 race 가 없다.
+   */
+  const uploadFilesAndUpdateContract = async (statusOverride) => {
+    try {
+      setIsCreatingContract(true)
+      const uploadedFileUrls = []
+      for (const fileData of files) {
+        const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
+        await fetch(uploadUrl, {
+          method: 'PUT',
+          body: fileData.file,
+          headers: { 'Content-Type': fileData.file.type },
+        })
+        uploadedFileUrls.push(fileUrl)
+      }
+
+      const fileUrlMap = {}
+      files.forEach((fileData, index) => {
+        const url = uploadedFileUrls[index]
+        if (!url) return
+        if (fileData.type === 'lease' && !fileUrlMap.contractFileUrl) {
+          fileUrlMap.contractFileUrl = url
+        } else if (fileData.type === 'extension' && !fileUrlMap.extensionFileUrl) {
+          fileUrlMap.extensionFileUrl = url
+        } else if (fileData.type === 'business' && !fileUrlMap.businessFileUrl) {
+          fileUrlMap.businessFileUrl = url
+        }
+      })
+
+      const mergedBody = {
+        ...(pendingPatchBody || {}),
+        contractFileUrl: fileUrlMap.contractFileUrl ?? pendingPatchBody?.contractFileUrl,
+        extensionFileUrl: fileUrlMap.extensionFileUrl ?? pendingPatchBody?.extensionFileUrl,
+        businessFileUrl: fileUrlMap.businessFileUrl ?? pendingPatchBody?.businessFileUrl,
+        ...(statusOverride ? { status: statusOverride } : {}),
+      }
+      const body = Object.fromEntries(
+        Object.entries(mergedBody).filter(([, v]) => v !== undefined && v !== '')
+      )
+      await updateContract(contractId, body)
+      if (rentId) {
+        try { await deleteDraftRent(rentId) } catch (_) {}
+      }
+      onUpdateComplete?.()
+    } catch (error) {
+      if (import.meta.env.DEV) console.error('계약 수정 실패:', error)
+      alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
+      setIsCreatingContract(false)
+    }
+  }
+
+  // 분석 완료 시 처리: 신규 모드는 단순 navigate, 수정 모드는 PATCH 호출
+  useEffect(() => {
+    if (!isComplete || hasFailed || createdContractId) return
+
+    if (isNewMode) {
+      const id = pendingContractIdRef.current
+      if (!id) return
+      setCreatedContractId(id)
+      setTimeout(() => {
+        if (redirectPath === '/pay/contract/detail') {
+          navigate(`/pay/contract/detail/${id}`)
+        } else {
+          navigate(redirectPath || `/pay/contract/detail/${id}`)
+        }
+      }, 1000)
+      return
+    }
+
+    if (isEditMode && pendingPatchBody && !isCreatingContract) {
+      uploadFilesAndUpdateContract()
+    }
+  }, [isComplete, hasFailed, isCreatingContract, createdContractId])
+
+  // 실패 후 "직접 검수 요청": DRAFT/REGISTERED → REVIEW_PENDING 전이 후 detail 로 이동
+  const handleManualRequest = async () => {
+    if (!files?.length) return
+
+    if (isNewMode) {
+      const id = pendingContractIdRef.current
+      if (!id) {
+        alert('계약 등록이 완료되지 않았어요. 잠시 후 다시 시도해주세요.')
+        return
+      }
+      try {
+        await updateContract(id, { status: 'REVIEW_PENDING' })
+      } catch (err) {
+        if (import.meta.env.DEV) console.error('수동 검수 요청 실패:', err)
+        alert('수동 검수 요청 중 오류가 발생했습니다. 다시 시도해주세요.')
+        return
+      }
+      navigate(`/pay/contract/detail/${id}`)
+      return
+    }
+
+    if (isEditMode && pendingPatchBody) {
+      const firstFile = files[0]?.file
+      if (!(firstFile instanceof File)) {
+        alert('계약서 파일을 다시 등록해주세요.')
+        return
+      }
+      await uploadFilesAndUpdateContract('REVIEW_PENDING')
+    }
+  }
+
+  const handleRetry = () => {
+    onRetry?.()
+  }
+
+  return (
+    <>
+      <div className='payContract-overlay'></div>
+      <div className='payContract-modalAnalysis'>
+        <div className='modalAnalysis-title'>
+          <img
+            className='title-icon'
+            src={hasFailed ? iconAnalysisFail : iconAnalysis}
+            alt=""
+          />
+          <p className='title-name'>
+            {hasFailed
+              ? '문서 검증에 실패했어요'
+              : 'AI가 첨부 파일을 분석 중이에요'}
+          </p>
+          <p className='title-desciption'>
+            {hasFailed ? firstFailReason : '잠시만 기다려 주세요'}
+          </p>
+        </div>
+        <div className='modalAnalysis-content'>
+          {files.map((file, index) => {
+            const result = completedResults.find(r => r.fileType === file.type)
+            return (
+              <div
+                key={index}
+                className={`content-status ${result?.status === 'fail' ? 'fail' : ''} ${!result ? 'pending' : ''}`}
+              >
+                {result ? (
+                  <img
+                    className='status-icon'
+                    src={result.status === 'success' ? iconCheckGreen : iconCheckRed}
+                    alt=""
+                  />
+                ) : (
+                  <div className='status-spinner' />
+                )}
+                <p className='status-text'>{FILE_TYPE_LABELS[file.type] || file.file.name}</p>
+              </div>
+            )
+          })}
+        </div>
+        {isComplete && hasFailed && (
+          <div className='modalAnalysis-button'>
+            <button
+              className='button-top'
+              onClick={handleManualRequest}
+              disabled={isCreatingContract}
+            >
+              <div className='button-title'>직접 검수 요청</div>
+              <div className='button-desciption'>
+                {isCreatingContract ? '등록 중...' : '최대 1일 소요'}
+              </div>
+            </button>
+            <button className='button-bottom' onClick={handleRetry} disabled={isCreatingContract}>
+              다시 시도
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}

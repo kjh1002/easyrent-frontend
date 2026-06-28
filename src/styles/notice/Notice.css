@@ -1,0 +1,13 @@
+.notice{
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 95%, var(--color-white) 100%);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .notice {
+    padding-bottom: 40px;
+  }
+}

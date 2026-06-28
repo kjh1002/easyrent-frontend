@@ -1,0 +1,106 @@
+.contract-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5.3vw 4.3vw;
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-e5e8eb);
+  border-radius: 3.2vw;
+  margin-bottom: 3.2vw;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.contract-list-item:hover {
+  background: var(--color-neutral-f8f9fa);
+  border-color: var(--color-primary-accent);
+}
+
+.contract-list-item:active {
+  transform: scale(0.98);
+}
+
+.contract-item-left {
+  display: flex;
+  align-items: center;
+  gap: 3.2vw;
+  flex: 1;
+}
+
+.contract-item-icon {
+  width: 10.7vw;
+  height: 10.7vw;
+  flex-shrink: 0;
+}
+
+.contract-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vw;
+}
+
+.info-address {
+  font-size: 4.3vw;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.info-amount {
+  font-size: 3.7vw;
+  font-weight: 500;
+  color: var(--color-neutral-4a5568);
+  margin: 0;
+}
+
+.info-date {
+  font-size: 3.5vw;
+  font-weight: 400;
+  color: var(--color-primary-accent);
+  margin: 0;
+}
+
+.contract-item-arrow {
+  width: 5.3vw;
+  height: 5.3vw;
+  flex-shrink: 0;
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .contract-list-item {
+    padding: 20px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .contract-item-left {
+    gap: 12px;
+  }
+
+  .contract-item-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contract-item-info {
+    gap: 4px;
+  }
+
+  .info-address {
+    font-size: 16px;
+  }
+
+  .info-amount {
+    font-size: 14px;
+  }
+
+  .info-date {
+    font-size: 13px;
+  }
+
+  .contract-item-arrow {
+    width: 20px;
+    height: 20px;
+  }
+}

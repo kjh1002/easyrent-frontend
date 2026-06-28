@@ -1,0 +1,65 @@
+.signUp{
+    width: 100%;
+    min-height: 100dvh;
+    padding: 0 4.5vw;
+    overflow-x: hidden;
+    .signUp-header{
+        padding: 5.3vw 0;
+        .header-back{
+            height: 5.3vw;
+            width: 5.3vw;
+        }
+    }
+    .signUp-content.slide-out-left{
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    .signUp-content.slide-out-right{
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    .signUp-content.slide-in-right{
+        animation: slideInRight 0.3s ease forwards;
+    }
+    .signUp-content.slide-in-left{
+        animation: slideInLeft 0.3s ease forwards;
+    }
+}
+
+@keyframes slideInRight{
+    from{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft{
+    from{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 태블릿 이상 (768px~) */
+@media screen and (min-width: 690px) {
+    .signUp{
+        padding: 30px 17px;
+        .signUp-header{
+            padding: 20px 0;
+            .header-back{
+                height: 20px;
+                width: 20px;
+            }
+        }
+    }
+}

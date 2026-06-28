@@ -1,0 +1,32 @@
+.button-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    .section-kakao,
+    .section-naver{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+        img{
+            width: 80vw;
+        }
+    }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+    .button-section{
+        .section-kakao,
+        .section-naver{
+            img{
+                width: 328px;
+            }
+        }
+    }
+}

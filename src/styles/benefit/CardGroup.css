@@ -1,0 +1,209 @@
+.benefit-cardGroup {
+  width: 100%;
+  padding: 5.3vw 4.3vw;
+  display: flex;
+  gap: 2.1vw;
+  position: absolute;
+  top: calc(15.2vw + 14.4vw);
+
+  .cardGroup-card {
+    flex: 1;
+    height: 32.3vw;
+    position: relative;
+    padding: 4.3vw;
+
+    .card-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 32.3vw;
+      border-radius: 4.1vw;
+    }
+
+    .card-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--overlay-transparent);
+      border-radius: 4.3vw;
+      pointer-events: none;
+      transition: background-color 0.1s ease;
+    }
+
+    .card-content {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: calc(100% - 8.5vw);
+      height: calc(100% - 8.5vw);
+
+      .content-text {
+
+        .text-header {
+          height: 4.3vw;
+          display: flex;
+          align-items: center;
+
+          .header-label {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-white);
+
+            .highlight {
+              font-weight: 600;
+            }
+          }
+
+          .header-infoButton {
+            margin-left: 1.6vw;
+            width: 4vw;
+            height: 4vw;
+            border: none;
+            outline: none;
+            background-color: transparent;
+
+            .button-image {
+              width: 4vw;
+              height: 4vw;
+            }
+          }
+        }
+
+        .text-amount {
+          margin-top: 1.1vw;
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 6.9vw;
+          color: var(--color-white);
+        }
+      }
+
+      .content-button {
+        display: flex;
+        justify-content: flex-end;
+
+        .button-detail {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: fit-content;
+          height: 6.1vw;
+          background-color: var(--overlay-white-30);
+          backdrop-filter: blur(2.7vw);
+          -webkit-backdrop-filter: blur(2.7vw);
+          border: none;
+          border-radius: 999px;
+          padding: 0 2.1vw;
+          text-decoration: none;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            padding: 0.4vw;
+            background: linear-gradient( 156deg, var(--overlay-white-50), var(--overlay-white-01), var(--overlay-white-50));            -webkit-mask:
+              linear-gradient(var(--color-white) 0 0) content-box,
+              linear-gradient(var(--color-white) 0 0);
+            mask:
+              linear-gradient(var(--color-white) 0 0) content-box,
+              linear-gradient(var(--color-white) 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+          }
+
+          .button-text {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-white);
+          }
+        }
+      }
+    }
+
+    &:has(.button-detail:active) .card-overlay {
+      background-color: var(--overlay-black-20);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .benefit-cardGroup {
+    top: calc(57px + 54px);
+    padding: 20px 16px;
+    gap: 8px;
+
+    .cardGroup-card {
+      height: 121px;
+      padding: 16px;
+
+      .card-bg {
+        height: 121px;
+        border-radius: 16px;
+      }
+
+      .card-overlay {
+        border-radius: 16px;
+      }
+
+      .card-content {
+        width: calc(100% - 32px);
+        height: calc(100% - 32px);
+
+        .content-text {
+
+          .text-header {
+            height: 16px;
+
+            .header-label {
+              font-size: 12px;
+            }
+
+            .header-infoButton {
+              margin-left: 6px;
+              width: 15px;
+              height: 15px;
+
+              .button-image {
+                width: 15px;
+                height: 15px;
+              }
+            }
+          }
+
+          .text-amount {
+            margin-top: 4px;
+            font-size: 26px;
+          }
+        }
+
+        .content-button {
+          .button-detail {
+            height: 23px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 999px;
+            padding: 0 8px;
+            text-decoration: none;
+
+            &::before {
+              padding: 1.5px;
+            }
+
+            .button-text {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

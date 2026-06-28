@@ -1,0 +1,227 @@
+.payDetail-content {
+  padding: 20.5vw 4.3vw 13.3vw 4.3vw;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  gap: 2.1vw;
+
+  .content-address {
+    padding: 4.8vw 4.3vw 3.7vw 4.3vw;
+    display: flex;
+    gap: 1.6vw;
+    border-radius: 4.3vw;
+    background-color: var(--color-primary);
+
+    .address-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+    }
+
+    .address-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6vw;
+
+      .text-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-white);
+      }
+
+      .text-description {
+        font-family: 'Pretendard';
+        font-weight: 400;
+        font-size: 3.7vw;
+        color: var(--color-white);
+      }
+    }
+  }
+
+  .content-info {
+    width: 100%;
+    padding: 3.7vw 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1vw;
+    border-radius: 3.7vw;
+    background-color: var(--color-gray-100);
+
+    .info-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+    }
+
+    .info-text {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.7vw;
+      color: var(--color-primary);
+
+      .highlight {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .content-container {
+    width: 100%;
+    padding: 4.3vw;
+    border-radius: 4.3vw;
+    background-color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    gap: 4.3vw;
+
+    .container-title {
+      width: 100%;
+      padding-bottom: 1.6vw;
+      border-bottom: 0.3vw solid var(--color-gray-100);
+
+      .title-text {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.5vw;
+        color: var(--color-gray-750);
+      }
+    }
+
+    .container-text {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .text-name {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-gray-650);
+
+        &.highlight {
+          font-size: 4.5vw;
+        }
+      }
+
+      .text-value {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 4.3vw;
+        color: var(--color-gray-650);
+
+        &.highlight {
+          font-size: 4.5vw;
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  .content-delete {
+    width: 100%;
+    height: 11.2vw;
+    border: none;
+    outline: none;
+    border-radius: 3.2vw;
+    background-color: var(--color-error-bg);
+    text-align: center;
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4vw;
+    color: var(--color-error);
+  }
+
+  .content-delete:active {
+    border: 0.3vw solid var(--color-error);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payDetail-content {
+    padding: 77px 16px 50px 16px;
+    gap: 8px;
+
+    .content-address {
+      padding: 18px 16px 14px 16px;
+      gap: 6px;
+      border-radius: 16px;
+
+      .address-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .address-text {
+        gap: 6px;
+
+        .text-title {
+          font-size: 16px;
+        }
+
+        .text-description {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .content-info {
+      padding: 14px 0;
+      gap: 4px;
+      border-radius: 14px;
+
+      .info-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .info-text {
+        font-size: 14px;
+      }
+    }
+
+    .content-container {
+      padding: 16px;
+      border-radius: 16px;
+      gap: 16px;
+
+      .container-title {
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--color-gray-100);
+
+        .title-text {
+          font-size: 17px;
+        }
+      }
+
+      .container-text {
+        .text-name {
+          font-size: 16px;
+
+          &.highlight {
+            font-size: 17px;
+          }
+        }
+
+        .text-value {
+          font-size: 16px;
+
+          &.highlight {
+            font-size: 17px;
+          }
+        }
+      }
+    }
+
+    .content-delete {
+      height: 42px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .content-delete:active {
+      border: 1px solid var(--color-error);
+    }
+  }
+}

@@ -1,0 +1,122 @@
+.gasBillAdd-footer {
+  margin: auto 4.3vw 0 4.3vw;
+
+  .gasBillAdd-noticeTitle {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-650);
+  }
+
+  .gasBillAdd-noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin: 2.1vw 0 8vw 0;
+
+    .gasBillAdd-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5vw;
+
+      .gasBillAdd-noticeIcon {
+        width: 3.2vw;
+        height: 3.2vw;
+      }
+
+      .gasBillAdd-noticeText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-650);
+        word-break: keep-all;
+      }
+    }
+  }
+
+  .gasBillAdd-button {
+    width: 100%;
+    height: 12.8vw;
+    text-align: center;
+    border: none;
+    border-radius: 4.3vw;
+    outline: none;
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4.3vw;
+    color: var(--color-white);
+    background-color: var(--color-primary-light);
+
+    &.active {
+      background-color: var(--color-primary);
+    }
+
+    &.loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.1vw;
+      background-color: var(--color-primary);
+    }
+
+    .button-spinner {
+      width: 5.3vw;
+      height: 5.3vw;
+      border: 0.5vw solid var(--overlay-white-30);
+      border-top-color: var(--color-white);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .gasBillAdd-footer {
+    margin: auto 16px 0 16px;
+
+    .gasBillAdd-noticeTitle {
+      font-size: 14px;
+    }
+
+    .gasBillAdd-noticeList {
+      gap: 6px;
+      margin: 8px 0 30px 0;
+
+      .gasBillAdd-notice {
+        gap: 2px;
+
+        .gasBillAdd-noticeIcon {
+          width: 12px;
+          height: 12px;
+        }
+
+        .gasBillAdd-noticeText {
+          font-size: 11px;
+        }
+      }
+    }
+
+    .gasBillAdd-button {
+      height: 48px;
+      border-radius: 16px;
+      font-size: 16px;
+
+      &.loading {
+        gap: 8px;
+      }
+
+      .button-spinner {
+        width: 20px;
+        height: 20px;
+        border-width: 2px;
+      }
+    }
+  }
+}

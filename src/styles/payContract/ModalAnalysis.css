@@ -1,0 +1,330 @@
+@keyframes modalAnalysisFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalAnalysisFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalAnalysisSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalAnalysisSlideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes modalAnalysisSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes contentStatusAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payContract-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  animation: modalAnalysisFadeIn 0.2s ease-out;
+}
+
+.payContract-overlay.closing {
+  animation: modalAnalysisFadeOut 0.2s ease-out forwards;
+}
+
+.payContract-modalAnalysis {
+  animation: modalAnalysisSlideDown 0.3s ease-out;
+  position: fixed;
+  top: 20dvh;
+  left: calc(50% - 43.7vw);
+  z-index: 100;
+  width: 87.5vw;
+  padding: 4.3vw;
+  border-radius: 4.3vw;
+  background-color: var(--color-white);
+
+  &.closing {
+    animation: modalAnalysisSlideUp 0.2s ease-out forwards;
+  }
+
+  .modalAnalysis-close {
+    position: absolute;
+    top: 4.3vw;
+    right: 4.3vw;
+    width: 6.4vw;
+    height: 6.4vw;
+    cursor: pointer;
+
+    &.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+      cursor: default;
+    }
+  }
+
+  .modalAnalysis-title {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.1vw;
+
+    .title-icon {
+      width: 19.2vw;
+      height: 19.2vw;
+      margin-bottom: 3.2vw;
+    }
+
+    .title-name {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-750);
+      margin-bottom: 1.1vw;
+    }
+
+    .title-desciption {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.7vw;
+      color: var(--color-gray-650);
+    }
+  }
+
+  .modalAnalysis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-top: 6.4vw;
+
+    .content-status {
+      width: 100%;
+      height: 10.7vw;
+      padding: 0 5.3vw;
+      display: flex;
+      align-items: center;
+      gap: 2.1vw;
+      border-radius: 2.1vw;
+      background-color: var(--color-gray-100);
+      animation: contentStatusAppear 0.3s ease-out backwards;
+
+      .status-icon {
+        width: 5.3vw;
+        height: 5.3vw;
+      }
+
+      .status-spinner {
+        width: 5.3vw;
+        height: 5.3vw;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 0.5vw solid var(--color-gray-350);
+        border-top-color: var(--color-gray-650);
+        animation: modalAnalysisSpinner 0.8s linear infinite;
+      }
+
+      .status-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 4vw;
+        color: var(--color-success);
+      }
+
+      &.pending {
+        .status-text {
+          color: var(--color-gray-750);
+        }
+      }
+
+      &.fail {
+        background-color: var(--color-error-bg);
+
+        .status-text {
+          color: var(--color-error);
+        }
+      }
+    }
+  }
+
+  .modalAnalysis-button {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 8.5vw;
+
+    .button-top {
+      width: 100%;
+      height: 13.9vw;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      border: 0.3vw solid var(--color-gray-250);
+      background-color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.1vw;
+
+      .button-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-gray-650);
+      }
+
+      .button-desciption {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-500);
+      }
+    }
+
+    .button-top:active {
+      background-color: var(--color-gray-100);
+    }
+
+    .button-bottom {
+      width: 100%;
+      height: 13.9vw;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      background-color: var(--color-primary);
+      text-align: center;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+    }
+
+    .button-bottom:active {
+      background-color: var(--color-primary-hover);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payContract-modalAnalysis {
+    left: calc(50% - 164px);
+    width: 328px;
+    padding: 16px;
+    border-radius: 16px;
+
+    .modalAnalysis-title {
+      margin-top: 8px;
+
+      .title-icon {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 12px;
+      }
+
+      .title-name {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+
+      .title-desciption {
+        font-size: 14px;
+      }
+    }
+
+    .modalAnalysis-content {
+      gap: 4px;
+      margin-top: 24px;
+
+      .content-status {
+        height: 40px;
+        padding: 0 20px;
+        gap: 8px;
+        border-radius: 8px;
+
+        .status-icon {
+          width: 20px;
+          height: 20px;
+        }
+
+        .status-spinner {
+          width: 20px;
+          height: 20px;
+          border-width: 2px;
+        }
+
+        .status-text {
+          font-size: 15px;
+        }
+      }
+    }
+
+    .modalAnalysis-button {
+      gap: 6px;
+      margin-top: 32px;
+
+      .button-top {
+        height: 52px;
+        border-radius: 16px;
+        border: 1px solid var(--color-gray-250);
+        gap: 8px;
+
+        .button-title {
+          font-size: 16px;
+        }
+
+        .button-desciption {
+          font-size: 13px;
+        }
+      }
+
+      .button-bottom {
+        height: 52px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

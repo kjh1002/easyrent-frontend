@@ -1,0 +1,74 @@
+.header {
+  height: 15.2vw;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.3vw 4.3vw 0 4.3vw;
+  background-color: var(--color-white);
+  z-index: 100;
+
+  .header-logo {
+    .logo-image {
+      height: 5.3vw;
+      width: auto;
+    }
+  }
+
+  .header-button {
+    display: flex;
+    gap: 3.2vw;
+
+    .header-alarm {
+      .alarm-icon {
+        width: 6.4vw;
+      }
+    }
+
+    .header-menu {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+}
+
+.header-shadow {
+  box-shadow: 0 0.5vw var(--overlay-black-10);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .header {
+    height: 57px;
+    width: 690px;
+    padding: 5px 16px 0 16px;
+
+    .header-logo {
+      .logo-image {
+        height: 20px;
+        width: auto;
+      }
+    }
+
+    .header-button {
+      gap: 12px;
+
+      .header-alarm {
+        .alarm-icon {
+          width: 24px;
+        }
+      }
+
+      .header-menu {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  .header-shadow {
+    box-shadow: 0 2px var(--overlay-black-10);
+  }
+}

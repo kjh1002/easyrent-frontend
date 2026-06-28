@@ -1,0 +1,361 @@
+.payDetail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1vw;
+  background-color: var(--color-gray-100);
+  width: 100%;
+  padding: 15.2vw 4.3vw 13.4vw 4.3vw;
+
+  .payDetail-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-top: 7.5vw;
+
+    .payDetail-summaryTop {
+      display: flex;
+      justify-content: space-between;
+
+      .payDetail-summaryAmount {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 6.9vw;
+        color: var(--color-gray-750);
+      }
+
+      .payDetail-summaryBadge {
+        width: 17.3vw;
+        height: 7.5vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background-color: var(--color-primary-lighter);
+
+        .payDetail-summaryBadgeText {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 3.2vw;
+          color: var(--color-primary);
+        }
+      }
+    }
+
+    .payDetail-summaryId {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.2vw;
+      color: var(--color-gray-500);
+      margin-bottom: 4vw;
+    }
+
+    .payDetail-summaryBottom {
+      width: 100%;
+      height: 12vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-primary);
+      border-radius: 4.3vw;
+      background-color: var(--color-white);
+
+      .payDetail-summaryInfo {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.2vw;
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  .payDetail-card {
+    width: 100%;
+    padding: 4.3vw;
+    background-color: var(--color-white);
+    border-radius: 4.3vw;
+
+    .payDetail-cardHeader {
+      .payDetail-cardTitle {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.5vw;
+        color: var(--color-gray-750);
+      }
+
+      .payDetail-cardDivider {
+        width: 100%;
+        height: 0.3vw;
+        background-color: var(--color-gray-100);
+        margin-top: 2vw;
+      }
+
+      &.payDetail-cardHeaderSub {
+        margin-top: 7.5vw;
+      }
+    }
+
+    .payDetail-cardBody {
+      display: flex;
+      flex-direction: column;
+      gap: 3.8vw;
+      margin-top: 4.3vw;
+
+      .payDetail-cardRow {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 4vw;
+
+        .payDetail-cardLabel {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 4vw;
+          color: var(--color-gray-600);
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+
+        .payDetail-cardValue {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 4vw;
+          color: var(--color-gray-600);
+          text-align: right;
+          word-break: keep-all;
+          overflow-wrap: break-word;
+          min-width: 0;
+        }
+      }
+
+      .payDetail-cardTotal {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 3.2vw;
+
+        .payDetail-cardTotalLabel {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 5.3vw;
+          color: var(--color-gray-700);
+        }
+
+        .payDetail-cardTotalValue {
+          font-family: 'Pretendard';
+          font-weight: 600;
+          font-size: 5.3vw;
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  .payDetail-cancelButton {
+    width: 100%;
+    height: 11.7vw;
+    outline: none;
+    text-align: center;
+    border: 1px solid var(--color-error);
+    border-radius: 3.2vw;
+    background-color: var(--color-white);
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4vw;
+    color: var(--color-error);
+  }
+
+  /* 상태별 cancel 버튼 색상 슬롯 (background-color / color / border-color 만 채워 사용) */
+  .payDetail-cancelButton.status-transferring {
+    border-color: var(--color-gray-400);
+    background-color: var(--color-gray-100);
+    color: var(--color-gray-600);
+  }
+
+  .payDetail-cancelButton.status-cancelled {
+    border-color: var(--color-gray-400);
+    background-color: var(--color-gray-400);
+    color: var(--color-white);
+  }
+
+  /* 결제 완료 상태별 색상 슬롯 (background-color / color 만 채워 사용) */
+  .payDetail-summary.status-completed {
+    .payDetail-summaryBadge {
+      background-color: var(--color-primary-lighter);
+    }
+
+    .payDetail-summaryBadgeText {
+      color: var(--color-primary);
+    }
+
+    .payDetail-summaryBottom {
+      border-color: var(--color-primary);
+    }
+
+    .payDetail-summaryInfo {
+      color: var(--color-primary);
+    }
+  }
+
+  .payDetail-summary.status-transferring {
+    .payDetail-summaryBadge {
+      background-color: var(--overlay-success-08);
+    }
+
+    .payDetail-summaryBadgeText {
+      color: var(--color-success);
+    }
+
+    .payDetail-summaryBottom {
+      border-color: var(--color-success);
+    }
+
+    .payDetail-summaryInfo {
+      color: var(--color-success);
+    }
+  }
+
+  .payDetail-summary.status-transferred {
+    .payDetail-summaryBadge {
+      background-color: var(--color-primary-lighter);
+    }
+
+    .payDetail-summaryBadgeText {
+      color: var(--color-primary);
+    }
+
+    .payDetail-summaryBottom {
+      border-color: var(--color-primary);
+    }
+
+    .payDetail-summaryInfo {
+      color: var(--color-primary);
+    }
+  }
+
+  &.cansel {
+    .payDetail-summary {
+      .payDetail-summaryTop {
+        .payDetail-summaryAmount {
+          text-decoration: line-through;
+          color: var(--color-gray-600);
+        }
+
+        .payDetail-summaryBadge {
+          background-color: var(--color-error-bg-1);
+
+          .payDetail-summaryBadgeText {
+            color: var(--color-error);
+          }
+        }
+      }
+    }
+
+    .payDetail-card {
+      .payDetail-cardBody {
+        .payDetail-cardTotal {
+          .payDetail-cardTotalValue {
+            color: var(--color-error);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payDetail-content {
+    gap: 8px;
+    padding: 57px 16px 50px 16px;
+
+    .payDetail-summary {
+      gap: 4px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+
+      .payDetail-summaryTop {
+        .payDetail-summaryAmount {
+          font-size: 26px;
+        }
+
+        .payDetail-summaryBadge {
+          width: 65px;
+          height: 28px;
+
+          .payDetail-summaryBadgeText {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .payDetail-summaryId {
+        font-size: 12px;
+        margin-bottom: 15px;
+      }
+
+      .payDetail-summaryBottom {
+        height: 45px;
+        border-radius: 16px;
+
+        .payDetail-summaryInfo {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .payDetail-card {
+      padding: 16px;
+      border-radius: 16px;
+
+      .payDetail-cardHeader {
+        .payDetail-cardTitle {
+          font-size: 17px;
+        }
+
+        .payDetail-cardDivider {
+          height: 1px;
+          margin-top: 7px;
+        }
+
+        &.payDetail-cardHeaderSub {
+          margin-top: 28px;
+        }
+      }
+
+      .payDetail-cardBody {
+        gap: 16px;
+        margin-top: 12px;
+
+        .payDetail-cardRow {
+          gap: 16px;
+
+          .payDetail-cardLabel {
+            font-size: 16px;
+          }
+
+          .payDetail-cardValue {
+            font-size: 16px;
+          }
+        }
+
+        .payDetail-cardTotal {
+          margin-top: 12px;
+
+          .payDetail-cardTotalLabel {
+            font-size: 20px;
+          }
+
+          .payDetail-cardTotalValue {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+
+    .payDetail-cancelButton {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+  }
+}

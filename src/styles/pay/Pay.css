@@ -1,0 +1,31 @@
+.pay {
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 24vw;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, var(--color-gray-100) 80%, var(--color-white) 100%);
+
+  .pay-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+
+    &.empty {
+      padding: 15.2vw 4.3vw 40vw 4.3vw;
+    }
+  }
+}
+
+@media screen and (min-width: 690px) {
+  .pay {
+    padding-bottom: 80px;
+
+    .pay-content {
+      gap: 12px;
+
+      &.empty {
+        padding: 57px 16px 150px 16px;
+      }
+    }
+  }
+}

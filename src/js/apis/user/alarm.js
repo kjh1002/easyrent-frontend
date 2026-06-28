@@ -1,0 +1,291 @@
+/* alarm api */
+import { apiClient } from '../httpClient';
+
+/**
+ * 백엔드 알림 타입을 프론트엔드 형식으로 변환
+ */
+const NOTIFICATION_TYPE_MAP = {
+  PAYMENT_COMPLETE: {
+    label: '결제 완료 알림',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  },
+  PAYMENT_FAIL: {
+    label: '결제 실패 알림',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  },
+  PAYMENT_UPCOMING: {
+    label: '결제 예정 알림',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  },
+  PAYMENT_CHANGE: {
+    label: '결제 변경 알림',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  },
+  COUPON_EXPIRE: {
+    label: '쿠폰 만료 알림',
+    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+  },
+  EVENT: {
+    label: '이벤트 알림',
+    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+  },
+  ANNOUNCEMENT: {
+    label: '공지사항',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  },
+  MARKETING: {
+    label: '마케팅 알림',
+    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+  }
+};
+
+/**
+ * 상대 시간 변환 (예: "1시간 전", "2일 전")
+ */
+function getRelativeTime(dateString) {
+  const now = new Date();
+  const past = new Date(dateString);
+  const diffMs = now - past;
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHour = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHour / 24);
+
+  if (diffSec < 60) return '방금 전';
+  if (diffMin < 60) return `${diffMin}분 전`;
+  if (diffHour < 24) return `${diffHour}시간 전`;
+  if (diffDay < 7) return `${diffDay}일 전`;
+
+  // 7일 이상이면 날짜 표시
+  const month = past.getMonth() + 1;
+  const day = past.getDate();
+  return `${month}월 ${day}일`;
+}
+
+/**
+ * 알림 타입별 이동 링크 결정
+ * - 백엔드 NotificationType enum 기준
+ *   PAYMENT_COMPLETE / PAYMENT_FAIL → relatedId = payment.id
+ *   PAYMENT_UPCOMING / PAYMENT_CHANGE → relatedId = contract.id
+ *   COUPON_EXPIRE → relatedId = 쿠폰 id
+ *   EVENT / ANNOUNCEMENT / MARKETING → relatedId 없음
+ */
+function resolveLinkUrl(type, relatedId) {
+  switch (type) {
+    case 'PAYMENT_COMPLETE':
+    case 'PAYMENT_FAIL':
+      return relatedId ? `/my/pay/history/${relatedId}` : '/my/pay/history';
+    case 'PAYMENT_UPCOMING':
+    case 'PAYMENT_CHANGE':
+      return relatedId ? `/pay/${relatedId}` : '/pay';
+    case 'COUPON_EXPIRE':
+      return '/benefit/coupon';
+    case 'EVENT':
+    case 'MARKETING':
+      return '/benefit';
+    case 'ANNOUNCEMENT':
+      return relatedId ? `/notice/detail/${relatedId}` : '/notice';
+    default:
+      return relatedId ? `/pay/${relatedId}` : null;
+  }
+}
+
+/**
+ * 백엔드 알림 데이터를 프론트엔드 형식으로 변환
+ */
+function transformNotification(notification) {
+  // API returns: notificationType, title, message, sentAt, isRead, relatedId, relatedType
+  const type = notification.notificationType || notification.type;
+  const typeInfo = NOTIFICATION_TYPE_MAP[type] || {
+    label: '알림',
+    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+  };
+  const linkUrl = resolveLinkUrl(type, notification.relatedId);
+
+  return {
+    id: notification.id,
+    iconUrl: typeInfo.iconUrl,
+    label: typeInfo.label,
+    title: notification.title,
+    message: notification.message,
+    description: notification.message,
+    time: getRelativeTime(notification.sentAt || notification.createdAt),
+    isRead: notification.isRead ?? true,
+    unread: !(notification.isRead ?? true),
+    link: linkUrl,
+    linkUrl,
+    rawDate: notification.sentAt || notification.createdAt,
+  };
+}
+
+/**
+ * 알림 목록 조회
+ * - 백엔드 API: GET /api/v1/notifications
+ */
+export const getAlarms = async () => {
+  try {
+    const response = await apiClient.get('/api/v1/notifications');
+    const notifications = response.data.notifications || response.data.content || [];
+    return notifications.map(transformNotification);
+  } catch (error) {
+    console.error('알림 목록 조회 실패:', error);
+    return [];
+  }
+};
+
+/**
+ * 알림 읽음 처리
+ * - 백엔드 API: PATCH /api/v1/notifications/{id}/read
+ */
+export const readAlarm = async (alarmId) => {
+  try {
+    const response = await apiClient.patch(`/api/v1/notifications/${alarmId}/read`);
+    return response.data;
+  } catch (error) {
+    console.error('알림 읽음 처리 실패:', error);
+    return { success: false };
+  }
+};
+
+/**
+ * 알림 설정 조회
+ * - 백엔드 API: GET /api/v1/users/me/notification-settings
+ * - 백엔드는 snake_case 필드명 사용
+ */
+export const getAlarmSettings = async () => {
+  try {
+    const response = await apiClient.get('/api/v1/users/me/notification-settings');
+    const settings = response.data;
+
+    // 백엔드 응답을 프론트엔드 형식으로 변환
+    return [
+      {
+        id: 1,
+        title: '결제 알림',
+        description: '월세 결제와 관련된 중요한 알림입니다',
+        required: true,
+        items: [
+          {
+            id: 'notification_payment_3days',
+            name: '결제 예정 알림 (3일 전)',
+            description: '결제 3일 전에 알려드려요',
+            enabled: settings.notification_payment_3days !== false
+          },
+          {
+            id: 'notification_payment_1day',
+            name: '결제 예정 알림 (1일 전)',
+            description: '결제 하루 전에 알려드려요',
+            enabled: settings.notification_payment_1day !== false
+          },
+          {
+            id: 'notification_payment_complete',
+            name: '결제 완료 알림',
+            description: '결제가 완료되면 알려드려요',
+            enabled: settings.notification_payment_complete !== false
+          },
+          {
+            id: 'notification_payment_fail',
+            name: '결제 실패 알림',
+            description: '결제가 실패하면 즉시 알려드려요',
+            enabled: settings.notification_payment_fail !== false
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: '혜택 알림',
+        description: '쿠폰, 할인, 이벤트 등의 혜택 정보',
+        required: false,
+        items: [
+          {
+            id: 'notification_coupon_expire',
+            name: '쿠폰 만료 알림',
+            description: '쿠폰 만료 3일 전에 알려드려요',
+            enabled: settings.notification_coupon_expire !== false
+          },
+          {
+            id: 'notification_event',
+            name: '이벤트 및 프로모션',
+            description: '새로운 이벤트와 특별 혜택 소식',
+            enabled: settings.notification_event !== false
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: '기타 알림',
+        description: '공지사항 및 서비스 관련 알림',
+        required: false,
+        items: [
+          {
+            id: 'notification_announcement',
+            name: '공지사항',
+            description: '중요한 서비스 공지를 알려드려요',
+            enabled: settings.notification_announcement !== false
+          },
+          {
+            id: 'notification_marketing',
+            name: '마케팅 정보 수신',
+            description: '서비스 이용 혜택 및 마케팅 정보 수신',
+            enabled: settings.notification_marketing !== false
+          }
+        ]
+      }
+    ];
+  } catch (error) {
+    console.error('알림 설정 조회 실패:', error);
+    // 에러 시 기본값 반환
+    return [
+      {
+        id: 1,
+        title: '결제 알림',
+        description: '월세 결제와 관련된 중요한 알림입니다',
+        required: true,
+        items: [
+          { id: 'notification_payment_3days', name: '결제 예정 알림 (3일 전)', description: '결제 3일 전에 알려드려요', enabled: true },
+          { id: 'notification_payment_1day', name: '결제 예정 알림 (1일 전)', description: '결제 하루 전에 알려드려요', enabled: true },
+          { id: 'notification_payment_complete', name: '결제 완료 알림', description: '결제가 완료되면 알려드려요', enabled: true },
+          { id: 'notification_payment_fail', name: '결제 실패 알림', description: '결제가 실패하면 즉시 알려드려요', enabled: true }
+        ]
+      },
+      {
+        id: 2,
+        title: '혜택 알림',
+        description: '쿠폰, 할인, 이벤트 등의 혜택 정보',
+        required: false,
+        items: [
+          { id: 'notification_coupon_expire', name: '쿠폰 만료 알림', description: '쿠폰 만료 3일 전에 알려드려요', enabled: true },
+          { id: 'notification_event', name: '이벤트 및 프로모션', description: '새로운 이벤트와 특별 혜택 소식', enabled: false }
+        ]
+      },
+      {
+        id: 3,
+        title: '기타 알림',
+        description: '공지사항 및 서비스 관련 알림',
+        required: false,
+        items: [
+          { id: 'notification_announcement', name: '공지사항', description: '중요한 서비스 공지를 알려드려요', enabled: true },
+          { id: 'notification_marketing', name: '마케팅 정보 수신', description: '서비스 이용 혜택 및 마케팅 정보 수신', enabled: false }
+        ]
+      }
+    ];
+  }
+};
+
+/**
+ * 알림 설정 변경
+ * - 백엔드 API: PATCH /api/v1/users/me/notification-settings
+ * - 백엔드는 snake_case 필드명 사용
+ */
+export const updateAlarmSetting = async (itemId, enabled) => {
+  try {
+    const data = {
+      [itemId]: enabled
+    };
+    const response = await apiClient.patch('/api/v1/users/me/notification-settings', data);
+    return response.data;
+  } catch (error) {
+    console.error('알림 설정 변경 실패:', error);
+    throw error;
+  }
+};

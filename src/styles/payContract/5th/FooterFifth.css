@@ -1,0 +1,68 @@
+.footerFifth-noticeSection {
+  padding: 5.3vw 4.3vw 5.3vw 4.3vw;
+  background-color: var(--color-error-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .footerFifth-noticeTitle {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-650);
+  }
+
+  .footerFifth-noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 2.1vw;
+
+    .footerFifth-notice {
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+
+      .footerFifth-noticeIcon {
+        width: 3.2vw;
+        height: 3.2vw;
+      }
+
+      .footerFifth-noticeText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-600);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .footerFifth-noticeSection {
+    padding: 20px 16px 20px 16px;
+
+    .footerFifth-noticeTitle {
+      font-size: 14px;
+    }
+
+    .footerFifth-noticeList {
+      gap: 6px;
+      margin-top: 8px;
+
+      .footerFifth-notice {
+        gap: 2px;
+
+        .footerFifth-noticeIcon {
+          width: 12px;
+          height: 12px;
+        }
+
+        .footerFifth-noticeText {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

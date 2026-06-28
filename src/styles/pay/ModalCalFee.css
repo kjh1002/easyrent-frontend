@@ -1,0 +1,497 @@
+@keyframes modalCalFeeBgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCalFeeBgFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalCalFeeSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalCalFeeSlideDown {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes setAmountFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes setAmountFadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.pay-modalBg {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 101;
+  animation: modalCalFeeBgFadeIn 0.3s ease-out;
+
+  &.closing {
+    animation: modalCalFeeBgFadeOut 0.3s ease-out forwards;
+  }
+}
+
+.pay-modalCalFee {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  bottom: 0;
+  left: calc(50% - 43.7vw);
+  width: 87.5vw;
+  max-height: 95dvh;
+  overflow-y: scroll;
+  border-radius: 4.3vw 4.3vw 0 0;
+  background-color: var(--color-white);
+  z-index: 101;
+  animation: modalCalFeeSlideUp 0.3s ease-out;
+
+  &.closing {
+    animation: modalCalFeeSlideDown 0.3s ease-out forwards;
+  }
+
+  .modalCalFee-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.2vw 4.3vw;
+    border-bottom: 0.13vw solid var(--color-gray-100);
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-close {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+
+  .modalCalFee-content {
+    width: 100%;
+    background-color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    gap: 5.3vw;
+    padding: 4.3vw;
+
+    .content-fee {
+      position: relative;
+      height: 20.8vw;
+
+      .fee-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 20.8vw;
+        border-radius: 4.3vw;
+      }
+
+      .fee-container {
+        position: absolute;
+        width: 100%;
+        height: 20.8vw;
+        display: flex;
+        justify-content: space-between;
+        padding: 4.3vw;
+
+        .container-text {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5vw;
+
+          .text-title {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 3.2vw;
+            color: var(--color-white);
+          }
+
+          .text-value {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 6.9vw;
+            color: var(--color-white);
+          }
+        }
+
+        .container-button {
+          height: 6.1vw;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 2.1vw;
+          border: 0.3vw solid var(--color-primary);
+          border-radius: 2.7vw;
+          background-color: var(--color-white);
+
+          .button-text {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 3.2vw;
+            color: var(--color-primary);
+          }
+        }
+      }
+    }
+
+    .content-inputGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 8.5vw;
+
+      .inputGroup-input {
+        .input-title {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 5.1vw;
+
+          .title-text {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-gray-700);
+          }
+
+          .title-select {
+            display: flex;
+            align-items: center;
+            gap: 1.1vw;
+
+            .select-text {
+              font-family: 'Pretendard';
+              font-weight: 500;
+              font-size: 4vw;
+              color: var(--color-gray-700);
+            }
+
+            .select-image {
+              width: 5.3vw;
+              height: 5.3vw;
+            }
+          }
+        }
+
+        .input-container {
+          width: 100%;
+          border-bottom: 0.5vw solid var(--color-gray-250);
+          margin-bottom: 2.1vw;
+
+          &.has-value {
+            border-bottom-color: var(--color-primary);
+          }
+
+          .input-field {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-gray-600);
+            margin-bottom: 2.1vw;
+          }
+
+          .input-field::placeholder {
+            color: var(--color-gray-250);
+          }
+        }
+
+        .input-description {
+          width: 100%;
+          text-align: end;
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.5vw;
+          color: var(--color-gray-600);
+        }
+
+        .input-managementFee.fade-in {
+          animation: setAmountFadeSlideIn 0.3s ease forwards;
+        }
+
+        .input-managementFee.fade-out {
+          animation: setAmountFadeSlideOut 0.3s ease forwards;
+        }
+      }
+    }
+  }
+
+  .modalCalFee-result {
+    width: 100%;
+    padding: 4.3vw 8.5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-gray-100);
+
+    .result-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-650);
+
+      &.active {
+        color: var(--color-gray-750);
+      }
+    }
+
+    .result-amount {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4.3vw;
+      padding-bottom: 8vw;
+      gap: 4.3vw;
+
+      .amount-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .container-value {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.7vw;
+          color: var(--color-gray-700);
+
+          &.highlight {
+            color: var(--color-primary);
+          }
+        }
+
+        .container-name {
+          font-family: 'Pretendard';
+          font-weight: 500;
+          font-size: 3.7vw;
+          color: var(--color-gray-700);
+        }
+
+        &.active {
+          .container-value {
+            font-weight: 600;
+          }
+
+          .container-name {
+            font-weight: 600;
+            color: var(--color-gray-750);
+          }
+        }
+      }
+
+      .amount-divider {
+        width: 100%;
+        border-top: 0.3vw solid var(--color-gray-250);
+      }
+    }
+
+    .result-button {
+      width: 100%;
+      height: 11.7vw;
+      border: none;
+      outline: none;
+      border-radius: 4.3vw;
+      background-color: var(--color-primary);
+      text-align: center;
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-white);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .pay-modalCalFee {
+    left: calc(50% - 334px);
+    width: 668px;
+    border-radius: 16px 16px 0 0;
+
+    .modalCalFee-header {
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--color-gray-100);
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .header-close {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .modalCalFee-content {
+      gap: 20px;
+      padding: 16px;
+
+      .content-fee {
+        height: 78px;
+
+        .fee-bg {
+          height: 78px;
+          border-radius: 16px;
+        }
+
+        .fee-container {
+          height: 78px;
+          padding: 16px;
+
+          .container-text {
+            gap: 2px;
+
+            .text-title {
+              font-size: 12px;
+            }
+
+            .text-value {
+              font-size: 26px;
+            }
+          }
+
+          .container-button {
+            height: 23px;
+            padding: 0 8px;
+            border: 1px solid var(--color-primary);
+            border-radius: 10px;
+
+            .button-text {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+
+      .content-inputGroup {
+        gap: 32px;
+
+        .inputGroup-input {
+          .input-title {
+            margin-bottom: 19px;
+
+            .title-text {
+              font-size: 16px;
+            }
+
+            .title-select {
+              gap: 4px;
+
+              .select-text {
+                font-size: 15px;
+              }
+
+              .select-image {
+                width: 20px;
+                height: 20px;
+              }
+            }
+          }
+
+          .input-container {
+            border-bottom: 2px solid var(--color-gray-250);
+            margin-bottom: 8px;
+
+            .input-field {
+              font-size: 16px;
+              margin-bottom: 8px;
+            }
+          }
+
+          .input-description {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    .modalCalFee-result {
+      padding: 16px 32px;
+
+      .result-title {
+        font-size: 16px;
+      }
+
+      .result-amount {
+        padding: 16px;
+        padding-bottom: 30px;
+        gap: 16px;
+
+        .amount-container {
+          .container-value {
+            font-size: 14px;
+          }
+
+          .container-name {
+            font-size: 14px;
+          }
+        }
+
+        .amount-divider {
+          border-top: 1px solid var(--color-gray-250);
+        }
+      }
+
+      .result-button {
+        height: 44px;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+.noticeDetail-navigator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vw;
+  padding: 0 4.3vw 5.3vw 4.3vw;
+
+  .navigator-button {
+    width: 100%;
+    padding: 4.3vw;
+    display: flex;
+    align-items: center;
+    gap: 2.7vw;
+    text-decoration: none;
+    border-radius: 4.3vw;
+    background-color: var(--color-gray-100);
+
+    .button-icon {
+      width: 5.3vw;
+      height: 5.3vw;
+
+      &.down {
+        transform: rotate(180deg);
+      }
+    }
+
+    .button-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1vw;
+
+      .text-info {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.2vw;
+        color: var(--color-gray-600);
+      }
+
+      .text-title {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.7vw;
+        color: var(--color-gray-700);
+      }
+    }
+
+    &.off {
+      background-color: var(--color-gray-50);
+
+      .button-text {
+        .text-info {
+          color: var(--color-gray-250);
+        }
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .noticeDetail-navigator {
+    gap: 4px;
+    padding: 0 16px 20px 16px;
+
+    .navigator-button {
+      padding: 16px;
+      gap: 10px;
+      border-radius: 16px;
+
+      .button-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .button-text {
+        gap: 4px;
+
+        .text-info {
+          font-size: 12px;
+        }
+
+        .text-title {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}

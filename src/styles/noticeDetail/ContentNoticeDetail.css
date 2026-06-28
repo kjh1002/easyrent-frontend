@@ -1,0 +1,99 @@
+.noticeDetail-content {
+  min-height: 70dvh;
+  padding: 17.9vw 4.3vw 2.7vw 4.3vw;
+
+  .content-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+    margin-top: 5.3vw;
+
+    .title-badge {
+      height: 6.4vw;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.7vw;
+      color: var(--color-primary);
+    }
+
+    .title-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5vw;
+
+      .text-name {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 8vw;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.8vw;
+        color: var(--color-gray-750);
+      }
+
+      .text-date {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.7vw;
+        color: var(--color-gray-650);
+      }
+    }
+  }
+
+  .content-main {
+    width: 100%;
+    margin: 8.5vw 0;
+
+    .main-text {
+      display: block;
+      margin: 0;
+      white-space: pre-line;
+      font-family: 'Pretendard';
+      font-weight: 400;
+      font-size: 3.5vw;
+      color: var(--color-gray-650);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .noticeDetail-content {
+    padding: 67px 16px 10px 16px;
+
+    .content-title {
+      gap: 4px;
+      margin-top: 20px;
+
+      .title-badge {
+        height: 24px;
+        font-size: 14px;
+      }
+
+      .title-text {
+        gap: 2px;
+
+        .text-name {
+          height: 30px;
+          font-size: 18px;
+        }
+
+        .text-date {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .content-main {
+      margin: 32px 0;
+
+      .main-text {
+        font-size: 13px;
+      }
+    }
+  }
+}

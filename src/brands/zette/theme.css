@@ -1,0 +1,28 @@
+/* 제때페이(zette) 브랜드 색상 토큰 */
+:root {
+   /* ========================
+     Primary (Blue)
+     ======================== */
+   --color-primary: #335fff;
+   --color-primary-hover: #2647bf;
+   --color-primary-dark: #1f3999;
+   --color-primary-darker: #172b73;
+   --color-primary-alt: #2e56e6;
+   --color-primary-accent: #2e5cff;
+   --color-primary-light: #e0e7ff;
+   --color-primary-lighter: #ebefff;
+   --color-primary-bg: #f3f5ff;
+   --color-primary-bg-alt: #f5f7ff;
+   --color-primary-pale: #c0cdff;
+   --color-primary-tint: #d8e4ff;
+   --color-primary-eff6ff: #eff6ff;
+
+   /* ========================
+     Primary overlays (브랜드 색 파생)
+     ======================== */
+   --overlay-primary-06: rgba(51, 95, 255, 0.06);
+   --overlay-primary-50: #335fff80;
+   --overlay-primary-01: #335fff02;
+   --overlay-primary-lighter-19: #ebefff30;
+   --overlay-primary-eff6ff-19: #eff6ff30;
+}

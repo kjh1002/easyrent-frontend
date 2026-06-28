@@ -1,0 +1,22 @@
+.withdraw{
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 95%, var(--color-white) 100%);
+
+  .withdraw-content{
+    width: 100%;
+    padding: 15.2vw 4.3vw 13.4vw 4.3vw;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .withdraw {
+    padding-bottom: 40px;
+
+    .withdraw-content{
+      padding: 57px 16px 50px 16px;
+    }
+  }
+}

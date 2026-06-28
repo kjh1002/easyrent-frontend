@@ -1,0 +1,33 @@
+.counsel{
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 11.3vw;
+  background: linear-gradient(to bottom, var(--color-gray-100) 95%, var(--color-white) 100%);
+
+  .counsel-content{
+    width: 100%;
+    padding: 15.2vw 0 13.4vw 0;
+    background-color: var(--color-white);
+
+    .content-divider{
+      width: 100%;
+      height: 1.6vw;
+      background-color: var(--color-gray-100);
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .counsel {
+    padding-bottom: 40px;
+
+    .counsel-content{
+      padding: 57px 0 50px 0;
+
+      .content-divider{
+        height: 6px;
+      }
+    }
+  }
+}

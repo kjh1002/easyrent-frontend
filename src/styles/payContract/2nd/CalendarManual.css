@@ -1,0 +1,182 @@
+.setSecond-calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  .calendar-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5.9vw;
+    margin-bottom: 2.7vw;
+
+    .date-arrow {
+      width: 6.9vw;
+      height: 6.9vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 100%;
+      outline: none;
+      background-color: transparent;
+
+      &.left {
+        transform: rotate(180deg);
+      }
+    }
+
+    .date-text {
+      font-family: 'Pretendard';
+      font-weight: 700;
+      font-size: 5vw;
+      color: var(--color-gray-700);
+    }
+  }
+
+  .calendar-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vw;
+
+    .calendar-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1vw;
+
+      .row-day {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 10.7vw;
+        width: 10.7vw;
+        height: 10.7vw;
+        border-radius: 2.1vw;
+        background-color: var(--color-gray-50);
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 3.7vw;
+        color: var(--color-gray-650);
+        cursor: pointer;
+
+        &.title {
+          background-color: transparent;
+          font-weight: 500;
+          cursor: default;
+        }
+
+        &.red {
+          color: var(--color-error);
+        }
+
+        &.blue {
+          color: var(--color-primary);
+        }
+
+        &.selected {
+          background-color: var(--color-primary);
+          color: var(--color-white);
+        }
+
+        &.none {
+          color: var(--color-gray-250);
+          cursor: not-allowed;
+        }
+
+        &.padding {
+          background-color: transparent;
+          cursor: default;
+        }
+
+        &.other-month {
+          color: var(--color-gray-250);
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .calendar-notice {
+    width: 100%;
+    margin-top: 2.7vw;
+    padding: 1.6vw 0;
+    text-align: center;
+    background-color: var(--color-primary-lighter);
+    border-radius: 2.1vw;
+
+    .notice-text {
+      font-family: 'Pretendard';
+      font-weight: 400;
+      font-size: 3.2vw;
+      color: var(--color-primary);
+
+      .highlight {
+        font-weight: 700;
+      }
+    }
+
+    &.red {
+      background-color: var(--color-error-bg);
+
+      .notice-text {
+        color: var(--color-error);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) — 2개월 양옆 배치, 월 이동 화살표 없음 */
+@media screen and (min-width: 690px) {
+  .setSecond-calendar {
+    .calendar-months {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .calendar-month {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .calendar-date {
+      gap: 22px;
+      margin-bottom: 10px;
+
+      .date-text {
+        font-size: 18px;
+      }
+    }
+
+    .calendar-grid {
+      gap: 4px;
+
+      .calendar-row {
+        gap: 4px;
+
+        .row-day {
+          flex: 0 0 40px;
+          width: 40px;
+          height: 40px;
+          border-radius: 8px;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .calendar-notice {
+      margin-top: 10px;
+      padding: 6px 0;
+      border-radius: 8px;
+
+      .notice-text {
+        font-size: 12px;
+      }
+    }
+  }
+}

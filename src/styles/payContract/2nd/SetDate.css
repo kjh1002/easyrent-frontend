@@ -1,0 +1,99 @@
+.setSecond-setDate {
+  display: flex;
+  flex-direction: column;
+  gap: 6.4vw;
+  margin-bottom: 13.9vw;
+
+  .setDate-title {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 4.5vw;
+    color: var(--color-gray-700);
+  }
+
+  .setDate-selected {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
+
+    &.hidden {
+      max-height: 0;
+      opacity: 0;
+      margin-top: -6.4vw;
+      pointer-events: none;
+    }
+
+    &.visible {
+      max-height: 15vw;
+      opacity: 1;
+    }
+
+    .selected-date {
+      display: flex;
+      justify-content: flex-start;
+      padding-bottom: 2.1vw;
+      border-bottom: 0.5vw solid var(--color-primary);
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-primary);
+    }
+  }
+
+  .setDate-calendarWrapper {
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
+
+    &.expanded {
+      max-height: 200vw;
+      opacity: 1;
+    }
+
+    &.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: -6.4vw;
+      pointer-events: none;
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .setSecond-setDate {
+    gap: 24px;
+    margin-bottom: 52px;
+
+    .setDate-title {
+      font-size: 17px;
+    }
+
+    .setDate-selected {
+      &.hidden {
+        margin-top: -24px;
+      }
+
+      &.visible {
+        max-height: 60px;
+      }
+
+      .selected-date {
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--color-primary);
+        font-size: 16px;
+      }
+    }
+
+    .setDate-calendarWrapper {
+      &.expanded {
+        max-height: 600px;
+      }
+
+      &.collapsed {
+        margin-top: -24px;
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+.myEdit-noticeSection {
+  padding: 10.7vw 4.3vw 0 4.3vw;
+  background-color: var(--color-white);
+
+  .myEdit-noticeTitle {
+    font-family: 'Pretendard';
+    font-weight: 600;
+    font-size: 3.7vw;
+    color: var(--color-gray-650);
+  }
+
+  .myEdit-noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 2.1vw;
+
+    .myEdit-notice {
+      display: flex;
+      align-items: center;
+      gap: 0.5vw;
+
+      .myEdit-noticeIcon {
+        width: 3.2vw;
+        height: 3.2vw;
+      }
+
+      .myEdit-noticeText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-600);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .myEdit-noticeSection {
+    padding: 40px 16px 0 16px;
+
+    .myEdit-noticeTitle {
+      font-size: 14px;
+    }
+
+    .myEdit-noticeList {
+      gap: 6px;
+      margin-top: 8px;
+
+      .myEdit-notice {
+        gap: 2px;
+
+        .myEdit-noticeIcon {
+          width: 12px;
+          height: 12px;
+        }
+
+        .myEdit-noticeText {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

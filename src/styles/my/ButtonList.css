@@ -1,0 +1,97 @@
+.my-buttonList {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2vw;
+  margin-top: 7.5vw;
+  margin-bottom: 10.7vw;
+
+  .buttonList-button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.1vw 4.3vw;
+    border-radius: 3.2vw;
+    background-color: var(--color-white);
+
+    .button-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-700);
+      margin: 1.1vw 0;
+    }
+
+    .button-divider {
+      border: none;
+      border-top: 0.5px solid var(--color-gray-250);
+      margin: 1.1vw 0;
+    }
+
+    .button-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+
+      .container-name {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 3.5vw;
+        color: var(--color-gray-600);
+      }
+
+      .container-icon {
+        width: 6.4vw;
+        height: 6.4vw;
+      }
+    }
+
+    .button-logout {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-250);
+      margin: 1.1vw 0;
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .my-buttonList {
+    gap: 12px;
+    margin-top: 28px;
+    margin-bottom: 40px;
+
+    .buttonList-button {
+      padding: 8px 16px;
+      border-radius: 12px;
+
+      .button-title {
+        font-size: 14px;
+        margin: 4px 0;
+      }
+
+      .button-divider {
+        margin: 4px 0;
+      }
+
+      .button-container {
+        .container-name {
+          font-size: 13px;
+        }
+
+        .container-icon {
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      .button-logout {
+        font-size: 14px;
+        margin: 4px 0;
+      }
+    }
+  }
+}

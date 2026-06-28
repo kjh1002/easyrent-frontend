@@ -1,0 +1,300 @@
+@keyframes modalCouponBgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCouponBgFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalCouponSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalCouponSlideDown {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.payProceed-modalBg {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay-black-40);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 101;
+  animation: modalCouponBgFadeIn 0.3s ease-out;
+
+  &.closing {
+    animation: modalCouponBgFadeOut 0.3s ease-out forwards;
+  }
+}
+
+.payProceed-modalCoupon {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  bottom: 0;
+  left: calc(50% - 43.7vw);
+  width: 87.5vw;
+  border-radius: 4.3vw 4.3vw 0 0;
+  background-color: var(--color-white);
+  padding-bottom: 5.3vw;
+  z-index: 102;
+  animation: modalCouponSlideUp 0.3s ease-out;
+
+  &.closing {
+    animation: modalCouponSlideDown 0.3s ease-out forwards;
+  }
+
+  .modalCoupon-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.2vw 4.3vw;
+    border-bottom: 0.13vw solid var(--color-gray-100);
+
+    .header-title {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 4.3vw;
+      color: var(--color-gray-700);
+    }
+
+    .header-close {
+      width: 6.4vw;
+      height: 6.4vw;
+    }
+  }
+
+  .modalCoupon-couponList {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+    margin-top: 2.1vw;
+    padding: 0 4.3vw;
+    width: 100%;
+    min-height: 0;
+    max-height: 105.6vw;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    .list-container {
+      position: relative;
+      height: 26.1vw;
+      flex-shrink: 0;
+
+      .list-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 26.1vw;
+      }
+
+      .list-card {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 26.1vw;
+        padding: 4.3vw;
+        padding-right: 3.2vw;
+
+        .card-info {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          .info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5vw;
+
+            .text-title {
+              font-family: 'Pretendard';
+              font-weight: 600;
+              font-size: 3.7vw;
+              color: var(--color-gray-700);
+            }
+
+            .text-description {
+              font-family: 'Pretendard';
+              font-weight: 500;
+              font-size: 3.2vw;
+              color: var(--color-gray-600);
+            }
+          }
+
+          .info-expiry {
+            font-family: 'Pretendard';
+            font-weight: 500;
+            font-size: 2.9vw;
+            color: var(--color-gray-650);
+          }
+        }
+
+        .card-discount {
+          width: 16.5vw;
+          height: 16.5vw;
+          border-radius: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: var(--color-primary);
+
+          .discount-value {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 4.3vw;
+            color: var(--color-white);
+          }
+        }
+      }
+
+      &.selected {
+        .card-info {
+          .info-text {
+            .text-title {
+              color: var(--color-primary);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .modalCoupon-button {
+    width: 100%;
+    padding: 3.2vw 4.3vw 0 4.3vw;
+
+    .button-confirm {
+      width: 100%;
+      padding: 2.7vw 0;
+      outline: none;
+      border: none;
+      border-radius: 4.3vw;
+      background-color: var(--color-primary-lighter);
+      text-align: center;
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 4.3vw;
+      color: var(--color-white);
+
+      &.active{
+        background-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payProceed-modalCoupon {
+    left: calc(50% - 164px);
+    width: 328px;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: 20px;
+
+    .modalCoupon-header {
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--color-gray-100);
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .header-close {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .modalCoupon-couponList {
+      gap: 12px;
+      margin-top: 8px;
+      padding: 0 16px;
+      min-height: 0;
+      max-height: min(70vh, 520px);
+      overflow-y: auto;
+
+      .list-container {
+        height: 98px;
+
+        .list-bg {
+          height: 98px;
+        }
+
+        .list-card {
+          height: 98px;
+          padding: 16px;
+          padding-right: 12px;
+
+          .card-info {
+            .info-text {
+              gap: 2px;
+
+              .text-title {
+                font-size: 14px;
+              }
+
+              .text-description {
+                font-size: 12px;
+              }
+            }
+
+            .info-expiry {
+              font-size: 11px;
+            }
+          }
+
+          .card-discount {
+            width: 62px;
+            height: 62px;
+
+            .discount-value {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+
+    .modalCoupon-button {
+      padding: 12px 16px 0 16px;
+
+      .button-confirm {
+        padding: 10px 0;
+        border-radius: 16px;
+        font-size: 16px;
+      }
+    }
+  }
+}

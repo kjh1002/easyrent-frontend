@@ -1,0 +1,345 @@
+import { useState, useEffect, useRef, useLayoutEffect } from 'react'
+import { useParams } from 'react-router'
+
+import iconXGray from '@img/pay/iconXGray.svg'
+import iconQGreen from '@img/pay/iconQGreen.svg'
+
+import { getPaymentProceed } from '../../js/apis/contracts/contracts'
+import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
+import '../../styles/payProceed/ContentPayProceed.css'
+
+export default function ContentPayProceed({ onShowToast, onTotalAmountChange, onUsedPointsChange, paymentInfo, onPaymentInfoChange, onOpenCouponModal, onRefreshReady, onLoadError, onPendingContract }) {
+  const { id: contractId } = useParams()
+  const [usedPoints, setUsedPoints] = useState(0)
+  const [pointInput, setPointInput] = useState('')
+
+  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false)
+  const [infoModalRect, setInfoModalRect] = useState({ left: 0, width: 0 })
+  const feeRowRef = useRef(null)
+  const infoIconRef = useRef(null)
+  const infoValueRef = useRef(null)
+  const infoModalRef = useRef(null)
+
+  // 모달 좌측은 아이콘 시작점, 너비는 금액 표기 끝까지로 맞춰 텍스트가 그 안에서 자연스럽게 줄바꿈되게 함
+  useLayoutEffect(() => {
+    if (!isInfoModalOpen) return
+    const row = feeRowRef.current
+    const icon = infoIconRef.current
+    const value = infoValueRef.current
+    if (!row || !icon || !value) return
+
+    const rowRect = row.getBoundingClientRect()
+    const iconLeft = icon.getBoundingClientRect().left - rowRect.left
+    const valueRight = value.getBoundingClientRect().right - rowRect.left
+    setInfoModalRect({ left: iconLeft, width: Math.max(0, valueRight - iconLeft) })
+  }, [isInfoModalOpen])
+
+  // 바깥 클릭 시 모달 닫기
+  useEffect(() => {
+    if (!isInfoModalOpen) return
+    const handleClickOutside = (e) => {
+      if (infoIconRef.current?.contains(e.target)) return
+      if (infoModalRef.current?.contains(e.target)) return
+      setIsInfoModalOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [isInfoModalOpen])
+
+  useEffect(() => {
+    onUsedPointsChange?.(usedPoints)
+  }, [usedPoints, onUsedPointsChange])
+
+  const fetchPaymentInfo = async () => {
+    try {
+      const data = await getPaymentProceed(contractId)
+      if (data.status === 'DRAFT' || data.status === 'REVIEW_PENDING') {
+        onPendingContract?.()
+        return
+      }
+      onPaymentInfoChange?.(data)
+    } catch (err) {
+      console.error('결제 정보 조회 실패:', err)
+      onLoadError?.(err)
+    }
+  }
+
+  useEffect(() => {
+    fetchPaymentInfo()
+  }, [contractId])
+
+  useEffect(() => {
+    onRefreshReady?.(fetchPaymentInfo)
+  }, [])
+
+  const formatNumber = (num) => {
+    return num?.toLocaleString('ko-KR') ?? '0'
+  }
+
+  const recipient = paymentInfo?.recipient ?? {}
+  const schedule = paymentInfo?.schedule ?? {}
+  const amount = paymentInfo?.amount ?? {}
+  const benefits = paymentInfo?.benefits ?? {}
+  const preSettlement = paymentInfo?.preSettlement ?? {}
+  const isPreSettlement = !!preSettlement.applicable
+  const scheduleTypeText = schedule.type === 'auto' ? '자동 결제' : '일회성 결제'
+
+  const VAT_RATE = 0.1           // 수수료에 부과되는 부가세율 (소수점 버림)
+  const subtotal = (amount.rent ?? 0) + (amount.managementFee ?? 0)
+  const fee = Math.floor(subtotal * (amount.feeRate ?? 0) / 100)
+  // 선정산 수수료는 백엔드 산정 금액 사용 (해당될 때만). 부가세는 기본+선정산 합계에 부과.
+  const preSettlementFee = isPreSettlement ? (preSettlement.fee ?? 0) : 0
+  const vat = Math.floor((fee + preSettlementFee) * VAT_RATE)
+  const feeTotal = fee + preSettlementFee + vat
+  const totalAmount = subtotal + fee + preSettlementFee + vat - usedPoints
+  const animatedTotalAmount = useAnimatedNumber(totalAmount, 400)
+
+  useEffect(() => {
+    onTotalAmountChange?.(totalAmount)
+  }, [totalAmount, onTotalAmountChange])
+
+  const POINT_UNIT = 100         // 백엔드 PaymentService.POINT_UNIT
+  const MIN_POINT_USAGE = 500
+
+  // 포인트는 수수료 한도 내에서만 사용 가능 (POINT_UNIT 단위)
+  const maxUsablePoints = Math.min(
+    benefits.availablePoints ?? 0,
+    Math.max(0, Math.floor(fee / POINT_UNIT) * POINT_UNIT)
+  )
+
+  const isAllPointsUsed = maxUsablePoints > 0 && Number(pointInput) === maxUsablePoints
+
+  // 쿠폰 적용 등으로 수수료 한도가 줄면, 기존 사용 포인트를 한도 내로 재조정
+  useEffect(() => {
+    if (usedPoints <= maxUsablePoints) return
+    const reclamped = Math.floor(maxUsablePoints / POINT_UNIT) * POINT_UNIT
+    if (reclamped < MIN_POINT_USAGE) {
+      setUsedPoints(0)
+      setPointInput('')
+      return
+    }
+    setUsedPoints(reclamped)
+    setPointInput(String(reclamped))
+  }, [maxUsablePoints])
+
+  const handleUseAllPoints = () => {
+    if (maxUsablePoints < MIN_POINT_USAGE) {
+      onShowToast?.()
+      return
+    }
+    setUsedPoints(maxUsablePoints)
+    setPointInput(String(maxUsablePoints))
+  }
+
+  const handleClearPoints = () => {
+    setUsedPoints(0)
+    setPointInput('')
+  }
+
+  const handlePointInputChange = (e) => {
+    // 숫자만 추출
+    let digits = e.target.value.replace(/[^0-9]/g, '')
+    // 콤마만 지운 경우(숫자 변화 없음) 백스페이스로 숫자 한 자리 삭제 처리
+    if (digits === pointInput) {
+      digits = digits.slice(0, -1)
+    }
+    if (!digits) {
+      setPointInput('')
+      return
+    }
+    // 보유 포인트, 수수료 한도 이하로만 입력 가능
+    setPointInput(String(Math.min(Number(digits), maxUsablePoints)))
+  }
+
+  const handlePointInputBlur = () => {
+    const value = Number(pointInput)
+    if (!value) {
+      setUsedPoints(0)
+      setPointInput('')
+      return
+    }
+    // POINT_UNIT 단위로 내림 후 사용 가능 한도로 제한
+    const usable = Math.min(Math.floor(value / POINT_UNIT) * POINT_UNIT, maxUsablePoints)
+    if (usable < MIN_POINT_USAGE) {
+      onShowToast?.()
+      setUsedPoints(0)
+      setPointInput('')
+      return
+    }
+    setUsedPoints(usable)
+    setPointInput(String(usable))
+  }
+
+  return (
+    <div className='payProceed-content'>
+      <div className='content-header'>
+        <p className='header-title'>결제 정보를 확인해주세요</p>
+        <p className='header-desciption'>{scheduleTypeText}가 진행됩니다</p>
+      </div>
+
+      <div className='content-infoGroup'>
+
+        <div className='infoGroup-info'>
+          <div className='info-title'>
+            <p className='title-text'>수취인 정보</p>
+          </div>
+          <div className='info-contentGroup'>
+            <div className='info-content'>
+              <p className='info-name'>이름</p>
+              <p className='info-value'>{recipient.name}</p>
+            </div>
+            <div className='info-content'>
+              <p className='info-name'>은행</p>
+              <p className='info-value'>{recipient.bankName}</p>
+            </div>
+            <div className='info-content'>
+              <p className='info-name'>계좌번호</p>
+              <p className='info-value'>{recipient.accountNumber}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className='infoGroup-info'>
+          <div className='info-title'>
+            <p className='title-text'>결제 일정</p>
+            {isPreSettlement && (
+              <div className='title-badge'>
+                <p className='badge-text'>선정산 서비스</p>
+              </div>
+            )}
+          </div>
+          <div className='info-contentGroup'>
+            <div className='info-content'>
+              <p className='info-name'>결제 유형</p>
+              <p className='info-value'>{scheduleTypeText}</p>
+            </div>
+            <div className='info-content'>
+              <p className='info-name'>결제일</p>
+              <p className='info-value'>{schedule.paymentDate}</p>
+            </div>
+            <div className='info-content'>
+              <p className='info-name'>송금일</p>
+              <p className='info-value highlight'>{schedule.transferDate}</p>
+            </div>
+          </div>
+          {isPreSettlement && (
+            <div className='info-footer'>
+              <p className='footer-text'>선택하신 납부일 당일에 임대인 계좌로 송금돼요</p>
+              <p className='footer-text highlight'>주말·공휴일·연휴도 가능해요</p>
+            </div>
+          )}
+        </div>
+
+        <div className='infoGroup-info'>
+          <div className='info-title'>
+            <p className='title-text'>쿠폰/포인트</p>
+          </div>
+          <div className='info-buttonGroup'>
+            <div className='buttonGroup-container'>
+              <div className='buttonGroup-text'>
+                <p className='text-title'>쿠폰</p>
+              </div>
+              <div className='buttonGroup-content'>
+                <div className='content-inputWrap'>
+                  <div className={`content-input content-input--coupon${benefits.appliedCoupon ? ' has-value' : ' is-placeholder'}`}>
+                    {benefits.appliedCoupon?.couponName ?? '쿠폰 선택하기'}
+                  </div>
+                </div>
+                <button className='content-button' onClick={onOpenCouponModal}>
+                  {benefits.appliedCoupon ? '쿠폰 변경' : '쿠폰 적용'}
+                </button>
+              </div>
+            </div>
+
+            <div className='buttonGroup-container'>
+              <div className='buttonGroup-text'>
+                <p className='text-title'>포인트</p>
+                <p className='text-value'>보유: {formatNumber(benefits.availablePoints)}p</p>
+              </div>
+              <div className='buttonGroup-content'>
+                <div className='content-inputWrap'>
+                  <input className={`content-input${pointInput ? ' has-value' : ''}`} type="text" inputMode="numeric" name="" id="" placeholder='직접 입력하기' value={pointInput ? `${formatNumber(Number(pointInput))}` : ''} onChange={handlePointInputChange} onBlur={handlePointInputBlur} />
+                  {pointInput && (
+                    <>
+                      <span className='input-suffix'>P</span>
+                      <img className='input-clear' src={iconXGray} alt='포인트 사용 취소' onClick={handleClearPoints} />
+                    </>
+                  )}
+                </div>
+                <button className={`content-button${isAllPointsUsed ? ' active' : ''}`} onClick={handleUseAllPoints} disabled={isAllPointsUsed}>
+                  전액 사용
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className='infoGroup-info'>
+          <div className='info-title'>
+            <p className='title-text'>결제 금액</p>
+          </div>
+          <div className='info-contentGroup'>
+            <div className='info-content'>
+              <p className='info-name'>월세 금액</p>
+              <p className='info-value'>{formatNumber(amount.rent)}원</p>
+            </div>
+            {amount.managementFee != null && (
+              <div className='info-content'>
+                <p className='info-name'>관리비</p>
+                <p className='info-value'>{formatNumber(amount.managementFee)}원</p>
+              </div>
+            )}
+            <hr className='info-divider' />
+            <div className='info-content'>
+              <p className='info-name'>수수료({amount.feeRate}%)</p>
+              <p className='info-value'>{formatNumber(fee)}원</p>
+            </div>
+            {isPreSettlement && (
+              <div className='info-content green' ref={feeRowRef}>
+                <div className='content-title'>
+                  <p className='info-name'>선정산 수수료(+1.0%)</p>
+                  <img
+                    className='info-icon'
+                    src={iconQGreen}
+                    alt='선정산 수수료 안내'
+                    ref={infoIconRef}
+                    onClick={() => setIsInfoModalOpen((prev) => !prev)}
+                  />
+                </div>
+                <p className='info-value' ref={infoValueRef}>{formatNumber(preSettlementFee)}원</p>
+
+                {isInfoModalOpen && (
+                  <div
+                    className='payProceed-infoModal'
+                    ref={infoModalRef}
+                    style={{ left: `${infoModalRect.left}px`, width: `${infoModalRect.width}px` }}
+                  >
+                    <p className='infoModal-title'>선정산 수수료는 이럴 때 부과해요</p>
+                    <div className='infoModal-content'>
+                      <p className='content-text'>결제 당일 임대인 계좌로 당일 송금되는 경우</p>
+                      <p className='content-text'>주말·공휴일·연휴가 끼어 결제 다음 날부터 납부일까지 은행 영업일이 없는 경우</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+            <div className='info-badge'>
+              <div className='badge-name'>수수료 합계(부가세 10% 포함)</div>
+              <p className='badge-value'>{formatNumber(feeTotal)}원</p>
+            </div>
+          </div>
+
+          <div className='info-total'>
+            <p className='total-name'>총 결제 금액</p>
+            <p className='total-value'>{formatNumber(animatedTotalAmount)}원</p>
+          </div>
+        </div>
+      </div>
+
+      <div className='content-footer'>
+        <p className='footer-text'>선정산 서비스를 통해 주말·공휴일·연휴에도 당일 결제·당일 송금이 가능합니다.</p>
+        <p className='footer-text'>선정산 수수료 +1.0%가 포함되며, 결제 진행 중 선정산 서비스 적용 시간이 되면, 기존 결제가 자동 취소되고 재결제가 진행됩니다.</p>
+      </div>
+    </div>
+  )
+}

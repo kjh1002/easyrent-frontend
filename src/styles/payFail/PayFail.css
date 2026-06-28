@@ -1,0 +1,14 @@
+.payFail {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  padding-bottom: 50vw;
+  background-color: var(--color-white);
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .payFail {
+    padding-bottom: 160px;
+  }
+}

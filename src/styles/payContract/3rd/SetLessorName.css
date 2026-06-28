@@ -1,0 +1,127 @@
+.setThird-setLessorName {
+  .setLessorName-input {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+
+    .input-title {
+      .title-text {
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.5vw;
+        color: var(--color-gray-700);
+      }
+    }
+
+    .input-container {
+      width: 100%;
+      padding-bottom: 2.1vw;
+      border-bottom: 0.5vw solid var(--color-gray-250);
+
+      &.has-value {
+        border-bottom-color: var(--color-primary);
+      }
+
+      .input-field {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-family: 'Pretendard';
+        font-weight: 600;
+        font-size: 4.3vw;
+        color: var(--color-gray-600);
+      }
+
+      .input-field::placeholder {
+        color: var(--color-gray-250);
+      }
+    }
+  }
+
+  .setLessorName-input.depositor-input {
+    animation: setLessorNameFadeSlideIn 0.3s ease forwards;
+  }
+
+  .setLessorName-selectGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2vw;
+    margin: 5.3vw 0 2.4vw 0;
+
+    .selectGroup-select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .select-text {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 4vw;
+        color: var(--color-gray-400);
+
+        &.active{
+          color: var(--color-gray-650);
+        }
+      }
+      .select-icon{
+        width: 5.3vw;
+        height: 5.3vw;
+      }
+    }
+  }
+}
+
+@keyframes setLessorNameFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .setThird-setLessorName {
+    .setLessorName-input {
+      gap: 12px;
+
+      .input-title {
+        .title-text {
+          font-size: 17px;
+        }
+      }
+
+      .input-container {
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--color-gray-250);
+
+        &.has-value {
+          border-bottom-color: var(--color-primary);
+        }
+
+        .input-field {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .setLessorName-selectGroup {
+      gap: 12px;
+      margin: 20px 0 9px 0;
+
+      .selectGroup-select {
+        .select-text {
+          font-size: 15px;
+        }
+        .select-icon{
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+}
