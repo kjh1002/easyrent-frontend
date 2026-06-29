@@ -7,7 +7,7 @@ import FooterPayFail from '../components/payFail/FooterPayFail'
 import NavigatorPayFail from '../components/payFail/NavigatorPayFail'
 import { paymentFail } from '../js/apis/payment'
 
-const DRAFT_STORAGE_KEY = 'zette.payment.draft'
+const DRAFT_STORAGE_KEY = 'easyrent.payment.draft'
 
 export default function PayFail() {
   const { id } = useParams()

@@ -1,4 +1,4 @@
-/* 제때페이(zette) 브랜드 정보. VITE_BRAND 가 가리키는 폴더가 '@brand' 로 해석된다. */
+/* 이지렌트(easyrent) 브랜드 정보. VITE_BRAND 가 가리키는 폴더가 '@brand' 로 해석된다. */
 export default {
   name: '이지렌트',
   shortName: '이지렌트',
@@ -12,6 +12,7 @@ export default {
     bizNumber: '206-86-51891',
   },
 
+  // TODO(easyrent): 아래 연락처 3개 실제 값으로 교체 (현재 zette 임시값)
   contact: {
     csPhone: '1588-0000',
     email: 'support@example.com',

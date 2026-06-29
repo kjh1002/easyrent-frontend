@@ -1,5 +1,7 @@
 /* alarm api */
 import { apiClient } from '../httpClient';
+import calendarIcon from '@img/ad/calendar-icon.svg';
+import percentIcon from '@img/ad/percent-icon.svg';
 
 /**
  * 백엔드 알림 타입을 프론트엔드 형식으로 변환
@@ -7,35 +9,35 @@ import { apiClient } from '../httpClient';
 const NOTIFICATION_TYPE_MAP = {
   PAYMENT_COMPLETE: {
     label: '결제 완료 알림',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   },
   PAYMENT_FAIL: {
     label: '결제 실패 알림',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   },
   PAYMENT_UPCOMING: {
     label: '결제 예정 알림',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   },
   PAYMENT_CHANGE: {
     label: '결제 변경 알림',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   },
   COUPON_EXPIRE: {
     label: '쿠폰 만료 알림',
-    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+    iconUrl: percentIcon
   },
   EVENT: {
     label: '이벤트 알림',
-    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+    iconUrl: percentIcon
   },
   ANNOUNCEMENT: {
     label: '공지사항',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   },
   MARKETING: {
     label: '마케팅 알림',
-    iconUrl: 'https://www.zettepay.com/ad/percent-icon.svg'
+    iconUrl: percentIcon
   }
 };
 
@@ -98,7 +100,7 @@ function transformNotification(notification) {
   const type = notification.notificationType || notification.type;
   const typeInfo = NOTIFICATION_TYPE_MAP[type] || {
     label: '알림',
-    iconUrl: 'https://www.zettepay.com/ad/calendar-icon.svg'
+    iconUrl: calendarIcon
   };
   const linkUrl = resolveLinkUrl(type, notification.relatedId);
 

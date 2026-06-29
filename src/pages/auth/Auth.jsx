@@ -10,7 +10,7 @@
  */
 import React from 'react'
 import ButtonSocialLogin from '../../components/auth/ButtonSocialLogin'
-import iconZette from '@img/header/iconZette.svg'
+import iconLogo from '@img/header/iconLogo.svg'
 
 import '../../styles/auth/Auth.css'
 
@@ -19,7 +19,7 @@ export default function Auth() {
     <div className='auth'>
       <div className='auth-content'>
         <div className='content-title'>
-          <img className='title-logo' src={iconZette} alt="" />
+          <img className='title-logo' src={iconLogo} alt="" />
           <div className='title-slogan'>
             <p className='slogan-highlight'>월세, 카드</p>
             <p className='slogan-normal'>로 내는 가장 쉬운 방법</p>

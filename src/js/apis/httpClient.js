@@ -2,9 +2,9 @@ import axios from 'axios';
 
 // 공통 API Base URL
 // - dev: VITE_API_BASE_URL가 없으면 Vite 프록시 사용 (상대 경로)
-// - prod: 기본값으로 https://api.zettepay.com 사용
+// - prod: 기본값으로 https://api.easyrent.example.com 사용
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'https://api.zettepay.com');
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'https://api.easyrent.example.com');
 
 // 인증 모드: 'cookie' | 'header'
 // - cookie : HttpOnly 쿠키 기반 (prod, 실제 소셜 로그인 플로우)
@@ -26,7 +26,7 @@ export const setAccessToken = (token) => {
 };
 
 // header 모드에서 사용할 리프레시 토큰 (localStorage 보관)
-const REFRESH_TOKEN_KEY = 'zette_refresh_token';
+const REFRESH_TOKEN_KEY = 'easyrent_refresh_token';
 
 export const setRefreshToken = (token) => {
   if (token) {

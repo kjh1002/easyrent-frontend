@@ -7,6 +7,7 @@ const TYPE_TEXT = {
 }
 
 const TYPE_LINK = {
+  // TODO(easyrent): 상담 이메일 실제 값으로 교체 (현재 zette 임시값)
   email: 'mailto:support@example.com',
   kakao: 'http://pf.kakao.com/_ixixeAX/chat' // 카카오톡 채팅 연결 필요
 }

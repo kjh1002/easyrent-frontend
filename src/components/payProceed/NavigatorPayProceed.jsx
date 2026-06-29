@@ -4,7 +4,7 @@ import useAnimatedNumber from '../../js/hooks/useAnimatedNumber';
 import { preparePayment } from '../../js/apis/payment';
 import '../../styles/payProceed/NavigatorPayProceed.css'
 
-const DRAFT_STORAGE_KEY = 'zette.payment.draft'
+const DRAFT_STORAGE_KEY = 'easyrent.payment.draft'
 
 export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo, contractId, usedPoints, onShowToast }) {
   const [danal, setDanal] = useState(null);
@@ -92,7 +92,7 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
       const frontendOrigin = window.location.origin
       const apiBase =
         import.meta.env.VITE_API_BASE_URL ||
-        (import.meta.env.DEV ? 'http://localhost:8080' : 'https://api.zettepay.com')
+        (import.meta.env.DEV ? 'http://localhost:8080' : 'https://api.easyrent.example.com')
       const redirectQuery = `redirect=${encodeURIComponent(frontendOrigin)}`
       const successRedirectUrl = `${apiBase}/api/v1/payments/success-redirect/${contractId}?${redirectQuery}`
       const failRedirectUrl = `${apiBase}/api/v1/payments/fail-redirect/${contractId}?${redirectQuery}`

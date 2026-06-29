@@ -15,12 +15,12 @@ import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 // Firebase 프로젝트 설정 (환경변수로 옮기려면 .env에 VITE_ 접두사로 넣고 import.meta.env.VITE_* 사용)
 const firebaseConfig = {
   apiKey: 'FIREBASE_API_KEY_REMOVED',
-  authDomain: 'zette-41655.firebaseapp.com',
-  projectId: 'zette-41655',
-  storageBucket: 'zette-41655.firebasestorage.app',
-  messagingSenderId: '71701179393',
-  appId: '1:71701179393:web:d59c33650358fdabbba400',
-  measurementId: 'G-0NY0LWF2KV',
+  authDomain: 'easyrent-b0184.firebaseapp.com',
+  projectId: 'easyrent-b0184',
+  storageBucket: 'easyrent-b0184.firebasestorage.app',
+  messagingSenderId: '102745496567',
+  appId: '1:102745496567:web:b386317073b38d86d5acf2',
+  measurementId: 'G-TSMRW2G9Z4',
 };
 
 /**

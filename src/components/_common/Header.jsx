@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import alarm from '@img/header/alarm.svg'
 import alarmOn from '@img/header/alarmOn.svg'
 import iconMenu from '@img/header/iconMenu.svg'
-import iconZette from '@img/header/iconZette.svg'
+import iconLogo from '@img/header/iconLogo.svg'
 
 import '../../styles/_common/Header.css'
 import { getAlarms } from '../../js/apis/user/alarm'
@@ -31,7 +31,7 @@ export default function Header() {
       <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
       <header className={`header${isHome ? ' header-shadow' : ''}`}>
         <div className='header-logo'>
-          <img className='logo-image' src={iconZette} alt="" />
+          <img className='logo-image' src={iconLogo} alt="" />
         </div>
 
         <div className='header-button'>

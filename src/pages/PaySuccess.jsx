@@ -12,7 +12,7 @@ import { refreshMinFeeRate } from '../js/funtions/minFeeRate'
 
 import '../styles/paySuccess/PaySuccess.css'
 
-const DRAFT_STORAGE_KEY = 'zette.payment.draft'
+const DRAFT_STORAGE_KEY = 'easyrent.payment.draft'
 
 export default function PaySuccess() {
   const { id } = useParams()

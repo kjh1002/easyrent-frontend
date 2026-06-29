@@ -1,7 +1,7 @@
 import { getUserFee } from '../apis/user/fee';
 import { getAvailableCoupons } from '../apis/user/coupon';
 
-const STORAGE_KEY = 'zette_min_fee_rate';
+const STORAGE_KEY = 'easyrent_min_fee_rate';
 
 const readStorage = () => {
   if (typeof window === 'undefined') return null;

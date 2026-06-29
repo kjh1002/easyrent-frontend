@@ -9,11 +9,11 @@ importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-comp
 
 firebase.initializeApp({
   apiKey: 'FIREBASE_API_KEY_REMOVED',
-  authDomain: 'zette-41655.firebaseapp.com',
-  projectId: 'zette-41655',
-  storageBucket: 'zette-41655.firebasestorage.app',
-  messagingSenderId: '71701179393',
-  appId: '1:71701179393:web:d59c33650358fdabbba400',
+  authDomain: 'easyrent-b0184.firebaseapp.com',
+  projectId: 'easyrent-b0184',
+  storageBucket: 'easyrent-b0184.firebasestorage.app',
+  messagingSenderId: '102745496567',
+  appId: '1:102745496567:web:b386317073b38d86d5acf2',
 });
 
 const messaging = firebase.messaging();
