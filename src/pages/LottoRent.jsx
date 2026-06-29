@@ -7,7 +7,7 @@ import iconAi from '@img/lottoRent/iconAi.svg'
 import iconDot from '@img/lottoRent/iconDot.svg'
 import iconLoading from '@img/lottoRent/iconLoading.svg'
 import iconSparkleDark from '@img/lottoRent/iconSparkleDark.svg'
-import imageHero from '@img/lottoRent/heroLottoRent.svg'
+import imageHero from '@img/lottoRent/heroLottoRent.webp'
 import ToastFail from '../components/_common/ToastFail'
 
 import { createRound } from '../js/apis/lottoRent/lottoRent'

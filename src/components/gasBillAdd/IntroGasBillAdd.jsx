@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom'
 import { slideTransition } from '../../js/funtions/animation/slideTransition'
 
 import HeaderSimple from '../_common/HeaderSimple'
-import imageIntro1 from '@img/gasBill/introGasBill1.svg'
-import imageIntro2 from '@img/gasBill/introGasBill2.svg'
-import imageIntro3 from '@img/gasBill/introGasBill3.svg'
+import imageIntro1 from '@img/gasBill/introGasBill1.webp'
+import imageIntro2 from '@img/gasBill/introGasBill2.webp'
+import imageIntro3 from '@img/gasBill/introGasBill3.webp'
 
 import '../../styles/gasBillAdd/IntroGasBillAdd.css'
 
