@@ -74,5 +74,17 @@ export default defineConfig(async () => {
         },
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // 앱 전역에서 쓰는 무거운 의존성은 별도 청크로 분리 (캐싱 + 초기 번들 축소)
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            firebase: ['firebase/app', 'firebase/messaging'],
+            pdfjs: ['pdfjs-dist'],
+          },
+        },
+      },
+    },
   }
 })
