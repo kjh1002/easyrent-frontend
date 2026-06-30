@@ -77,11 +77,26 @@ export default function Phone({ onNext, onToast, initialPhone = '' }) {
   }
 
   // api 호출
+  // 중복 가입 번호 등 발송 차단 에러를 토스트로 안내
+  const handleSendError = (err) => {
+    const code = err?.response?.data?.code
+    const status = err?.response?.status
+    if (code === 'PHONE_ALREADY_EXISTS' || code === 'ALREADY_REGISTERED_OTHER_SOCIAL' || status === 409) {
+      onToast?.('이미 가입된 전화번호예요')
+    } else {
+      onToast?.()
+    }
+  }
+
   const handleSendCode = async () => {
     if (!isCodeSent && isValidPhone) {
-      await sendVerificationCode(phoneNumber)
-      setIsCodeSent(true)
-      startTimer()
+      try {
+        await sendVerificationCode(phoneNumber, 'SIGNUP')
+        setIsCodeSent(true)
+        startTimer()
+      } catch (err) {
+        handleSendError(err)
+      }
     }
   }
 
@@ -91,7 +106,12 @@ export default function Phone({ onNext, onToast, initialPhone = '' }) {
       onToast?.()
       return
     }
-    await resendVerificationCode(phoneNumber)
+    try {
+      await resendVerificationCode(phoneNumber, 'SIGNUP')
+    } catch (err) {
+      handleSendError(err)
+      return
+    }
     setCertNum('')
     setVerifyStatus(null)
     setVerifyResult(null)

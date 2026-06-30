@@ -157,8 +157,8 @@ export default function SignUp() {
         {step === 'phone' && (
           <Phone
             onNext={handleNext}
-            onToast={() => {
-              setToastText('잠시 후 시도해주세요')
+            onToast={(msg) => {
+              setToastText(msg || '잠시 후 시도해주세요')
               setToastTrigger(prev => prev + 1)
             }}
             initialPhone={profile.phone}

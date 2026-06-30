@@ -10,17 +10,18 @@ const toDigits = (phone) => (phone || '').replace(/\D/g, '');
  * - body: { phone: "01012345678" }
  * - 응답: { message, expiresIn }
  */
-export const sendVerificationCode = async (phoneNumber) => {
+export const sendVerificationCode = async (phoneNumber, purpose) => {
   const phone = toDigits(phoneNumber);
-  const response = await apiClient.post('/api/v1/auth/sms/send', { phone });
+  const body = purpose ? { phone, purpose } : { phone };
+  const response = await apiClient.post('/api/v1/auth/sms/send', body);
   return response.data;
 };
 
 /**
  * 인증 문자 재전송 (동일 send 엔드포인트 사용)
  */
-export const resendVerificationCode = async (phoneNumber) => {
-  return sendVerificationCode(phoneNumber);
+export const resendVerificationCode = async (phoneNumber, purpose) => {
+  return sendVerificationCode(phoneNumber, purpose);
 };
 
 /**
