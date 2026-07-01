@@ -23,7 +23,7 @@ export default function PayDetail() {
   const [toastText, setToastText] = useState('')
 
   const handleDeleteFail = (message) => {
-    setToastText(message)
+    setToastText('삭제할 수 없는 월세 정보입니다')
     setToastTrigger((prev) => prev + 1)
   }
 

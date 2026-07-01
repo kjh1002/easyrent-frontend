@@ -44,10 +44,11 @@ export const slideTransition = ({
  * @param {HTMLElement} params.el - 터치 이벤트를 등록할 요소
  * @param {Function} params.onNext - 다음 슬라이드 콜백
  * @param {Function} params.onPrev - 이전 슬라이드 콜백
+ * @param {Function} params.onStart - 터치 시작 콜백 (힌트 애니메이션 중단 등)
  * @param {number} params.threshold - 스와이프 판정 거리 (px), 기본값 25
  * @returns {Function} cleanup - 이벤트 리스너 해제 함수
  */
-export const touchSlide = ({ el, onNext, onPrev, threshold = 25 }) => {
+export const touchSlide = ({ el, onNext, onPrev, onStart, threshold = 25 }) => {
   if (!el) return () => {}
 
   let startX = 0
@@ -60,6 +61,7 @@ export const touchSlide = ({ el, onNext, onPrev, threshold = 25 }) => {
     startY = e.touches[0].clientY
     endX = e.touches[0].clientX
     swiping = false
+    if (onStart) onStart()
   }
 
   const onTouchMove = (e) => {

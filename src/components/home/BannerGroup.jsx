@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import Banner from './Banner'
 import BannerInit from './BannerInit'
 import BannerLast from './BannerLast'
+import ToastFail from '../_common/ToastFail'
 import imgChevronRightBlue from '@img/home/chevron-right-blue.svg'
 import { getContracts, getDraftRent } from '../../js/apis/contracts/contracts'
 import { touchSlide } from '../../js/funtions/animation/slideTransition'
@@ -25,7 +26,7 @@ const buildFormDraftEntry = (draft) => {
     paymentDateLabel: '',
     isCorporate: !!draft.thirdData?.nameData?.isCorporation,
     isRecurring: !!draft.secondData?.dateSelection?.autoDay,
-    status: 'DRAFT',
+    status: 'FORM_DRAFT',
     category: null,
   }
 }
@@ -37,6 +38,13 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
   const [currentIndex, setCurrentIndex] = useState(0)
   const [moveDirection, setMoveDirection] = useState(null) // 'left' | 'right' | null
   const [hasInteracted, setHasInteracted] = useState(false)
+  const [toastTrigger, setToastTrigger] = useState(0)
+  const [toastText, setToastText] = useState('')
+
+  const handleShowToast = (text) => {
+    setToastText(text)
+    setToastTrigger((prev) => prev + 1)
+  }
 
   const sliderRef = useRef(null)
 
@@ -65,15 +73,9 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
   // 배너 개수 계산: 결제 O -> Banner들 + BannerLast, 결제 X -> BannerInit + BannerLast
   const totalBanners = hasPaid ? addresses.length + 1 : 2
 
+  // hint 클래스 제거는 React가 담당. 직접 transform/animation 을 건드리면
+  // 진행 중인 swipe-hint 애니메이션이 transform 을 덮어써 첫 스와이프가 무시됨.
   const stopHintAnimation = () => {
-    if (!hasInteracted && sliderRef.current) {
-      sliderRef.current.style.animation = 'none'
-      sliderRef.current.style.transform = 'translateX(0)'
-      // reflow 강제
-      void sliderRef.current.offsetHeight
-      sliderRef.current.style.animation = ''
-      sliderRef.current.style.transform = ''
-    }
     setHasInteracted(true)
   }
 
@@ -101,6 +103,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
       el: sliderRef.current,
       onNext: goToNext,
       onPrev: goToPrev,
+      onStart: stopHintAnimation, // 터치 시작 즉시 hint 종료 → transform 충돌 방지
     })
   }, [currentIndex, totalBanners])
 
@@ -114,6 +117,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
 
   return (
     <div className='home-banner-group'>
+      <ToastFail trigger={toastTrigger} text={toastText} />
       <div
         className={`banner-slider ${!hasInteracted ? 'hint' : ''}`}
         ref={sliderRef}
@@ -134,6 +138,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
                   isRecurring={addr.isRecurring}
                   feeRate={displayFeeRate}
                   status={addr.status}
+                  onShowToast={handleShowToast}
                 />
               </div>
             ))}

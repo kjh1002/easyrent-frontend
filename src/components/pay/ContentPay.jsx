@@ -6,7 +6,7 @@ import iconHouseLight from '@img/pay/iconHouseLight.svg'
 import iconHouseBlue from '@img/pay/iconHouseBlue.svg'
 import iconStoreLight from '@img/pay/iconStoreLight.svg'
 import iconETCLight from '@img/pay/iconETCLight.svg'
-import arrowGray from '@img/home/chevron-right-gray.svg'
+import arrowGray from '@img/my/arrowBlack.svg'
 
 import '../../styles/pay/ContentPay.css'
 import ModalFlow from './ModalFlow'
@@ -53,24 +53,33 @@ export default function ContentPay({ category = 'house', allPayList = [] }) {
           <div className='content-payList'>
             {payList.map((item) => (
               <div key={item.id} className='payList-container'>
+                <div className='payList-icon'>
+                  <img className='icon-image' src={CATEGORY_ICONS[item.category] || iconHouseLight} alt="" />
+                </div>
                 <div className='payList-main'>
-                  <div className='payList-icon'>
-                    <img className='icon-image' src={CATEGORY_ICONS[item.category] || iconHouseLight} alt="" />
+                  <div className='payList-top'>
+                    <div className='payList-text'>
+                      <p className='text-address'>{item.address}</p>
+                      <p className='text-amount'>월세 {formatAmount(item.amount)}원</p>
+                    </div>
+                    <Link className='payList-arrow' to={`/pay/${item.id}?category=${category}`}>
+                      <img className='arrow-image' src={arrowGray} alt="" />
+                    </Link>
                   </div>
-                  <div className='payList-text'>
-                    <p className='text-address'>{item.address}</p>
-                    <p className='text-amount'>월세 {formatAmount(item.amount)}원</p>
-                    <p className='text-date'>{item.paymentDateLabel} {item.nextPayDate}</p>
+                  <div className='payList-bottom'>
+                    <p className='bottom-date'>월세 납부일 {item.nextPayDate}</p>
+                    {item.status === 'REVIEW_PENDING' && (
+                      <div className='bottom-badge'>
+                        <p className='badge-text'>검수대기</p>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <Link className='payList-arrow' to={`/pay/${item.id}?category=${category}`}>
-                  <img className='arrow-image' src={arrowGray} alt="" />
-                </Link>
               </div>
             ))}
           </div>
           <div className='content-button'>
-            <button className='button-add' onClick={() => navigate('/pay/contract')}>+ 다른 집 추가하기</button>
+            <button className='button-add' onClick={() => navigate('/pay/contract')}>+ 월세 정보 추가하기</button>
           </div>
         </div>
       ) : (
@@ -84,7 +93,7 @@ export default function ContentPay({ category = 'house', allPayList = [] }) {
           </div>
 
           <div className='content-button'>
-            <button className='button-add' onClick={() => navigate('/pay/contract')}>+ 월세 추가하기</button>
+            <button className='button-add' onClick={() => navigate('/pay/contract')}>+ 월세 정보 추가하기</button>
           </div>
         </div>
       )}

@@ -25,7 +25,10 @@ export default function CalendarManual({ selectedDay, onSelectDay }) {
     return () => mql.removeEventListener('change', handler);
   }, []);
 
-  const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  // 당일 23:30 이 지나면 당일 선택 불가 (최소 선택일을 다음날로 이동)
+  const isPastCutoff = today.getHours() > 23 || (today.getHours() === 23 && today.getMinutes() >= 30);
+  const minDateOffset = isPastCutoff ? 1 : 0;
+  const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + minDateOffset);
   const maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
 
   const canGoPrev = () => {
@@ -190,10 +193,6 @@ export default function CalendarManual({ selectedDay, onSelectDay }) {
           ))}
         </div>
 
-        <div className='calendar-notice'>
-          <p className='notice-text'>결제는 <span className='highlight'>납부일 당일 23:30</span>까지 완료해야 해요</p>
-          <p className='notice-text'>마감 시각이 지난 날짜는 결제할 수 없어요</p>
-        </div>
         <div className='calendar-notice red'>
           <p className='notice-text'>결제 취소는 <span className='highlight'>납부일 전날 23:00</span>까지만 가능해요</p>
         </div>
@@ -215,10 +214,6 @@ export default function CalendarManual({ selectedDay, onSelectDay }) {
 
       {renderGrid(generateMobileDays())}
 
-      <div className='calendar-notice'>
-        <p className='notice-text'>결제는 <span className='highlight'>납부일 당일 23:30</span>까지 완료해야 해요</p>
-        <p className='notice-text'>마감 시각이 지난 날짜는 결제할 수 없어요</p>
-      </div>
       <div className='calendar-notice red'>
         <p className='notice-text'>결제 취소는 <span className='highlight'>납부일 전날 23:00</span>까지만 가능해요</p>
       </div>

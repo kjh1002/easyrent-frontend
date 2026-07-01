@@ -71,7 +71,7 @@ export default function EditName() {
         <div className='myEdit-checkContainer'>
           <div className='checkContainer' onClick={handleSelectClick} style={{ cursor: 'pointer' }}>
             <div className='checkContainer-check'>
-              <p className='check-title' style={{ color: isSelected ? '#007AFF' : undefined }}>통장 표시 이름 설정</p>
+              <p className='check-title' style={{ color: isSelected ? 'var(--color-primary)' : undefined }}>통장 표시 이름 설정</p>
               <img src={isSelected ? iconCheckCircleBlue : iconCheckCircle} className='check-icon' alt="" />
             </div>
             <p className='checkContainer-description'>임대인 통장에 표시될 이름을 별도로 저장</p>

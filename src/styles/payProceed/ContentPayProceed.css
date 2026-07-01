@@ -208,7 +208,7 @@
               border-radius: 2.7vw;
               background-color: var(--color-white);
               font-family: 'Pretendard';
-              font-weight: 400;
+              font-weight: 500;
               font-size: 4.3vw;
               color: var(--color-gray-500);
               text-align: end;
@@ -241,7 +241,7 @@
               position: absolute;
               right: 9.6vw;
               font-family: 'Pretendard';
-              font-weight: 400;
+              font-weight: 500;
               font-size: 4.3vw;
               color: var(--color-primary);
               pointer-events: none;

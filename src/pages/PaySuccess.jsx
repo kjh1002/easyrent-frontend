@@ -89,7 +89,7 @@ export default function PaySuccess() {
         <HeaderSimple url='/pay' />
         <div style={{ padding: '40px 20px', textAlign: 'center' }}>
           <p style={{ fontSize: '16px', color: '#666' }}>결제 정보를 찾을 수 없습니다.</p>
-          <button onClick={() => navigate('/', { replace: true })} style={{ marginTop: '20px', padding: '12px 24px', background: '#4A7CFF', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' }}>
+          <button onClick={() => navigate('/', { replace: true })} style={{ marginTop: '20px', padding: '12px 24px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' }}>
             홈으로 돌아가기
           </button>
         </div>

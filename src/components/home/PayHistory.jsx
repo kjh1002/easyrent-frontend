@@ -31,7 +31,7 @@ export default function PayHistory({ onOpenModal }) {
       <div className='paymentHistory-header'>
         <p className='header-title'>최근 결제 내역</p>
         {isEmpty ? (
-          <button className='header-more'>
+          <button className='header-more' onClick={onOpenModal}>
             <img src={imgChevronRightGray} alt='더보기' className='more-icon' />
           </button>
         ) : (

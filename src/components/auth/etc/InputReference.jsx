@@ -18,7 +18,7 @@ export default function InputReference({ code, setCode, visible }) {
   return (
     <div className={`inputgroup-reference ${visible ? 'fade-in' : ''}`} style={{ display: visible ? 'block' : 'none' }}>
       <div className='etc-select' onClick={handleSelectClick} style={{ cursor: 'pointer' }}>
-        <p className='select-text' style={{ color: isSelected ? '#007AFF' : undefined }}>추천인이 있으신가요?</p>
+        <p className='select-text' style={{ color: isSelected ? 'var(--color-primary)' : undefined }}>추천인이 있으신가요?</p>
         <img src={isSelected ? iconCheckCircleBlue : iconCheckCircle} className='select-icon' alt="" />
       </div>
       <div className={`etc-input ${code ? 'has-value' : ''} ${isSelected ? 'fade-in' : ''}`} style={{ display: isSelected ? 'flex' : 'none' }}>

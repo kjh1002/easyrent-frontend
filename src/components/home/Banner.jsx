@@ -17,6 +17,27 @@ import { useAddressMaxLength } from '../../js/hooks/useAddressMaxLength'
 
 // 계약 상태별 배너 스타일 매핑
 const BANNER_STATUS_STYLE = {
+  // 다단계 폼 임시저장 (DraftRent) 합성 entry — Contract row 아직 없음. 폼 재진입 동작.
+  FORM_DRAFT: {
+    infoBgColor: 'var(--color-gray-650)',
+    infoBg: imgBannerBgGray,
+    infoBgWide: imgBannerBgWideGray,
+    labelIconHouse: imgHouseIcon,
+    labelIconStore: imgStoreIcon,
+    labelTextColor: 'var(--color-white)',
+    badgeText: '작성중',
+    badgeTextColor: 'var(--color-white)',
+    badgeDotColor: 'var(--color-warning)',
+    titleInfoText: '월세 정보 미등록',
+    titleInfoColor: 'var(--color-white)',
+    titleTextColor: 'var(--color-white)',
+    infoLabel: '작성 진행중',
+    buttonText: '이어서 작성',
+    buttonBgColor: 'var(--color-gray-650)',
+    borderColor: 'var(--color-gray-650)',
+    buttonLink: () => '/pay/contract',
+  },
+  // Contract.status=DRAFT — 제출 후 AI 분석 단계. 버튼 클릭 시 토스트만 표시(navigate 안 함).
   DRAFT: {
     infoBgColor: 'var(--color-gray-650)',
     infoBg: imgBannerBgGray,
@@ -24,19 +45,17 @@ const BANNER_STATUS_STYLE = {
     labelIconHouse: imgHouseIcon,
     labelIconStore: imgStoreIcon,
     labelTextColor: 'var(--color-white)',
-    badgeText: '등록중',
+    badgeText: '분석중',
     badgeTextColor: 'var(--color-white)',
     badgeDotColor: 'var(--color-warning)',
     titleInfoText: '월세 정보 미등록',
     titleInfoColor: 'var(--color-white)',
     titleTextColor: 'var(--color-white)',
-    infoLabel: '등록 진행중',
-    buttonText: '이어서 등록',
+    infoLabel: 'AI 분석 진행중',
+    buttonText: '분석 중',
     buttonBgColor: 'var(--color-gray-650)',
     borderColor: 'var(--color-gray-650)',
-    // ContractDraft(다단계 폼) 합성 entry 는 폼 페이지로, 실제 Contract.DRAFT 는 상세로.
-    buttonLink: ({ addressId }) =>
-      typeof addressId === 'string' ? '/pay/contract' : `/pay/contract/detail/${addressId}`,
+    buttonLink: null,
   },
   REGISTERED: {
     infoBgColor: 'var(--color-primary)',
@@ -137,13 +156,22 @@ const BANNER_STATUS_STYLE = {
 
 const BANNER_STATUS_FALLBACK = BANNER_STATUS_STYLE.DRAFT
 
-export default function Banner({ addressId, paymentId, address, amount, nextPayDate, paymentDateLabel, isCorporate = false, isRecurring = false, feeRate, status }) {
+export default function Banner({ addressId, paymentId, address, amount, nextPayDate, paymentDateLabel, isCorporate = false, isRecurring = false, feeRate, status, onShowToast }) {
   const navigate = useNavigate()
   const maxLength = useAddressMaxLength()
   const style = BANNER_STATUS_STYLE[status] ?? BANNER_STATUS_FALLBACK
 
-  // DRAFT 상태에서는 데이터가 비어있을 수 있어 fallback 처리
-  const isDraft = status === 'DRAFT'
+  // DRAFT/FORM_DRAFT 상태에서는 데이터가 비어있을 수 있어 fallback 처리
+  const isDraft = status === 'DRAFT' || status === 'FORM_DRAFT'
+
+  const handleButtonClick = () => {
+    if (!style.buttonLink) {
+      // navigate 비활성 상태 (DRAFT 분석 중) — 토스트로 안내
+      onShowToast?.('AI가 계약서를 분석 중이에요. 잠시만 기다려주세요.')
+      return
+    }
+    navigate(style.buttonLink({ addressId, paymentId }))
+  }
   const addressDisplay = address
     ? truncateMiddle(address, maxLength)
     : (isDraft ? '-' : '')
@@ -202,7 +230,7 @@ export default function Banner({ addressId, paymentId, address, amount, nextPayD
         <button
           className='firstPayment-button'
           style={{ backgroundColor: style.buttonBgColor }}
-          onClick={() => navigate(style.buttonLink({ addressId, paymentId }))}
+          onClick={handleButtonClick}
         >
           <span className='button-text'>{style.buttonText}</span>
         </button>

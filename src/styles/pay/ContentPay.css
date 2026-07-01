@@ -31,57 +31,94 @@
     gap: 2.1vw;
 
     .payList-container {
+      width: 100%;
       padding: 4vw 4.3vw 3.7vw 4.3vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       background-color: var(--color-white);
       border: 0.3vw solid var(--color-gray-300);
       border-radius: 4.3vw;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2.1vw;
+
+      .payList-icon {
+        .icon-image {
+          width: 4.8vw;
+          height: 4.8vw;
+        }
+      }
 
       .payList-main {
+        width: 100%;
         display: flex;
-        gap: 2.1vw;
+        flex-direction: column;
+        gap: 1.6vw;
 
-        .payList-icon {
-          .icon-image {
-            width: 4.8vw;
-            height: 4.8vw;
+        .payList-top {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+
+          .payList-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1vw;
+            min-width: 0;
+
+            .text-address {
+              font-family: 'Pretendard';
+              font-weight: 600;
+              font-size: 4vw;
+              color: var(--color-gray-700);
+              word-break: keep-all;
+              overflow-wrap: anywhere;
+            }
+
+            .text-amount {
+              font-family: 'Pretendard';
+              font-weight: 400;
+              font-size: 3.7vw;
+              color: var(--color-gray-700);
+            }
+          }
+
+          .payList-arrow {
+            flex-shrink: 0;
+
+            .arrow-image {
+              width: 5.9vw;
+              height: 5.9vw;
+            }
           }
         }
 
-        .payList-text {
-          .text-address {
-            font-family: 'Pretendard';
-            font-weight: 600;
-            font-size: 4vw;
-            color: var(--color-gray-700);
-          }
+        .payList-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
 
-          .text-amount {
-            margin-top: 1.1vw;
-            font-family: 'Pretendard';
-            font-weight: 400;
-            font-size: 3.7vw;
-            color: var(--color-gray-700);
-          }
-
-          .text-date {
-            margin-top: 2.3vw;
+          .bottom-date {
             font-family: 'Pretendard';
             font-weight: 500;
             font-size: 3.5vw;
             color: var(--color-primary);
           }
-        }
-      }
 
-      .payList-arrow {
-        transform: rotate(90deg);
+          .bottom-badge {
+            display: flex;
+            align-items: center;
+            height: 5.3vw;
+            padding: 0 2.7vw;
+            background-color: var(--color-primary-lighter);
+            border-radius: 8vw;
 
-        .arrow-image {
-          width: 5.9vw;
-          height: 5.9vw;
+            .badge-text {
+              font-family: 'Pretendard';
+              font-weight: 600;
+              font-size: 2.9vw;
+              color: var(--color-primary);
+            }
+          }
         }
       }
     }
@@ -96,16 +133,16 @@
       border: none;
       outline: none;
       border-radius: 3.2vw;
-      background-color: var(--color-gray-250);
+      background-color: var(--color-primary);
       text-align: center;
       font-family: 'Pretendard';
       font-weight: 600;
       font-size: 4vw;
-      color: var(--color-gray-500);
+      color: var(--color-white);
     }
 
     .button-add:active {
-      color: var(--color-gray-650);
+      background-color: var(--color-primary-hover);
     }
   }
 }
@@ -199,38 +236,53 @@
         padding: 15px 16px 14px 16px;
         border: 1px solid var(--color-gray-300);
         border-radius: 16px;
+        gap: 8px;
 
-        .payList-main {
-          gap: 8px;
-
-          .payList-icon {
-            .icon-image {
-              width: 18px;
-              height: 18px;
-            }
-          }
-
-          .payList-text {
-            .text-address {
-              font-size: 15px;
-            }
-
-            .text-amount {
-              margin-top: 4px;
-              font-size: 14px;
-            }
-
-            .text-date {
-              margin-top: 8px;
-              font-size: 13px;
-            }
+        .payList-icon {
+          .icon-image {
+            width: 18px;
+            height: 18px;
           }
         }
 
-        .payList-arrow {
-          .arrow-image {
-            width: 22px;
-            height: 22px;
+        .payList-main {
+          gap: 6px;
+
+          .payList-top {
+            .payList-text {
+              gap: 4px;
+
+              .text-address {
+                font-size: 15px;
+              }
+
+              .text-amount {
+                font-size: 14px;
+              }
+            }
+
+            .payList-arrow {
+              .arrow-image {
+                width: 22px;
+                height: 22px;
+              }
+            }
+          }
+
+          .payList-bottom {
+            .bottom-date {
+              font-size: 13px;
+            }
+
+            .bottom-badge {
+              height: 20px;
+              padding: 0 10px;
+              border-radius: 30px;
+
+              .badge-text {
+                font-size: 11px;
+              }
+            }
           }
         }
       }

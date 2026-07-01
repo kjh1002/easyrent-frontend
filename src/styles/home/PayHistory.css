@@ -1,6 +1,5 @@
 .home-paymentHistory {
   width: calc(100% - 8.5vw);
-  min-height: 59.2vw;
   border-radius: 4.3vw;
   margin: 0 4.3vw 3.2vw 4.3vw;
   padding: 3.2vw 4.3vw 4.3vw 4.3vw;
@@ -108,7 +107,6 @@
 
   .paymentHistory-list {
     display: flex;
-    height: 40vw;
     flex-direction: column;
     margin-top: 5.3vw;
 
@@ -173,7 +171,6 @@
 @media screen and (min-width: 690px) {
   .home-paymentHistory {
     width: calc(100% - 32px);
-    min-height: 222px;
     border-radius: 16px;
     margin: 0 16px 12px 16px;
     padding: 12px 16px 16px 16px;
@@ -236,7 +233,6 @@
     }
 
     .paymentHistory-list {
-      height: 150px;
       margin-top: 20px;
 
       .list-item {

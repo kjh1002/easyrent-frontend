@@ -15,6 +15,7 @@ import ModalCalCoupon from './ModalCalCoupon'
 
 const MAX_VALUE = 450000000000 // 4500억
 const DEFAULT_FEE_RATE = 0.025 // 기본 수수료율 2.5%
+const VAT_RATE = 0.1 // 수수료에 부과되는 부가세율 (소수점 버림)
 
 export default function ModalCalFee({ onClose }) {
   const [isClosing, setIsClosing] = useState(false)
@@ -161,8 +162,9 @@ export default function ModalCalFee({ onClose }) {
   const baseFeeRate = DEFAULT_FEE_RATE // 기본 수수료율
   const baseFee = Math.round(subtotal * baseFeeRate) // 기본 수수료
   const fee = Math.round(subtotal * feeRate) // 할인된 수수료
+  const vat = Math.floor(fee * VAT_RATE) // 부가세 (수수료의 10%, 소수점 버림)
   const discountAmount = baseFee - fee // 할인 금액
-  const total = subtotal + fee
+  const total = subtotal + fee + vat
   const feePercentValue = feeRate * 100
   const animatedFeePercent = useAnimatedNumber(feePercentValue, 300, 2)
   const feePercent = formatFeePercent(animatedFeePercent)
@@ -258,12 +260,12 @@ export default function ModalCalFee({ onClose }) {
             <div className='amount-container'>
               <p className='container-name'>수수료</p>
               <p className='container-value highlight'>
-                {subtotal > 0 
-                  ? discountAmount > 0
-                    ? `+${formatNumberWithComma(String(fee))}원 (할인: -${formatNumberWithComma(String(discountAmount))}원)`
-                    : `+${formatNumberWithComma(String(fee))}원`
-                  : '-'}
+                {subtotal > 0 ? `+${formatNumberWithComma(String(fee))}원` : '-'}
               </p>
+            </div>
+            <div className='amount-container'>
+              <p className='container-name'>부가세(10%)</p>
+              <p className='container-value'>{subtotal > 0 ? `+${formatNumberWithComma(String(vat))}원` : '-'}</p>
             </div>
             <hr className='amount-divider' />
             <div className='amount-container active'>
