@@ -55,8 +55,6 @@ function AnimatedRoutes() {
           <Route path="/login" element={<Auth />} />
           <Route path='/signup' element={<SignUp />} />
           <Route path='/invite/:code' element={<InviteLanding />} />
-          <Route path='/policy' element={<Policy />} />
-          <Route path='/policy/detail/:code' element={<PolicyDetail />} />
 
           <Route element={<PrivateRoute />}>
             <Route path='/' element={<Home />} />
@@ -85,6 +83,9 @@ function AnimatedRoutes() {
             <Route path='/my/pay/history' element={<MyPayHistory />} />
             <Route path='/my/pay/history/:id' element={<MyPayDetail />} />
             <Route path='/my/withdraw' element={<Withdraw />} />
+
+            <Route path='/policy' element={<Policy />} />
+            <Route path='/policy/detail/:code' element={<PolicyDetail />} />
 
             <Route path='/alarm' element={<Alarm />} />
             <Route path='/alarm/setting' element={<AlarmSetting />} />
