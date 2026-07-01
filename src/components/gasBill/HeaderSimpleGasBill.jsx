@@ -7,15 +7,16 @@ import iconRefresh from '@img/gasBill/iconRefresh.svg'
 import '../../styles/_common/HeaderSimple.css'
 
 
-export default function HeaderSimpleGasBill({ title }) {
+export default function HeaderSimpleGasBill({ title, onAdd }) {
   const navigate = useNavigate()
 
   const handleBack = () => {
     navigate('/')
   }
 
+  // 단일 페이지 분기: 라우트 이동 없이 입력 스텝으로 전환 (부모가 step 관리)
   const handleRefresh = () => {
-    navigate('/gasbill/add', { state: { skipIntro: true } })
+    onAdd?.()
   }
 
   return (

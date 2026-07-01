@@ -38,7 +38,6 @@ const Withdraw = lazy(() => import('./pages/Withdraw'))
 const Notice = lazy(() => import('./pages/Notice'))
 const NoticeDetail = lazy(() => import('./pages/NoticeDetail'))
 const GasBill = lazy(() => import('./pages/GasBill'))
-const GasBillAdd = lazy(() => import('./pages/GasBillAdd'))
 const MoneyCalc = lazy(() => import('./pages/MoneyCalc'))
 const LottoRent = lazy(() => import('./pages/LottoRent'))
 const LottoRentResult = lazy(() => import('./pages/LottoRentResult'))
@@ -94,7 +93,6 @@ function AnimatedRoutes() {
             <Route path='/notice/detail/:id' element={<NoticeDetail />} />
 
             <Route path='/gasbill' element={<GasBill />} />
-            <Route path='/gasbill/add' element={<GasBillAdd />} />
 
             <Route path='/moneycalc' element={<MoneyCalc />} />
 
