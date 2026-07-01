@@ -8,8 +8,8 @@ export default {
   lastUpdated: '2026.07.08',
 
   company: {
-    provider: '주식회사 신영홈스더블유',
-    bizNumber: '206-86-51891',
+    provider: '주식회사 노드코퍼레이션',
+    bizNumber: '436-86-03520',
   },
 
   // TODO(easyrent): 아래 연락처 3개 실제 값으로 교체 (현재 zette 임시값)
