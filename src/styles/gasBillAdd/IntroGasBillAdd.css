@@ -23,7 +23,7 @@
 
     .text-title {
       font-family: 'Pretendard';
-      font-weight: 600;
+      font-weight: 500;
       font-size: 6.4vw;
       color: var(--color-primary);
       white-space: pre-line;
