@@ -63,6 +63,7 @@
     background-color: var(--color-white);
     border: 1px solid var(--color-success);
     border-radius: 2.7vw 2.7vw 2.7vw 0px;
+    box-shadow: 0 0.5vw 2.7vw rgba(0, 0, 0, 0.08);
 
     &.payInfo-infoModal--left {
       left: auto;
@@ -129,6 +130,7 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 10px 10px 10px 0px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 
       &.payInfo-infoModal--left {
         border-radius: 10px 10px 0px 10px;

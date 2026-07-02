@@ -316,8 +316,8 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
                   >
                     <p className='infoModal-title'>선정산 수수료는 이럴 때 부과해요</p>
                     <div className='infoModal-content'>
-                      <p className='content-text'>결제 당일 임대인 계좌로 당일 송금되는 경우</p>
-                      <p className='content-text'>주말·공휴일·연휴가 끼어 결제 다음 날부터 납부일까지 은행 영업일이 없는 경우</p>
+                      <p className='content-text'>- 결제 당일 임대인 계좌로 당일 송금되는 경우</p>
+                      <p className='content-text'>- 주말·공휴일·연휴가 끼어 결제 다음 날부터 납부일까지 은행 영업일이 없는 경우</p>
                     </div>
                   </div>
                 )}
