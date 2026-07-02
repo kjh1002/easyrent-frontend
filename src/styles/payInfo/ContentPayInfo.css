@@ -82,6 +82,20 @@
             color: var(--color-primary);
           }
         }
+
+        &.button {
+          justify-content: flex-end;
+          cursor: pointer;
+
+          .info-text {
+            font-family: 'Pretendard';
+            font-weight: 600;
+            font-size: 3.2vw;
+            color: var(--color-primary);
+            text-decoration: underline;
+            text-underline-offset: 0.6vw;
+          }
+        }
       }
 
       .container-divider {
@@ -231,6 +245,13 @@
         .container-info {
           .info-text {
             font-size: 15px;
+          }
+
+          &.button {
+            .info-text {
+              font-size: 12px;
+              text-underline-offset: 2px;
+            }
           }
         }
 

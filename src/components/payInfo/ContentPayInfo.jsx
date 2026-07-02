@@ -3,12 +3,16 @@ import { useNavigate, useParams } from 'react-router-dom'
 
 import { getContractPayInfo } from '../../js/apis/contract'
 import { getLastPaymentDateByContractId } from '../../js/apis/contracts/pay'
-import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
+import { getAvailableCoupons } from '../../js/apis/user/coupon'
+import { getUserFee } from '../../js/apis/user/fee'
+import { findBestFeeCoupon } from '../../js/funtions/minFeeRate'
 
 import iconHouse from '@img/home/house-icon.svg'
 import iconStore from '@img/home/store-icon.svg'
 import arrowWhite from '@img/pay/arrowWhite.svg'
 import iconCheckBlue from '@img/pay/iconCheckBlue.svg'
+
+import ModalCoupon from '../payProceed/ModalCoupon'
 
 import '../../styles/payInfo/ContentPayInfo.css'
 
@@ -17,8 +21,11 @@ export default function ContentPayInfo({ category, onShowToast }) {
   const navigate = useNavigate();
 
   const [payInfo, setPayInfo] = useState(null);
-  const [minFeeRate, setMinFeeRate] = useState(null);
+  const [baseFeeRate, setBaseFeeRate] = useState(2.5);
   const [lastPaymentDate, setLastPaymentDate] = useState(null);
+  const [coupons, setCoupons] = useState([]);
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [isCouponModalOpen, setIsCouponModalOpen] = useState(false);
 
   useEffect(() => {
     if (!id || !/^\d+$/.test(id)) return;
@@ -41,20 +48,51 @@ export default function ContentPayInfo({ category, onShowToast }) {
     fetchLastPaymentDate();
   }, [id]);
 
+  // 기본(할인 전) 수수료율과 사용 가능한 쿠폰 목록을 조회.
+  // 최소 수수료 쿠폰(FEE_DISCOUNT 중 최대 할인)을 기본 적용해
+  // 기존 화면과 동일하게 할인된 수수료율을 초기 표시한다.
   useEffect(() => {
-    const cached = getMinFeeRateFromStorage();
-    if (typeof cached === 'number') {
-      setMinFeeRate(cached);
-    }
+    const fetchFeeAndCoupons = async () => {
+      const [feeData, available] = await Promise.all([
+        getUserFee().catch(() => ({ feeRate: 2.5 })),
+        getAvailableCoupons().catch(() => []),
+      ]);
+
+      if (typeof feeData?.feeRate === 'number') {
+        setBaseFeeRate(feeData.feeRate);
+      }
+
+      const mapped = available.map((c) => ({
+        id: c.id,
+        couponCode: c.couponCode,
+        couponName: c.title,
+        validUntil: c.expiryDate,
+        discountType: c.discountType,
+        discountValue: c.discount,
+      }));
+      setCoupons(mapped);
+      setAppliedCoupon(findBestFeeCoupon(mapped));
+    };
+    fetchFeeAndCoupons();
   }, []);
 
   if (!payInfo) {
     return null;
   }
 
-  const feeRatePercent = typeof minFeeRate === 'number' ? minFeeRate : 2.5;
+  // 적용된 쿠폰이 수수료 할인(FEE_DISCOUNT)이면 기본 수수료율에서 %p 차감
+  const couponDiscount = appliedCoupon?.discountType === 'FEE_DISCOUNT'
+    ? Number(appliedCoupon.discountValue ?? 0)
+    : 0;
+  const feeRatePercent = Math.max(0, baseFeeRate - couponDiscount);
   const serviceFee = Math.round((payInfo.monthlyRent + payInfo.managementFee) * (feeRatePercent / 100));
   const totalAmount = payInfo.monthlyRent + payInfo.managementFee + serviceFee;
+
+  // 쿠폰 선택/해제 (null 이면 미적용)
+  const handleCouponSelect = (coupon) => {
+    setAppliedCoupon(coupon ?? null);
+    setIsCouponModalOpen(false);
+  };
 
   const formatCurrency = (amount) => {
     return amount.toLocaleString('ko-KR') + '원';
@@ -72,6 +110,13 @@ export default function ContentPayInfo({ category, onShowToast }) {
 
   return (
     <div className='payInfo-content'>
+      <ModalCoupon
+        isOpen={isCouponModalOpen}
+        onClose={() => setIsCouponModalOpen(false)}
+        onSelect={handleCouponSelect}
+        coupons={coupons}
+        initialSelectedCoupon={appliedCoupon}
+      />
       <div className='payInfo-container'>
         <div className='container-title'>
           <div className='title-main'>
@@ -116,6 +161,9 @@ export default function ContentPayInfo({ category, onShowToast }) {
           <div className='container-info'>
             <p className='info-text light'>결제 수수료 ({feeRatePercent}%)</p>
             <p className='info-text thin light'>{formatCurrency(serviceFee)}</p>
+          </div>
+          <div className='container-info button' onClick={() => setIsCouponModalOpen(true)}>
+            <p className='info-text'>{appliedCoupon ? appliedCoupon.couponName : '쿠폰 적용하기'}</p>
           </div>
           <hr className='container-divider' />
           <div className='container-info'>
