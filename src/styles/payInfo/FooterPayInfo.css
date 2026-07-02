@@ -30,9 +30,67 @@
         font-size: 2.9vw;
         color: var(--color-gray-600);
 
-        .detail{
-          text-decoration: underline;
+        .payInfo-detailWrap {
+          position: relative;
+          display: inline-block;
         }
+
+        .detail {
+          display: inline;
+          padding: 0;
+          margin: 0;
+          border: none;
+          background: none;
+          font: inherit;
+          color: inherit;
+          text-decoration: underline;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .payInfo-infoModal {
+    position: absolute;
+    bottom: calc(100%);
+    left: 50%;
+    z-index: 10;
+    width: 60vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1vw;
+    padding: 2.7vw 3.2vw;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-success);
+    border-radius: 2.7vw 2.7vw 2.7vw 0px;
+
+    &.payInfo-infoModal--left {
+      left: auto;
+      right: 50%;
+      border-radius: 2.7vw 2.7vw 0px 2.7vw;
+    }
+
+    .payInfo-modalTitle {
+      font-family: 'Pretendard';
+      font-weight: 600;
+      font-size: 3.2vw;
+      color: var(--color-success);
+    }
+
+    .payInfo-modalContent {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vw;
+
+      .payInfo-modalText {
+        font-family: 'Pretendard';
+        font-weight: 500;
+        font-size: 2.9vw;
+        color: var(--color-gray-650);
+        padding-left: 1.6vw;
+        text-indent: -1.6vw;
+        word-break: keep-all;
+        overflow-wrap: break-word;
       }
     }
   }
@@ -61,6 +119,32 @@
 
         .payInfo-noticeText {
           font-size: 11px;
+        }
+      }
+    }
+
+    .payInfo-infoModal {
+      bottom: calc(100%);
+      width: 225px;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px 10px 10px 0px;
+
+      &.payInfo-infoModal--left {
+        border-radius: 10px 10px 0px 10px;
+      }
+
+      .payInfo-modalTitle {
+        font-size: 12px;
+      }
+
+      .payInfo-modalContent {
+        gap: 3px;
+
+        .payInfo-modalText {
+          font-size: 11px;
+          padding-left: 6px;
+          text-indent: -6px;
         }
       }
     }
