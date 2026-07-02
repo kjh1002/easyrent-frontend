@@ -219,6 +219,16 @@
                 text-align: end;
                 color: var(--color-primary);
               }
+
+              &:disabled {
+                background-color: var(--color-gray-100);
+                color: var(--color-gray-400);
+                pointer-events: none;
+
+                &::placeholder {
+                  color: var(--color-gray-400);
+                }
+              }
             }
 
             .content-input--coupon {

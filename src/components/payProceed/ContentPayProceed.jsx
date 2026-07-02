@@ -100,12 +100,17 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
 
   const POINT_UNIT = 100         // 백엔드 PaymentService.POINT_UNIT
   const MIN_POINT_USAGE = 500
+  const MIN_FEE_FOR_POINTS = 1000
+  const MIN_FEE_TOAST_TEXT = '수수료 1,000원 이상부터 사용 가능해요'
+  const canUsePoints = fee >= MIN_FEE_FOR_POINTS
 
-  // 포인트는 수수료 한도 내에서만 사용 가능 (POINT_UNIT 단위)
-  const maxUsablePoints = Math.min(
-    benefits.availablePoints ?? 0,
-    Math.max(0, Math.floor(fee / POINT_UNIT) * POINT_UNIT)
-  )
+  // 포인트는 수수료가 MIN_FEE_FOR_POINTS 이상일 때, 수수료 한도 내에서만 사용 가능 (POINT_UNIT 단위)
+  const maxUsablePoints = canUsePoints
+    ? Math.min(
+        benefits.availablePoints ?? 0,
+        Math.max(0, Math.floor(fee / POINT_UNIT) * POINT_UNIT)
+      )
+    : 0
 
   const isAllPointsUsed = maxUsablePoints > 0 && Number(pointInput) === maxUsablePoints
 
@@ -123,6 +128,10 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   }, [maxUsablePoints])
 
   const handleUseAllPoints = () => {
+    if (!canUsePoints) {
+      onShowToast?.(MIN_FEE_TOAST_TEXT)
+      return
+    }
     if (maxUsablePoints < MIN_POINT_USAGE) {
       onShowToast?.()
       return
@@ -257,8 +266,8 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
                 <p className='text-value'>보유: {formatNumber(benefits.availablePoints)}p</p>
               </div>
               <div className='buttonGroup-content'>
-                <div className='content-inputWrap'>
-                  <input className={`content-input${pointInput ? ' has-value' : ''}`} type="text" inputMode="numeric" name="" id="" placeholder='직접 입력하기' value={pointInput ? `${formatNumber(Number(pointInput))}` : ''} onChange={handlePointInputChange} onBlur={handlePointInputBlur} />
+                <div className='content-inputWrap' onClick={canUsePoints ? undefined : () => onShowToast?.(MIN_FEE_TOAST_TEXT)}>
+                  <input className={`content-input${pointInput ? ' has-value' : ''}`} type="text" inputMode="numeric" name="" id="" placeholder='직접 입력하기' value={pointInput ? `${formatNumber(Number(pointInput))}` : ''} onChange={handlePointInputChange} onBlur={handlePointInputBlur} disabled={!canUsePoints} />
                   {pointInput && (
                     <>
                       <span className='input-suffix'>P</span>
