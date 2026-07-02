@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import Banner from './Banner'
 import BannerInit from './BannerInit'
 import BannerLast from './BannerLast'
@@ -79,9 +80,20 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
     setHasInteracted(true)
   }
 
+  // swipe-hint 애니메이션 실행 중에는 애니메이션이 인라인 transform 을 덮어쓰므로,
+  // hint 제거와 transform 변경이 같은 스타일 갱신에 묶이면 transition 이 발화하지
+  // 않고 슬라이드가 순간이동함. hint 제거를 동기 커밋하고 리플로우를 강제해
+  // transform 변경이 애니메이션 없는 상태에서 별도 스타일 갱신으로 일어나게 분리.
+  const stopHintAnimationBeforeMove = () => {
+    if (!hasInteracted) {
+      flushSync(() => setHasInteracted(true))
+      sliderRef.current?.getBoundingClientRect()
+    }
+  }
+
   const goToPrev = () => {
     if (currentIndex > 0) {
-      stopHintAnimation()
+      stopHintAnimationBeforeMove()
       setMoveDirection('left')
       setCurrentIndex(currentIndex - 1)
       setTimeout(() => setMoveDirection(null), 400)
@@ -90,7 +102,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
 
   const goToNext = () => {
     if (currentIndex < totalBanners - 1) {
-      stopHintAnimation()
+      stopHintAnimationBeforeMove()
       setMoveDirection('right')
       setCurrentIndex(currentIndex + 1)
       setTimeout(() => setMoveDirection(null), 400)
