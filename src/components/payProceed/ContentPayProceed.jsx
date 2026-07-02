@@ -14,24 +14,23 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   const [pointInput, setPointInput] = useState('')
 
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false)
-  const [infoModalRect, setInfoModalRect] = useState({ left: 0, width: 0 })
+  const [infoModalRect, setInfoModalRect] = useState({ left: 0 })
   const feeRowRef = useRef(null)
   const infoIconRef = useRef(null)
   const infoValueRef = useRef(null)
   const infoModalRef = useRef(null)
 
-  // 모달 좌측은 아이콘 시작점, 너비는 금액 표기 끝까지로 맞춰 텍스트가 그 안에서 자연스럽게 줄바꿈되게 함
+  // 모달을 물음표 아이콘의 가로 중앙 기준으로 위치시킴 (CSS의 translateX(-50%)와 함께 중앙 정렬)
   useLayoutEffect(() => {
     if (!isInfoModalOpen) return
     const row = feeRowRef.current
     const icon = infoIconRef.current
-    const value = infoValueRef.current
-    if (!row || !icon || !value) return
+    if (!row || !icon) return
 
     const rowRect = row.getBoundingClientRect()
-    const iconLeft = icon.getBoundingClientRect().left - rowRect.left
-    const valueRight = value.getBoundingClientRect().right - rowRect.left
-    setInfoModalRect({ left: iconLeft, width: Math.max(0, valueRight - iconLeft) })
+    const iconRect = icon.getBoundingClientRect()
+    const iconCenter = iconRect.left + iconRect.width / 2 - rowRect.left
+    setInfoModalRect({ left: iconCenter })
   }, [isInfoModalOpen])
 
   // 바깥 클릭 시 모달 닫기
@@ -321,7 +320,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
                   <div
                     className='payProceed-infoModal'
                     ref={infoModalRef}
-                    style={{ left: `${infoModalRect.left}px`, width: `${infoModalRect.width}px` }}
+                    style={{ left: `${infoModalRect.left}px` }}
                   >
                     <p className='infoModal-title'>선정산 수수료는 이럴 때 부과해요</p>
                     <div className='infoModal-content'>

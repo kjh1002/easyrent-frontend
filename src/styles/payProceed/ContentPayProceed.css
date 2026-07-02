@@ -355,10 +355,13 @@
 .payProceed-infoModal {
   position: absolute;
   bottom: calc(100% + 1.6vw);
+  transform: translateX(-50%);
   z-index: 10;
   display: flex;
   flex-direction: column;
   gap: 2.1vw;
+  width: 60vw;
+  max-width: calc(100vw - 8vw);
   padding: 2.7vw;
   background-color: var(--color-white);
   border: 1px solid var(--color-success);
@@ -382,7 +385,8 @@
       font-weight: 500;
       font-size: 2.9vw;
       color: var(--color-gray-650);
-      line-height: 4.2vw;
+      padding-left: 2vw;
+      text-indent: -2vw;
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
@@ -578,6 +582,8 @@
   .payProceed-infoModal {
     bottom: calc(100% + 6px);
     gap: 8px;
+    width: 300px;
+    max-width: calc(100vw - 32px);
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
@@ -592,6 +598,8 @@
       .content-text {
         font-size: 11px;
         line-height: 16px;
+        padding-left: 7px;
+        text-indent: -7px;
       }
     }
   }
