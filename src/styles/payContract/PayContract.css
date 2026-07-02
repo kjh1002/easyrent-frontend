@@ -45,7 +45,9 @@
     padding: 5.3vw 4.3vw 10.7vw 4.3vw;
     gap: 5.3vw;
     width: 100%;
-    background-color: var(--overlay-black-05);
+    background-color: var(--overlay-gray-100-50);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     position: fixed;
     bottom: 0;
 
