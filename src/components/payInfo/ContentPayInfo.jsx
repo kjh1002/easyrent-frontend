@@ -7,7 +7,7 @@ import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
 import iconHouse from '@img/home/house-icon.svg'
 import iconStore from '@img/home/store-icon.svg'
 import arrowWhite from '@img/pay/arrowWhite.svg'
-import iconCheckBlue from '@img/signUp/check-circle-blue.svg'
+import iconCheckBlue from '@img/pay/iconCheckBlue.svg'
 
 import '../../styles/payInfo/ContentPayInfo.css'
 
@@ -63,7 +63,6 @@ export default function ContentPayInfo({ category, onShowToast }) {
               <p className='text-detail'>{payInfo.addressDetail}</p>
             </div>
           </div>
-          <img className='title-arrow' src={arrowWhite} alt="" onClick={() => navigate(`/pay/${id}/detail?category=${category}`)} />
         </div>
 
         <div className='container-main'>
@@ -85,7 +84,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
           </div>
           <hr className='container-divider' />
           <div className='container-info'>
-            <p className='info-text'>월세 납부일</p>
+            <p className='info-text'>다음 월세 예상 납부일</p>
             <p className='info-text thin'>{payInfo.paymentDateDisplay}</p>
           </div>
           <div className='container-info'>
@@ -105,16 +104,25 @@ export default function ContentPayInfo({ category, onShowToast }) {
             <p className='info-text'>총 결제 금액</p>
             <p className='info-text highlight'>{formatCurrency(totalAmount)}</p>
           </div>
-          <button className='container-button' onClick={() => {
-            if (payInfo.status === 'DRAFT' || payInfo.status === 'REVIEW_PENDING') {
-              onShowToast?.()
-              return
-            }
-            navigate(`/pay/proceed/${id}`)
-          }}>
-            지금 결제하기
-          </button>
+          <div className='container-button'>
+            <button className='button-detail' onClick={() => navigate(`/pay/${id}/detail?category=${category}`)}>
+              상세보기
+            </button>
+            <button className='button-pay' onClick={() => {
+              if (payInfo.status === 'DRAFT' || payInfo.status === 'REVIEW_PENDING') {
+                onShowToast?.()
+                return
+              }
+              navigate(`/pay/proceed/${id}`)
+            }}>
+              지금 결제하기
+            </button>
+          </div>
         </div>
+      </div>
+      <div className='payInfo-bottom'>
+          <img className='bottom-icon' src={iconCheckBlue} />
+          <p className='bottom-text'>지난 결제일 <span className='highlight'>2026-02-10</span></p>
       </div>
     </div>
   )
