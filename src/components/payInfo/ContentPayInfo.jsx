@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { getContractPayInfo } from '../../js/apis/contract'
+import { getLastPaymentDateByContractId } from '../../js/apis/contracts/pay'
 import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
 
 import iconHouse from '@img/home/house-icon.svg'
@@ -17,6 +18,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
 
   const [payInfo, setPayInfo] = useState(null);
   const [minFeeRate, setMinFeeRate] = useState(null);
+  const [lastPaymentDate, setLastPaymentDate] = useState(null);
 
   useEffect(() => {
     if (!id || !/^\d+$/.test(id)) return;
@@ -30,7 +32,13 @@ export default function ContentPayInfo({ category, onShowToast }) {
       }
     };
 
+    const fetchLastPaymentDate = async () => {
+      const date = await getLastPaymentDateByContractId(id);
+      setLastPaymentDate(date);
+    };
+
     fetchPayInfo();
+    fetchLastPaymentDate();
   }, [id]);
 
   useEffect(() => {
@@ -50,6 +58,16 @@ export default function ContentPayInfo({ category, onShowToast }) {
 
   const formatCurrency = (amount) => {
     return amount.toLocaleString('ko-KR') + '원';
+  };
+
+  const formatDate = (dateStr) => {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return '';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
   };
 
   return (
@@ -84,7 +102,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
           </div>
           <hr className='container-divider' />
           <div className='container-info'>
-            <p className='info-text'>다음 월세 예상 납부일</p>
+            <p className='info-text'>다음 월세 납부 예상일</p>
             <p className='info-text thin'>{payInfo.paymentDateDisplay}</p>
           </div>
           <div className='container-info'>
@@ -120,10 +138,12 @@ export default function ContentPayInfo({ category, onShowToast }) {
           </div>
         </div>
       </div>
-      <div className='payInfo-bottom'>
-          <img className='bottom-icon' src={iconCheckBlue} />
-          <p className='bottom-text'>지난 결제일 <span className='highlight'>2026-02-10</span></p>
-      </div>
+      {lastPaymentDate && (
+        <div className='payInfo-bottom'>
+            <img className='bottom-icon' src={iconCheckBlue} />
+            <p className='bottom-text'>지난 결제일 <span className='highlight'>{formatDate(lastPaymentDate)}</span></p>
+        </div>
+      )}
     </div>
   )
 }

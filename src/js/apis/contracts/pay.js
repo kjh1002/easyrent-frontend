@@ -156,6 +156,35 @@ export const getLatestPaymentIdByContractId = async (contractId) => {
 };
 
 /**
+ * 계약별 지난 결제일 조회 (PayInfo 페이지 하단 "지난 결제일" 표시용)
+ * - 백엔드 GET /api/v1/payments 응답에는 계약 단건의 "지난 결제일" 필드가 없어
+ *   결제 내역에서 해당 계약의 완료된 결제 중 가장 최근 승인일(approved_at)을 계산해 사용한다.
+ * - 리스트 정렬이 보장되지 않으므로 승인일 최댓값을 직접 고른다.
+ * @param {string|number} contractId
+ * @returns {Promise<string|null>} 승인일 원본 문자열(ISO) 또는 null
+ */
+export const getLastPaymentDateByContractId = async (contractId) => {
+  if (!contractId) return null
+  try {
+    const list = await getPaymentHistoryAll(0, 30)
+    const paid = list.filter(
+      p =>
+        Number(p.contractId) === Number(contractId) &&
+        (p.status === 'completed' || p.status === 'transferring') &&
+        p.dateRaw
+    )
+    if (paid.length === 0) return null
+    const latest = paid.reduce((a, b) =>
+      new Date(b.dateRaw).getTime() > new Date(a.dateRaw).getTime() ? b : a
+    )
+    return latest.dateRaw || null
+  } catch (error) {
+    if (import.meta.env.DEV) console.debug('getLastPaymentDateByContractId 실패:', error)
+    return null
+  }
+};
+
+/**
  * 결제 상세 내역 조회
  * - 백엔드 API: GET /api/v1/payments/{id}
  */
