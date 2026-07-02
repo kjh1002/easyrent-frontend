@@ -49,9 +49,6 @@
       width: 77.3vw;
       height: 77.3vw;
       object-fit: contain;
-      /* easyrent 온보딩 자산은 가로형(정사각 아님)이라 정사각 박스에서 중앙정렬 시
-         아래로 처져 보임. 위쪽으로 올려 zette(정사각 자산) 배치에 맞춤. */
-      object-position: center 15%;
     }
   }
 
