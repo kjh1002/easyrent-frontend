@@ -163,7 +163,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
             <p className='info-text thin light'>{formatCurrency(serviceFee)}</p>
           </div>
           <div className='container-info button' onClick={() => setIsCouponModalOpen(true)}>
-            <p className='info-text'>{appliedCoupon ? appliedCoupon.couponName : '쿠폰 적용하기'}</p>
+            <p className='info-text'>쿠폰 적용하기</p>
           </div>
           <hr className='container-divider' />
           <div className='container-info'>
