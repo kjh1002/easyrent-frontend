@@ -19,7 +19,7 @@ export default function PayContractDetail() {
   return (
     <div className='payContractDetail'>
       <ToastFail trigger={toastTrigger} text={'검수가 완료되면 결제할 수 있어요'} />
-      <HeaderSimple title='상세 내역' />
+      <HeaderSimple title='상세 내역' url='/'/>
       <ContentContractDetail onReviewStatusChange={setIsUnderReview} onContractDataChange={setContractData} />
       <FooterContractDetail />
       <NavigatorContractDetail isUnderReview={isUnderReview} onShowToast={handleShowToast} contractData={contractData} />
