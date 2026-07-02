@@ -233,7 +233,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
           {isPreSettlement && (
             <div className='info-footer'>
               <p className='footer-text'>선택하신 납부일 당일에 임대인 계좌로 송금돼요</p>
-              <p className='footer-text highlight'>주말·공휴일·연휴도 가능해요</p>
+              <p className='footer-text highlight'>결제 당일·주말·공휴일·연휴도 가능해요</p>
             </div>
           )}
         </div>
