@@ -9,6 +9,7 @@ import { getContracts, getDraftRent } from '../../js/apis/contracts/contracts'
 import { touchSlide } from '../../js/funtions/animation/slideTransition'
 import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
 import { formatNumberWithComma } from '../../js/funtions/format/currency'
+import { sortHeroCards } from '../../js/funtions/heroCard'
 import '../../styles/home/Banner.css'
 
 // ContractDraft(다단계 폼 임시저장) 합성 entry 식별용 sentinel. Banner buttonLink 가 이 값을 보고 /pay/contract 로 라우팅.
@@ -28,6 +29,7 @@ const buildFormDraftEntry = (draft) => {
     isCorporate: !!draft.thirdData?.nameData?.isCorporation,
     isRecurring: !!draft.secondData?.dateSelection?.autoDay,
     status: 'FORM_DRAFT',
+    stateChangedAt: draft.updatedAt ?? null,
     category: null,
   }
 }
@@ -58,7 +60,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
       ])
       const draftEntry = buildFormDraftEntry(draft)
       const merged = draftEntry ? [draftEntry, ...(data.addresses ?? [])] : (data.addresses ?? [])
-      setAddresses(merged)
+      setAddresses(sortHeroCards(merged))
       setFeeRate(data.feeRate)
 
       const cachedMinRate = getMinFeeRateFromStorage()

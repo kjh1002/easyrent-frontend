@@ -35,6 +35,7 @@ export const getContracts = async () => {
         isCorporate: !!c.isCorporate,
         isRecurring: !!c.isRecurring,
         status: c.status ?? 'REGISTERED',
+        stateChangedAt: c.stateChangedAt ?? null,
         category: mapAliasToCategory(c.propertyAddressAlias),
       })),
     }
@@ -61,6 +62,7 @@ export const getDraftRent = async () => {
       thirdData: data.thirdData ? JSON.parse(data.thirdData) : null,
       fourthData: data.fourthData ? JSON.parse(data.fourthData) : null,
       fifthData: data.fifthData ? JSON.parse(data.fifthData) : null,
+      updatedAt: data.updatedAt ?? null,
     }
   } catch (err) {
     if (err.response?.status === 404) return null
