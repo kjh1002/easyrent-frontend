@@ -78,6 +78,9 @@ export default function Alarm() {
           )
         })}
       </div>
+      <div className='alarm-footer'>
+        <p className='footer-text'>7일 전 알림까지 확인할 수 있어요</p>
+      </div>
     </div>
   )
 }

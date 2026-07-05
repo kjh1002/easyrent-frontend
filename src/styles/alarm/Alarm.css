@@ -71,6 +71,20 @@
       }
     }
   }
+
+  .alarm-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10.7vw;
+
+    .footer-text {
+      font-family: 'Pretendard';
+      font-weight: 500;
+      font-size: 3.7vw;
+      color: var(--color-gray-400);
+    }
+  }
 }
 
 /* 태블릿 이상 (690px~) */
@@ -110,6 +124,14 @@
             font-size: 13px;
           }
         }
+      }
+    }
+
+    .alarm-footer {
+      margin-top: 40px;
+
+      .footer-text {
+        font-size: 14px;
       }
     }
   }
