@@ -31,6 +31,7 @@ export const getContracts = async () => {
         amount: c.amount ?? '',
         amountNumber: parseAmount(c.amount),
         nextPayDate: c.nextPayDate ?? '',
+        nextPaymentDate: c.nextPaymentDate ?? null,
         paymentDateLabel: c.paymentDateLabel ?? '다음 결제일',
         isCorporate: !!c.isCorporate,
         isRecurring: !!c.isRecurring,
