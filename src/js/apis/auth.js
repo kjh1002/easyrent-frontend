@@ -2,15 +2,6 @@
 import { apiClient } from './httpClient';
 
 /**
- * 로그인 (일반 이메일 로그인 - 현재 기획에는 없으나 백엔드에 존재)
- * @param {object} data { email, password }
- */
-export const login = async (data) => {
-    const response = await apiClient.post('/api/v1/auth/login', data);
-    return response.data;
-};
-
-/**
  * 토큰 갱신
  * @param {string} refreshToken
  */
