@@ -1,7 +1,7 @@
 /* 주소 검색 API - Juso 도로명주소 API */
 
 const JUSO_API_URL = 'https://business.juso.go.kr/addrlink/addrLinkApi.do'
-const CONFM_KEY = import.meta.env.VITE_JUSO_API_KEY || 'U01TX0FVVEgyMDI2MDIxNjAwMzM1MDExNzYwODk='
+const CONFM_KEY = import.meta.env.VITE_JUSO_API_KEY
 
 /**
  * 주소 검색 (Juso API)
@@ -11,6 +11,14 @@ const CONFM_KEY = import.meta.env.VITE_JUSO_API_KEY || 'U01TX0FVVEgyMDI2MDIxNjAw
 export const searchAddress = async (keyword) => {
   // 빈 검색어는 빈 배열 반환
   if (!keyword || keyword.trim() === '') {
+    return []
+  }
+
+  // API 키가 없으면 요청을 보내지 않고 빈 결과 반환 (키는 코드에 하드코딩하지 않음)
+  if (!CONFM_KEY) {
+    if (import.meta.env.DEV) {
+      console.warn('[address] VITE_JUSO_API_KEY 가 설정되지 않아 주소 검색을 사용할 수 없습니다.')
+    }
     return []
   }
 
