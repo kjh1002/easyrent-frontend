@@ -46,14 +46,23 @@
         height: 6.4vw;
       }
     }
+  }
+}
 
-    .button-logout {
-      font-family: 'Pretendard';
-      font-weight: 600;
-      font-size: 3.7vw;
-      color: var(--color-gray-250);
-      margin: 1.1vw 0;
-    }
+.my-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5.3vw;
+
+  .button-logout {
+    font-family: 'Pretendard';
+    font-weight: 500;
+    font-size: 3.7vw;
+    color: var(--color-gray-500);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.5vw;
   }
 }
 
@@ -87,11 +96,15 @@
           height: 24px;
         }
       }
+    }
+  }
 
-      .button-logout {
-        font-size: 14px;
-        margin: 4px 0;
-      }
+  .my-logout {
+    margin-bottom: 20px;
+
+    .button-logout {
+      font-size: 14px;
+      text-underline-offset: 2px;
     }
   }
 }

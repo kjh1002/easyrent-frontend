@@ -25,39 +25,42 @@ export default function ButtonListMy() {
   }
 
   return (
-    <div className='my-buttonList'>
-      <div className='buttonList-button'>
-        <p className='button-title'>결제 관리</p>
-        <hr className='button-divider' />
-        <Link className='button-container' to='/my/pay/history'>
-          <p className='container-name'>결제 내역</p>
-          <img className='container-icon' src={arrowThin} alt="" />
-        </Link>
+    <>
+      <div className='my-buttonList'>
+        <div className='buttonList-button'>
+          <p className='button-title'>결제 관리</p>
+          <hr className='button-divider' />
+          <Link className='button-container' to='/my/pay/history'>
+            <p className='container-name'>결제 내역</p>
+            <img className='container-icon' src={arrowThin} alt="" />
+          </Link>
+        </div>
+        <div className='buttonList-button'>
+          <p className='button-title'>서비스</p>
+          <hr className='button-divider' />
+          <Link className='button-container' to='/my/counsel'>
+            <p className='container-name'>고객센터</p>
+            <img className='container-icon' src={arrowThin} alt="" />
+          </Link>
+          <hr className='button-divider' />
+          <Link className='button-container' to='/policy'>
+            <p className='container-name'>약관 및 정책</p>
+            <img className='container-icon' src={arrowThin} alt="" />
+          </Link>
+        </div>
+        <div className='buttonList-button'>
+          <p className='button-title'>설정</p>
+          <hr className='button-divider' />
+          <Link className='button-container' to='/alarm/setting'>
+            <p className='container-name'>알림 설정</p>
+            <img className='container-icon' src={arrowThin} alt="" />
+          </Link>
+        </div>
       </div>
-      <div className='buttonList-button'>
-        <p className='button-title'>서비스</p>
-        <hr className='button-divider' />
-        <Link className='button-container' to='/my/counsel'>
-          <p className='container-name'>고객센터</p>
-          <img className='container-icon' src={arrowThin} alt="" />
-        </Link>
-        <hr className='button-divider' />
-        <Link className='button-container' to='/policy'>
-          <p className='container-name'>약관 및 정책</p>
-          <img className='container-icon' src={arrowThin} alt="" />
-        </Link>
-      </div>
-      <div className='buttonList-button'>
-        <p className='button-title'>설정</p>
-        <hr className='button-divider' />
-        <Link className='button-container' to='/alarm/setting'>
-          <p className='container-name'>알림 설정</p>
-          <img className='container-icon' src={arrowThin} alt="" />
-        </Link>
-      </div>
-      <div className='buttonList-button'>
+      <div className='my-logout'>
         <p className='button-logout' onClick={handleLogout}>로그아웃</p>
       </div>
-    </div>
+    </>
+
   )
 }

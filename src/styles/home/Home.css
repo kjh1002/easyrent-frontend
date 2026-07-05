@@ -2,7 +2,7 @@
   width: 100%;
   min-height: 100dvh;
   padding-bottom: 21.3vw;
-  background: linear-gradient(to bottom, var(--color-gray-100) 80%, var(--color-white) 100%);
+  background: linear-gradient(to bottom, var(--color-gray-180) 80%, var(--color-white) 100%);
 }
 @media screen and (min-width: 690px) {
   .home{

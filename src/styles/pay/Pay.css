@@ -3,7 +3,7 @@
   min-height: 100dvh;
   padding-bottom: 24vw;
   overflow-y: auto;
-  background: linear-gradient(to bottom, var(--color-gray-100) 80%, var(--color-white) 100%);
+  background: linear-gradient(to bottom, var(--color-gray-180) 80%, var(--color-white) 100%);
 
   .pay-content {
     display: flex;
