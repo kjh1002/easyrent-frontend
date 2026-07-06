@@ -9,6 +9,7 @@
     flex-direction: column;
     align-items: center;
     margin: 7.2vw 0;
+    gap: 1.6vw;
 
     .header-title {
       font-family: 'Pretendard';
@@ -126,8 +127,11 @@
 
         .info-divider {
           margin: 0;
+          padding: 0;
           border: none;
-          border-top: 1px solid var(--color-gray-100);
+          height: 1px;
+          background-color: var(--color-gray-100);
+          color: var(--color-gray-100);
         }
 
         .info-badge {
@@ -400,6 +404,7 @@
 
     .content-header {
       margin: 27px 0;
+      gap: 6px;
 
       .header-title {
         font-size: 20px;
