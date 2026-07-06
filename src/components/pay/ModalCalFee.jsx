@@ -14,7 +14,7 @@ import '../../styles/pay/ModalCalFee.css'
 import ModalCalCoupon from './ModalCalCoupon'
 
 const MAX_VALUE = 450000000000 // 4500억
-const DEFAULT_FEE_RATE = 0.025 // 기본 수수료율 2.5%
+const DEFAULT_FEE_RATE = 0.0195 // 기본 수수료율 1.95%
 const VAT_RATE = 0.1 // 수수료에 부과되는 부가세율 (소수점 버림)
 
 export default function ModalCalFee({ onClose }) {
@@ -46,7 +46,7 @@ export default function ModalCalFee({ onClose }) {
   const fetchFeeRate = async (coupon = null) => {
     try {
       const data = await getUserFee()
-      // getUserFee()가 퍼센트 값(2.5)을 반환하므로 소수점(0.025)으로 변환
+      // getUserFee()가 퍼센트 값(1.95)을 반환하므로 소수점(0.0195)으로 변환
       const baseRatePercent = data?.feeRate ?? 2.5
       const baseRate = baseRatePercent / 100 // 2.5% → 0.025
       

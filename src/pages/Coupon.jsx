@@ -12,7 +12,7 @@ import '../styles/coupon/Coupon.css'
 export default function Coupon() {
   const [selectedCoupon, setSelectedCoupon] = useState(null)
   const [toastTrigger, setToastTrigger] = useState(0)
-  const [baseFeeRate, setBaseFeeRate] = useState(2.5) // 기본값 2.5
+  const [baseFeeRate, setBaseFeeRate] = useState(1.95) // 기본값 1.95
   const [isInitialLoad, setIsInitialLoad] = useState(true) // 초기 로드 여부
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function Coupon() {
   }, [isInitialLoad, selectedCoupon])
 
   // 수수료율 계산 (하나의 쿠폰만 적용, FEE_DISCOUNT 는 %p 합연산 차감)
-  // 예: 2.5% 수수료 + FEE_DISCOUNT 0.5 → 2.5 - 0.5 = 2.0%
+  // 예: 1.95% 수수료 + FEE_DISCOUNT 0.5 → 1.95 - 0.5 = 1.45%
   const calculateFinalFeeRate = () => {
     if (!selectedCoupon) return baseFeeRate
     if (selectedCoupon.discountType === 'FEE_DISCOUNT') {

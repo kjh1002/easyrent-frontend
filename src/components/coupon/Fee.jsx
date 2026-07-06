@@ -7,7 +7,7 @@ import '../../styles/coupon/Fee.css'
 
 import { formatFeePercent } from '../../js/funtions/format/currency'
 
-export default function Fee({ finalFeeRate = 2.5 }) {
+export default function Fee({ finalFeeRate = 1.95 }) {
   const displayRate = useAnimatedNumber(finalFeeRate, 300, 2)
 
   return (

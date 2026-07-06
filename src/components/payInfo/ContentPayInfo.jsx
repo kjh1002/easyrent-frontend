@@ -21,7 +21,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
   const navigate = useNavigate();
 
   const [payInfo, setPayInfo] = useState(null);
-  const [baseFeeRate, setBaseFeeRate] = useState(2.5);
+  const [baseFeeRate, setBaseFeeRate] = useState(1.95);
   const [lastPaymentDate, setLastPaymentDate] = useState(null);
   const [coupons, setCoupons] = useState([]);
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -54,7 +54,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
   useEffect(() => {
     const fetchFeeAndCoupons = async () => {
       const [feeData, available] = await Promise.all([
-        getUserFee().catch(() => ({ feeRate: 2.5 })),
+        getUserFee().catch(() => ({ feeRate: 1.95 })),
         getAvailableCoupons().catch(() => []),
       ]);
 

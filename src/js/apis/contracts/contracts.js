@@ -23,7 +23,7 @@ export const getContracts = async () => {
       params: { page: 0, size: 20 },
     })
     return {
-      feeRate: data.feeRate ?? 1.5,
+      feeRate: data.feeRate ?? 1.95,
       addresses: (data.contracts ?? []).map((c) => ({
         id: c.id,
         paymentId: c.paymentId ?? null,
@@ -42,7 +42,7 @@ export const getContracts = async () => {
     }
   } catch (err) {
     console.error('getContracts 실패:', err)
-    return { feeRate: 1.5, addresses: [] }
+    return { feeRate: 1.95, addresses: [] }
   }
 }
 
@@ -245,11 +245,11 @@ export const getPaymentProceed = async (contractId) => {
     amount: {
       rent: data.rentAmount ?? 0,
       managementFee: data.managementFee ?? 0,
-      baseFeeRate: 2.5,
+      baseFeeRate: 1.95,
       discountRate: data.discountRate != null ? Number(data.discountRate) : 0,
       feeRate: data.discountRate != null
-        ? Math.max(0, 2.5 * (1 - Number(data.discountRate) / 100))
-        : 2.5,
+        ? Math.max(0, 1.95 * (1 - Number(data.discountRate) / 100))
+        : 1.95,
     },
     benefits: {
       availablePoints,

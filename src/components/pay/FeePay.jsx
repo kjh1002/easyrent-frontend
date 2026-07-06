@@ -17,7 +17,7 @@ export default function FeePay({ onOpenModal }) {
     }
   }, [])
 
-  const rate = typeof minFeeRate === 'number' ? minFeeRate : 2.5
+  const rate = typeof minFeeRate === 'number' ? minFeeRate : 1.95
 
   const calcFee = (baseAmount) => {
     return Math.floor(baseAmount * (rate / 100))

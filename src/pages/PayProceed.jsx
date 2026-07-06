@@ -38,7 +38,7 @@ export default function PayProceed() {
 
   const handleCouponSelect = (coupon) => {
     if (!paymentInfo) return
-    const baseFeeRate = paymentInfo.amount?.baseFeeRate ?? 2.5
+    const baseFeeRate = paymentInfo.amount?.baseFeeRate ?? 1.95
     let newFeeRate = baseFeeRate
 
     // coupon 이 null 이면 쿠폰 미사용 (기본 수수료율로 복귀)
