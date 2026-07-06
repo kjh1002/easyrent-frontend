@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import HeaderSimple from '../components/_common/HeaderSimple'
 
 import '../styles/payProceed/PayProceed.css'
@@ -16,6 +16,9 @@ export default function PayProceed() {
 
   const navigate = useNavigate()
   const { id } = useParams()
+  const location = useLocation()
+  // payDetail(계약 상세)에서 진입한 경우에만 뒤로가기를 payDetail 경로로, 그 외에는 홈(/)으로
+  const backUrl = location.state?.from ?? '/'
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState(POINT_TOAST_TEXT)
 
@@ -114,7 +117,7 @@ export default function PayProceed() {
   if (loadError) {
     return (
       <div className='payProceed'>
-        <HeaderSimple url='/' />
+        <HeaderSimple url={backUrl} />
         <div style={{ padding: '40px 20px', textAlign: 'center' }}>
           <p style={{ fontSize: '16px', color: '#666' }}>결제 정보를 불러올 수 없습니다.</p>
           <button onClick={() => navigate('/', { replace: true })} style={{ marginTop: '20px', padding: '12px 24px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' }}>
@@ -135,7 +138,7 @@ export default function PayProceed() {
         coupons={paymentInfo?.benefits?.coupons ?? []}
         initialSelectedCoupon={paymentInfo?.benefits?.appliedCoupon ?? null}
       />
-      <HeaderSimple url={`/`} />
+      <HeaderSimple url={backUrl} />
       <ContentPayProceed
         onShowToast={showToast}
         onTotalAmountChange={setTotalAmount}

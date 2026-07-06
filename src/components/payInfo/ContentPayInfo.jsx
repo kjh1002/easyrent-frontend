@@ -179,7 +179,8 @@ export default function ContentPayInfo({ category, onShowToast }) {
                 onShowToast?.()
                 return
               }
-              navigate(`/pay/proceed/${id}`)
+              // payDetail(결제 정보)에서 진입했음을 표시 — proceed 헤더 뒤로가기 경로 분기용
+              navigate(`/pay/proceed/${id}`, { state: { from: `/pay/${id}?category=${category}` } })
             }}>
               지금 결제하기
             </button>
