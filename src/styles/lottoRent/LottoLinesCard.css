@@ -64,7 +64,7 @@
         min-width: 0;
         display: flex;
         align-items: center;
-        gap: 0.3vw;
+        gap: calc(0.3vw + 1px);
 
         .number {
           flex-shrink: 0;
@@ -174,7 +174,7 @@
         .line-label { width: 12px; font-size: 12px; }
 
         .line-numbers {
-          gap: 2px;
+          gap: 3px;
 
           .number { width: 32px; height: 32px; font-size: 12px; }
           .line-plus { width: 18px; height: 18px; }
