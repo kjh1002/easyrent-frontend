@@ -80,7 +80,7 @@
     text-align: center;
     font-family: 'Pretendard';
     font-weight: 600;
-    font-size: 3.2vw;
+    font-size: 3.9vw;
     color: var(--color-gray-750);
   }
 
@@ -168,7 +168,7 @@
 
     .headerSimple-readAll {
       right: 16px;
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .headerSimple-edit {
