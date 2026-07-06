@@ -3,7 +3,7 @@
   min-height: 100dvh;
   overflow-y: auto;
   background: linear-gradient(to bottom, var(--color-off-white) 80%, var(--color-white) 100%);
-  padding: 15.2vw 4.3vw 24vw 6.4vw;
+  padding: 15.2vw 4.3vw 40px 6.4vw;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -26,7 +26,7 @@
     .text-description {
       font-family: 'Pretendard';
       font-weight: 500;
-      font-size: 3.7vw;
+      font-size: 4.4vw;
       color: var(--color-gray-800);
       white-space: pre-line;
       line-height: 1.4;
@@ -138,7 +138,7 @@
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
   .moneyCalc-intro {
-    padding: 57px 16px 60px 24px;
+    padding: 57px 16px 40px 24px;
 
     .intro-text {
       margin-top: 20px;
@@ -149,7 +149,7 @@
       }
 
       .text-description {
-        font-size: 14px;
+        font-size: 16px;
       }
     }
 
