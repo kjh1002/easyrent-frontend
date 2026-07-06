@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router'
+import { useSearchParams, useLocation } from 'react-router'
 import Header from '../components/_common/Header'
 import NavigationBar from '../components/_common/NavigationBar'
 
@@ -14,8 +14,11 @@ import { getContracts } from '../js/apis/contracts/contracts'
 
 export default function Pay() {
   const [searchParams] = useSearchParams()
+  const location = useLocation()
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'house')
+  const [activeTab, setActiveTab] = useState(
+    location.state?.tab || searchParams.get('tab') || 'house'
+  )
   const [contracts, setContracts] = useState([])
   const [loading, setLoading] = useState(true)
 
