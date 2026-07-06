@@ -83,6 +83,10 @@
     cursor: pointer;
     transition: background-color 0.2s ease;
 
+    &:active {
+      background-color: var(--color-primary-hover);
+    }
+
     &.loading {
       background-color: var(--color-primary-alt);
       cursor: progress;

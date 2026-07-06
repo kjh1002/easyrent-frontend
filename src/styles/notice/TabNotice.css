@@ -37,6 +37,10 @@
         .category-text {
           color: var(--color-white);
         }
+
+        &:active {
+          background-color: var(--color-primary-hover);
+        }
       }
     }
   }

@@ -400,6 +400,10 @@
       color: var(--color-white);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+
+      &:active {
+        background-color: var(--color-primary-hover);
+      }
     }
   }
 }

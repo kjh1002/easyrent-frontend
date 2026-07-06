@@ -180,6 +180,10 @@
       color: var(--color-white);
       cursor: pointer;
 
+      &:not(:disabled):active {
+        background-color: var(--color-primary-hover);
+      }
+
       &:disabled {
         opacity: 0.6;
         cursor: progress;

@@ -70,6 +70,7 @@
       transition: background-color 0.2s ease;
 
       &:hover { background-color: var(--color-primary-alt); }
+      &:active { background-color: var(--color-primary-hover); }
     }
   }
 }

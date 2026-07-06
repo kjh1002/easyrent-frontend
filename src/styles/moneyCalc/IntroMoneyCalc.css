@@ -85,6 +85,10 @@
       font-size: 4.3vw;
       color: var(--color-white);
       background-color: var(--color-primary);
+
+      &:active {
+        background-color: var(--color-primary-hover);
+      }
     }
   }
 }

@@ -52,6 +52,10 @@
       cursor: pointer;
     }
 
+    .button-confirm:not(.disabled):active {
+      background-color: var(--color-primary-hover);
+    }
+
     .button-confirm.disabled {
       background-color: var(--color-primary-light);
       cursor: not-allowed;

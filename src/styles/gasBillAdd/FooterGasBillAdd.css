@@ -49,6 +49,10 @@
 
     &.active {
       background-color: var(--color-primary);
+
+      &:active {
+        background-color: var(--color-primary-hover);
+      }
     }
 
     &.loading {

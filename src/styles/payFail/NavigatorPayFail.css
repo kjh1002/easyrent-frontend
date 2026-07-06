@@ -29,6 +29,10 @@
     &.bottom {
       background-color: var(--color-primary);
       color: var(--color-white);
+
+      &:active {
+        background-color: var(--color-primary-hover);
+      }
     }
   }
 }
