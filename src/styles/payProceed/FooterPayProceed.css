@@ -44,7 +44,12 @@
   }
 
   .noticeSection-divider {
-    border-top: 0.3vw solid var(--color-gray-250);
+    margin: 0;
+    padding: 0;
+    border: none;
+    height: 1px;
+    background-color: var(--color-gray-250);
+    color: var(--color-gray-250);
   }
 
   .noticeSection-select {
@@ -106,10 +111,6 @@
           font-size: 11px;
         }
       }
-    }
-
-    .noticeSection-divider {
-      border-top: 1px solid var(--color-gray-250);
     }
 
     .noticeSection-select {
