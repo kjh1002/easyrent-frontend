@@ -32,7 +32,7 @@
     .text-description {
       font-family: 'Pretendard';
       font-weight: 400;
-      font-size: 4.1vw;
+      font-size: 4.4vw;
       color: var(--color-gray-600);
       white-space: pre-line;
     }
@@ -158,7 +158,7 @@
       }
 
       .text-description {
-        font-size: 15px;
+        font-size: 16px;
       }
     }
 
