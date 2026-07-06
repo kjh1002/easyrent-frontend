@@ -1,5 +1,5 @@
 .gasBillAdd-content {
-  padding: 15.2vw 4.3vw 24vw 4.3vw;
+  padding: 15.2vw 4.3vw 28px 4.3vw;
 
   .content-text {
     margin: 5.3vw 0 16vw 0;
@@ -10,14 +10,14 @@
     .text-title {
       font-family: 'Pretendard';
       font-weight: 600;
-      font-size: 5.3vw;
+      font-size: 5.5vw;
       color: var(--color-primary);
     }
 
     .text-description {
       font-family: 'Pretendard';
       font-weight: 400;
-      font-size: 3.7vw;
+      font-size: 4.4vw;
       color: var(--color-gray-700);
       white-space: pre-line;
     }
@@ -102,7 +102,7 @@
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
   .gasBillAdd-content {
-    padding: 57px 16px 60px 16px;
+    padding: 57px 16px 28px 16px;
 
     .content-text {
       margin: 20px 0 60px 0;
@@ -113,7 +113,7 @@
       }
 
       .text-description {
-        font-size: 14px;
+        font-size: 16px;
       }
     }
 
