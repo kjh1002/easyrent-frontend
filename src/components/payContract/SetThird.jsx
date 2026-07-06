@@ -8,18 +8,16 @@ export default function SetThird({ data, onValidChange, onCorporationChange, onD
   const [nameData, setNameData] = useState(data?.nameData || { lessorName: '', depositorName: '', isCorporation: false, isDifferentDepositor: false })
   const [bankData, setBankData] = useState(data?.bankData || { selectedBank: null, accountNumber: '' })
 
-  // data prop이 변경될 때 내부 state 동기화
-  const isSyncingFromProp = useRef(false)
+  // data prop 동기화: 우리가 보낸 객체가 그대로 돌아온 echo는 생략, 외부 로드(draft/수정 모드)만 반영
+  const lastEmittedDataRef = useRef(null)
   useEffect(() => {
-    if (data) {
-      isSyncingFromProp.current = true
+    if (data && data !== lastEmittedDataRef.current) {
       if (data.nameData) {
         setNameData(data.nameData)
       }
       if (data.bankData) {
         setBankData(data.bankData)
       }
-      setTimeout(() => { isSyncingFromProp.current = false }, 0)
     }
   }, [data])
 
@@ -35,9 +33,9 @@ export default function SetThird({ data, onValidChange, onCorporationChange, onD
   }, [nameData.isCorporation, onCorporationChange])
 
   useEffect(() => {
-    if (!isSyncingFromProp.current) {
-      onDataChange?.({ nameData, bankData })
-    }
+    const payload = { nameData, bankData }
+    lastEmittedDataRef.current = payload
+    onDataChange?.(payload)
   }, [nameData, bankData, onDataChange])
 
   return (

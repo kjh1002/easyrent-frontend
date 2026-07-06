@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import iconClose from '@img/home/x-close.svg'
 
+import { useKoreanInput } from '../../../js/hooks/useKoreanInput'
 import '../../../styles/payContract/2nd/ModalAddressDetail.css'
 
 export default function ModalAddressDetail({
@@ -11,7 +12,8 @@ export default function ModalAddressDetail({
   selectedAddress,
 }) {
   const [isClosing, setIsClosing] = useState(false)
-  const [detailAddress, setDetailAddress] = useState('')
+  const detailAddressInput = useKoreanInput('')
+  const detailAddress = detailAddressInput.value
 
   const handleClose = () => {
     setIsClosing(true)
@@ -61,7 +63,18 @@ export default function ModalAddressDetail({
           <div className='content-input'>
             <p className='input-title'>상세주소</p>
             <div className={`input-container ${detailAddress ? 'has-value' : ''}`}>
-              <input type="text" className='input-field' placeholder='동, 호수를 입력해주세요 (예: 101동 203호)' value={detailAddress} onChange={(e) => setDetailAddress(e.target.value)} />
+              <input
+                type="text"
+                className='input-field'
+                placeholder='동, 호수를 입력해주세요 (예: 101동 203호)'
+                value={detailAddress}
+                onChange={detailAddressInput.onChange}
+                onCompositionStart={detailAddressInput.onCompositionStart}
+                onCompositionEnd={detailAddressInput.onCompositionEnd}
+                onBlur={detailAddressInput.onBlur}
+                lang='ko'
+                autoComplete='off'
+              />
             </div>
             <p className='input-info'>상세주소가 없으면 비워둔 채 확인을 눌러주세요</p>
           </div>

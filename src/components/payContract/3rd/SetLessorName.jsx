@@ -1,38 +1,30 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import iconCheckCircle from '@img/signUp/check-circle.svg'
 import iconCheckCircleBlue from '@img/signUp/check-circle-blue.svg'
+import { useKoreanInput } from '../../../js/hooks/useKoreanInput'
 import '../../../styles/payContract/3rd/SetLessorName.css'
 
 export default function SetLessorName({ data, onDataChange }) {
-  const [lessorName, setLessorName] = useState(data?.lessorName || '')
-  const [depositorName, setDepositorName] = useState(data?.depositorName || '')
+  const lessorNameInput = useKoreanInput(data?.lessorName || '')
+  const depositorNameInput = useKoreanInput(data?.depositorName || '')
+  const lessorName = lessorNameInput.value
+  const depositorName = depositorNameInput.value
   const [isCorporation, setIsCorporation] = useState(data?.isCorporation || false)
   const [isDifferentDepositor, setIsDifferentDepositor] = useState(data?.isDifferentDepositor || false)
 
-  const handleLessorNameChange = (e) => {
-    const value = e.target.value
-    setLessorName(value)
-    onDataChange?.({ lessorName: value, depositorName, isCorporation, isDifferentDepositor })
-  }
-
-  const handleDepositorNameChange = (e) => {
-    const value = e.target.value
-    setDepositorName(value)
-    onDataChange?.({ lessorName, depositorName: value, isCorporation, isDifferentDepositor })
-  }
+  useEffect(() => {
+    onDataChange?.({ lessorName, depositorName, isCorporation, isDifferentDepositor })
+  }, [lessorName, depositorName, isCorporation, isDifferentDepositor, onDataChange])
 
   const handleCorporationToggle = () => {
-    const newValue = !isCorporation
-    setIsCorporation(newValue)
-    onDataChange?.({ lessorName, depositorName, isCorporation: newValue, isDifferentDepositor })
+    setIsCorporation(!isCorporation)
   }
 
   const handleDifferentDepositorToggle = () => {
     const newValue = !isDifferentDepositor
     setIsDifferentDepositor(newValue)
-    if (!newValue) setDepositorName('')
-    onDataChange?.({ lessorName, depositorName: newValue ? depositorName : '', isCorporation, isDifferentDepositor: newValue })
+    if (!newValue) depositorNameInput.setValue('')
   }
 
   return (
@@ -47,7 +39,12 @@ export default function SetLessorName({ data, onDataChange }) {
             className='input-field'
             placeholder='집주인 이름 입력'
             value={lessorName}
-            onChange={handleLessorNameChange}
+            onChange={lessorNameInput.onChange}
+            onCompositionStart={lessorNameInput.onCompositionStart}
+            onCompositionEnd={lessorNameInput.onCompositionEnd}
+            onBlur={lessorNameInput.onBlur}
+            lang='ko'
+            autoComplete='off'
           />
         </div>
       </div>
@@ -69,7 +66,12 @@ export default function SetLessorName({ data, onDataChange }) {
               className='input-field'
               placeholder='예금주 이름 입력'
               value={depositorName}
-              onChange={handleDepositorNameChange}
+              onChange={depositorNameInput.onChange}
+              onCompositionStart={depositorNameInput.onCompositionStart}
+              onCompositionEnd={depositorNameInput.onCompositionEnd}
+              onBlur={depositorNameInput.onBlur}
+              lang='ko'
+              autoComplete='off'
             />
           </div>
         </div>

@@ -9,15 +9,13 @@ export default function SetFourth({ data, onValidChange, onFourthDataChange }) {
   const [isAmountDifferent, setIsAmountDifferent] = useState(data?.isAmountDifferent ?? null)
   const [isContractExtended, setIsContractExtended] = useState(data?.isContractExtended ?? null)
 
-  // data prop이 변경될 때 내부 state 동기화
-  const isSyncingFromProp = useRef(false)
+  // data prop 동기화: 우리가 보낸 객체가 그대로 돌아온 echo는 생략, 외부 로드(draft/수정 모드)만 반영
+  const lastEmittedDataRef = useRef(null)
   useEffect(() => {
-    if (data) {
-      isSyncingFromProp.current = true
+    if (data && data !== lastEmittedDataRef.current) {
       setContractRent(data.contractRent || '')
       setIsAmountDifferent(data.isAmountDifferent ?? null)
       setIsContractExtended(data.isContractExtended ?? null)
-      setTimeout(() => { isSyncingFromProp.current = false }, 0)
     }
   }, [data])
 
@@ -29,9 +27,9 @@ export default function SetFourth({ data, onValidChange, onFourthDataChange }) {
   }, [isAmountDifferent, contractRent, isContractExtended, onValidChange])
 
   useEffect(() => {
-    if (!isSyncingFromProp.current) {
-      onFourthDataChange?.({ isAmountDifferent, contractRent, isContractExtended })
-    }
+    const payload = { isAmountDifferent, contractRent, isContractExtended }
+    lastEmittedDataRef.current = payload
+    onFourthDataChange?.(payload)
   }, [isAmountDifferent, contractRent, isContractExtended, onFourthDataChange])
 
   const handleContractRentChange = (e) => {

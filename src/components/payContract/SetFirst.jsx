@@ -17,17 +17,14 @@ export default function SetFirst({ data, onValidChange, onDataChange }) {
   const [showManagementFee, setShowManagementFee] = useState(data?.hasManagementFee || false)
   const [managementFee, setManagementFee] = useState(data?.managementFee || '')
 
-  // data prop이 변경될 때 내부 state 동기화
-  const isSyncingFromProp = useRef(false)
+  // data prop 동기화: 우리가 보낸 객체가 그대로 돌아온 echo는 생략, 외부 로드(draft/수정 모드)만 반영
+  const lastEmittedDataRef = useRef(null)
   useEffect(() => {
-    if (data) {
-      isSyncingFromProp.current = true
+    if (data && data !== lastEmittedDataRef.current) {
       setRent(data.rent || '')
       setHasManagementFee(data.hasManagementFee || false)
       setShowManagementFee(data.hasManagementFee || false)
       setManagementFee(data.managementFee || '')
-      // 다음 틱에 플래그 리셋
-      setTimeout(() => { isSyncingFromProp.current = false }, 0)
     }
   }, [data])
 
@@ -45,9 +42,9 @@ export default function SetFirst({ data, onValidChange, onDataChange }) {
   }, [name, rent, hasManagementFee, managementFee, onValidChange])
 
   useEffect(() => {
-    if (!isSyncingFromProp.current) {
-      onDataChange?.({ name, rent, hasManagementFee, managementFee })
-    }
+    const payload = { name, rent, hasManagementFee, managementFee }
+    lastEmittedDataRef.current = payload
+    onDataChange?.(payload)
   }, [name, rent, hasManagementFee, managementFee, onDataChange])
 
   const handleManagementFeeToggle = () => {

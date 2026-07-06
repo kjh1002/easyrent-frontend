@@ -10,12 +10,15 @@ import cancelWhiteIcon from '@img/my/cancelWhiteIcon.svg'
 import '../../styles/counsel/ChatBot.css'
 
 import { GREETING, SUGGESTIONS, getTime, getBotReply } from '../../js/funtions/chatbot'
+import { useKoreanInput } from '../../js/hooks/useKoreanInput'
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
   const [messages, setMessages] = useState([])
-  const [input, setInput] = useState('')
+  const inputField = useKoreanInput('')
+  const input = inputField.value
+  const setInput = inputField.setValue
   const [isLoading, setIsLoading] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isResetting, setIsResetting] = useState(false)
@@ -189,7 +192,10 @@ export default function ChatBot() {
                 className='input-field'
                 placeholder='궁금한 점을 입력해주세요'
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={inputField.onChange}
+                onCompositionStart={inputField.onCompositionStart}
+                onCompositionEnd={inputField.onCompositionEnd}
+                onBlur={inputField.onBlur}
                 onKeyDown={handleKeyDown}
               />
               <img className='input-send' src={sendIcon} alt="" onClick={handleSend} />

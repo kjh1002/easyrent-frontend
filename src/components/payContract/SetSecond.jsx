@@ -11,18 +11,16 @@ export default function SetSecond({ data, onValidChange, onDataChange }) {
   const [addressSelection, setAddressSelection] = useState(data?.addressSelection || { address: null, alias: null })
   const [showPayGuide, setShowPayGuide] = useState(true)
 
-  // data prop이 변경될 때 내부 state 동기화
-  const isSyncingFromProp = useRef(false)
+  // data prop 동기화: 우리가 보낸 객체가 그대로 돌아온 echo는 생략, 외부 로드(draft/수정 모드)만 반영
+  const lastEmittedDataRef = useRef(null)
   useEffect(() => {
-    if (data) {
-      isSyncingFromProp.current = true
+    if (data && data !== lastEmittedDataRef.current) {
       if (data.dateSelection) {
         setDateSelection(data.dateSelection)
       }
       if (data.addressSelection) {
         setAddressSelection(data.addressSelection)
       }
-      setTimeout(() => { isSyncingFromProp.current = false }, 0)
     }
   }, [data])
 
@@ -33,9 +31,9 @@ export default function SetSecond({ data, onValidChange, onDataChange }) {
   }, [dateSelection, addressSelection, onValidChange])
 
   useEffect(() => {
-    if (!isSyncingFromProp.current) {
-      onDataChange?.({ dateSelection, addressSelection })
-    }
+    const payload = { dateSelection, addressSelection }
+    lastEmittedDataRef.current = payload
+    onDataChange?.(payload)
   }, [dateSelection, addressSelection, onDataChange])
 
   return (

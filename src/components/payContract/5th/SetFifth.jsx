@@ -17,15 +17,13 @@ export default function SetFifth({ data, isCorporation, fourthData, onValidChang
   const [extensionFiles, setExtensionFiles] = useState(data?.extensionFiles || [])
   const [businessFiles, setBusinessFiles] = useState(data?.businessFiles || [])
 
-  // data prop이 변경될 때 내부 state 동기화
-  const isSyncingFromProp = useRef(false)
+  // data prop 동기화: 우리가 보낸 객체가 그대로 돌아온 echo는 생략, 외부 로드(draft/수정 모드)만 반영
+  const lastEmittedDataRef = useRef(null)
   useEffect(() => {
-    if (data) {
-      isSyncingFromProp.current = true
+    if (data && data !== lastEmittedDataRef.current) {
       setLeaseFiles(data.leaseFiles || [])
       setExtensionFiles(data.extensionFiles || [])
       setBusinessFiles(data.businessFiles || [])
-      setTimeout(() => { isSyncingFromProp.current = false }, 0)
     }
   }, [data])
 
@@ -41,9 +39,9 @@ export default function SetFifth({ data, isCorporation, fourthData, onValidChang
   }, [leaseFiles, extensionFiles, businessFiles, showExtension, showBusiness, onValidChange])
 
   useEffect(() => {
-    if (!isSyncingFromProp.current) {
-      onDataChange?.({ leaseFiles, extensionFiles, businessFiles })
-    }
+    const payload = { leaseFiles, extensionFiles, businessFiles }
+    lastEmittedDataRef.current = payload
+    onDataChange?.(payload)
   }, [leaseFiles, extensionFiles, businessFiles, onDataChange])
 
   const handleOpenModal = (uploadType) => {
