@@ -23,7 +23,7 @@
     .intro-description {
       font-family: 'Pretendard';
       font-weight: 500;
-      font-size: 3.4vw;
+      font-size: 4.1vw;
       color: var(--color-gray-650);
       line-height: 1.4;
       white-space: pre-line;
@@ -188,7 +188,7 @@
       }
 
       .intro-description {
-        font-size: 13px;
+        font-size: 15px;
       }
     }
 
