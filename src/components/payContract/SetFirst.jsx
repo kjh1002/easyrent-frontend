@@ -110,6 +110,7 @@ export default function SetFirst({ data, onValidChange, onDataChange }) {
               value={rent}
               onChange={handleRentChange}
             />
+            <span className={`input-unit ${rent ? 'has-value' : ''}`}>원</span>
           </div>
           <p className='input-description'>{formatToKoreanWon(rent)}</p>
         </div>
@@ -132,6 +133,7 @@ export default function SetFirst({ data, onValidChange, onDataChange }) {
                 value={managementFee}
                 onChange={handleManagementFeeChange}
               />
+              <span className={`input-unit ${managementFee ? 'has-value' : ''}`}>원</span>
             </div>
             <p className='input-description'>{formatToKoreanWon(managementFee)}</p>
           </div>
