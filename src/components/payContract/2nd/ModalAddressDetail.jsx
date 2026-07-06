@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import iconClose from '@img/home/x-close.svg'
 
-import { useKeyboardInset } from '../../../js/hooks/useKeyboardInset'
 import { useKoreanInput } from '../../../js/hooks/useKoreanInput'
 import '../../../styles/payContract/2nd/ModalAddressDetail.css'
 
@@ -13,7 +12,6 @@ export default function ModalAddressDetail({
   selectedAddress,
 }) {
   const [isClosing, setIsClosing] = useState(false)
-  const keyboardInset = useKeyboardInset()
   const detailAddressInput = useKoreanInput('')
   const detailAddress = detailAddressInput.value
 
@@ -47,14 +45,7 @@ export default function ModalAddressDetail({
   return (
     <>
       <div className={`modalAddress-modalBg ${isClosing ? 'closing' : ''}`} onClick={handleClose}></div>
-      <div
-        className={`modalAddress-modalAddressDetail ${isClosing ? 'closing' : ''}`}
-        style={
-          keyboardInset > 0 && !isClosing
-            ? { transform: `translateY(-${keyboardInset}px)`, animation: 'none' }
-            : undefined
-        }
-      >
+      <div className={`modalAddress-modalAddressDetail ${isClosing ? 'closing' : ''}`}>
         <div className='modalAddressDetail-header'>
           <p className='header-title'>상세주소 입력</p>
           <img
