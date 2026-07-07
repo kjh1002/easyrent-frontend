@@ -1,7 +1,7 @@
 .lottoRent {
   width: 100%;
   min-height: 100dvh;
-  padding: 15.2vw 4.3vw 6.4vw 6.4vw;
+  padding: 15.2vw 4.3vw 40px 6.4vw;
   display: flex;
   flex-direction: column;
   background-color: var(--color-white);
@@ -69,7 +69,7 @@
   }
 
   .lottoRent-button {
-    margin-top: 9.6vw;
+    margin-top: auto;
     width: 100%;
     height: 12.8vw;
     border: none;
@@ -177,7 +177,7 @@
 @media screen and (min-width: 690px) {
   .lottoRent {
     width: 690px;
-    padding: 57px 16px 24px 24px;
+    padding: 57px 16px 40px 24px;
 
     .lottoRent-intro {
       margin-top: 20px;
@@ -216,7 +216,7 @@
     }
 
     .lottoRent-button {
-      margin-top: 36px;
+      margin-top: auto;
       height: 48px;
       border-radius: 16px;
       gap: 8px;

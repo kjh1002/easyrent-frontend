@@ -371,7 +371,8 @@
       color: var(--color-gray-700);
       line-height: 1.5;
       letter-spacing: -0.04em;
-      text-align: justify;
+      text-align: left;
+      word-break: keep-all;
     }
   }
 
