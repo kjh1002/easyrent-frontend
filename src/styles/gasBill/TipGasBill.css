@@ -13,7 +13,7 @@
   .tip-title {
     font-family: 'Pretendard';
     font-weight: 600;
-    font-size: 3.7vw;
+    font-size: 4.1vw;
     color: var(--color-gray-700);
   }
 
@@ -66,7 +66,7 @@
     border-radius: 16px;
 
     .tip-title {
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .tip-list {

@@ -10,7 +10,7 @@
   .graph-title {
     font-family: 'Pretendard';
     font-weight: 600;
-    font-size: 3.7vw;
+    font-size: 4.1vw;
     color: var(--color-gray-700);
     letter-spacing: -0.15vw;
     margin: 0 0 6.9vw 0;
@@ -94,7 +94,7 @@
               position: absolute;
               white-space: nowrap;
               background-color: var(--color-white);
-              border: 0.14vw solid var(--color-primary);
+              border: 0.28vw solid var(--color-primary);
               border-radius: 2.7vw;
               display: flex;
               flex-direction: column;
@@ -140,6 +140,7 @@
             font-size: 3.2vw;
             color: var(--color-gray-600);
             letter-spacing: -0.19vw;
+            line-height: 3.5vw;
             text-align: center;
           }
 
@@ -171,7 +172,7 @@
     padding: 16px;
 
     .graph-title {
-      font-size: 14px;
+      font-size: 15px;
       margin: 0 0 26px 0;
     }
 
@@ -203,7 +204,7 @@
               }
 
               .bar-tooltip {
-                border: 0.5px solid var(--color-primary);
+                border: 1px solid var(--color-primary);
                 border-radius: 10px;
                 padding: 8px 10px;
                 gap: 2px;
@@ -223,6 +224,7 @@
             .bar-label {
               font-size: 12px;
               letter-spacing: -0.72px;
+              line-height: 13px;
             }
           }
         }
