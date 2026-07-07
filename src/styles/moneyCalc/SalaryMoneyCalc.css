@@ -3,7 +3,7 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 24vw;
+  padding-bottom: 40px;
   overflow-y: auto;
   background: linear-gradient(to bottom, var(--color-off-white) 80%, var(--color-white) 100%);
   animation: moneyCalcSalaryFadeIn 0.4s ease forwards;
@@ -147,7 +147,7 @@
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
   .moneyCalcSalary {
-    padding-bottom: 60px;
+    padding-bottom: 40px;
 
     .moneyCalcSalary-content {
       padding: 57px 16px 0 16px;

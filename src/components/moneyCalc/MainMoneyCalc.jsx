@@ -59,11 +59,12 @@ export default function MainMoneyCalc({ salary, initialValues, onBack, onSave, o
     setValues((prev) => ({ ...prev, [key]: formatNumberWithComma(raw) }))
   }
 
-  // 관리비 후보는 contract의 isCorporate 기반 type(house/building)이 와도 도구 아이콘으로 통일
+  // 별칭 카테고리(home/store/etc) → 아이콘 타입. 관리비 후보는 도구 아이콘으로 통일.
+  const ALIAS_ICON = { home: 'house', store: 'building', etc: 'house' }
   const mapCandidates = (key, raw) =>
     raw.map((c) => ({
       id: c.contractId,
-      type: key === 'maintenance' ? 'tool' : c.type,
+      type: key === 'maintenance' ? 'tool' : ALIAS_ICON[c.type] || 'house',
       label: c.label,
       amount: c.amount,
     }))
