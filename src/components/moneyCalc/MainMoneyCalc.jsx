@@ -6,6 +6,7 @@ import LoadSheet from './LoadSheet'
 import DeleteModal from './DeleteModal'
 import ToastFail from '../_common/ToastFail'
 import { getLoadCandidates, saveRecord } from '../../js/apis/moneyCalc/moneyCalc'
+import { getAliasKorean } from '../../js/apis/contracts/contracts'
 
 import '../../styles/_common/HeaderSimple.css'
 import '../../styles/moneyCalc/MainMoneyCalc.css'
@@ -65,7 +66,7 @@ export default function MainMoneyCalc({ salary, initialValues, onBack, onSave, o
     raw.map((c) => ({
       id: c.contractId,
       type: key === 'maintenance' ? 'tool' : ALIAS_ICON[c.type] || 'house',
-      label: c.label,
+      label: getAliasKorean(c.label),
       amount: c.amount,
     }))
 
