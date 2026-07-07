@@ -123,9 +123,11 @@ export default function SavingsListMoneyCalc({ availableMonthly = 0, onBack }) {
                 </div>
                 <div className='product-tags'>
                   <span className='tag tag--base'>기본 {product.baseRate.toFixed(1)}%</span>
-                  {(product.tags ?? []).map((tag) => (
-                    <span key={tag} className='tag tag--hash'>#{tag}</span>
-                  ))}
+                  {[...(product.tags ?? [])]
+                    .sort((a, b) => Number(b.includes('우대조건')) - Number(a.includes('우대조건')))
+                    .map((tag) => (
+                      <span key={tag} className='tag tag--hash'>#{tag}</span>
+                    ))}
                 </div>
               </li>
             ))}

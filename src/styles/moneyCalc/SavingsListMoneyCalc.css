@@ -86,6 +86,9 @@
     .hero-banner {
       position: relative;
       z-index: 1;
+      width: fit-content;
+      max-width: 100%;
+      align-self: flex-start;
       margin-top: 3.7vw; /* 14px */
       height: 13.6vw; /* 51px */
       padding: 0 4.8vw; /* 0 18px */
@@ -239,7 +242,7 @@
 
       .tag {
         height: 5.5vw; /* 20px */
-        padding: 0 2.1vw; /* 0 8px */
+        padding: 0 1.6vw; /* 0 6px */
         display: inline-flex;
         align-items: center;
         border-radius: 8vw;

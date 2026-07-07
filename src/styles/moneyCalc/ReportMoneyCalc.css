@@ -282,7 +282,7 @@
       }
 
       .breakdown-primary {
-        color: var(--color-primary);
+        color: var(--color-primary-dark);
       }
 
       .breakdown-secondary {
