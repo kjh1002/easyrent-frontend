@@ -6,7 +6,7 @@ import iconBack from '@img/signUp/iconBack.svg'
 import '../../styles/_common/HeaderSimple.css'
 
 
-export default function HeaderSimplePayDetail({ title, contractId, category }) {
+export default function HeaderSimplePayDetail({ title, contractId, category, status, onEditBlocked }) {
   const navigate = useNavigate()
 
   const handleBack = () => {
@@ -14,6 +14,11 @@ export default function HeaderSimplePayDetail({ title, contractId, category }) {
   }
 
   const handleEdit = () => {
+    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 수정 불가
+    if (status === 'SCHEDULED' || status === 'TRANSFERRING') {
+      onEditBlocked?.()
+      return
+    }
     navigate(`/pay/contract/edit/${contractId}`, { state: { redirectPath: `/pay?tab=${category}` } })
   }
 

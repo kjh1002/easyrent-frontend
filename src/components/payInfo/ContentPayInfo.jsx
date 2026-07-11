@@ -176,7 +176,12 @@ export default function ContentPayInfo({ category, onShowToast }) {
             </button>
             <button className='button-pay' onClick={() => {
               if (payInfo.status === 'DRAFT' || payInfo.status === 'REVIEW_PENDING') {
-                onShowToast?.()
+                onShowToast?.('검수가 완료되면 결제할 수 있어요')
+                return
+              }
+              // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 재결제 불가
+              if (payInfo.status === 'SCHEDULED' || payInfo.status === 'TRANSFERRING') {
+                onShowToast?.('이미 결제된 월세입니다')
                 return
               }
               // payDetail(결제 정보)에서 진입했음을 표시 — proceed 헤더 뒤로가기 경로 분기용

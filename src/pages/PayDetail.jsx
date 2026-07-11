@@ -21,10 +21,26 @@ export default function PayDetail() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState('')
+  const [status, setStatus] = useState(null)
 
   const handleDeleteFail = (message) => {
     setToastText('삭제할 수 없는 월세 정보입니다')
     setToastTrigger((prev) => prev + 1)
+  }
+
+  const handleEditBlocked = () => {
+    setToastText('송금 대기 중 월세 정보 변경은\n결제를 취소해야 가능해요')
+    setToastTrigger((prev) => prev + 1)
+  }
+
+  const handleDeleteClick = () => {
+    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 삭제 불가
+    if (status === 'SCHEDULED' || status === 'TRANSFERRING') {
+      setToastText('송금 대기 중 월세 정보 삭제는\n결제를 취소해야 가능해요')
+      setToastTrigger((prev) => prev + 1)
+      return
+    }
+    setIsModalOpen(true)
   }
 
   return (
@@ -37,8 +53,8 @@ export default function PayDetail() {
           contractId={id}
         />
       )}
-      <HeaderSimplePayDetail title={config.title + ' 등록 상세 내역'} contractId={id} category={category} />
-      <ContentPayDetail id={id} category={category} onDeleteClick={() => setIsModalOpen(true)} />
+      <HeaderSimplePayDetail title={config.title + ' 등록 상세 내역'} contractId={id} category={category} status={status} onEditBlocked={handleEditBlocked} />
+      <ContentPayDetail id={id} category={category} onDeleteClick={handleDeleteClick} onStatusChange={setStatus} />
     </div>
   )
 }

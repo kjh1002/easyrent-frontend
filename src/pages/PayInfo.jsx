@@ -19,14 +19,16 @@ export default function PayInfo() {
   const category = searchParams.get('category') || 'house'
   const config = categoryConfig[category] || categoryConfig.house
   const [toastTrigger, setToastTrigger] = useState(0)
+  const [toastText, setToastText] = useState('결제할 수 없는 월세입니다')
 
-  const handleShowToast = () => {
+  const handleShowToast = (text) => {
+    setToastText(text || '결제할 수 없는 월세입니다')
     setToastTrigger(prev => prev + 1)
   }
 
   return (
     <div className='payInfo'>
-      <ToastFail trigger={toastTrigger} text={'검수가 완료되면 결제할 수 있어요'} />
+      <ToastFail trigger={toastTrigger} text={toastText} />
       <HeaderSimple title={config.title} onBack={() => navigate('/pay', { state: { tab: category } })} />
       <ContentPayInfo category={category} onShowToast={handleShowToast} />
       <FooterPayInfo />

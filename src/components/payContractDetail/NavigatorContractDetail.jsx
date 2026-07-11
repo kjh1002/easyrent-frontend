@@ -4,12 +4,18 @@ import { convertContractToDraft } from '../../js/apis/contracts/contracts'
 
 import '../../styles/payContractDetail/NavigatorContractDetail.css'
 
-export default function NavigatorContractDetail({ isUnderReview, onShowToast, contractData }) {
+export default function NavigatorContractDetail({ isUnderReview, onShowToast, contractData, onEditBlocked }) {
   const navigate = useNavigate()
   const { id } = useParams()
 
   const handleEdit = async () => {
     if (!contractData) return
+
+    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 수정 불가
+    if (contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') {
+      onEditBlocked?.()
+      return
+    }
 
     try {
       // Contract 데이터를 Draft 형식으로 변환

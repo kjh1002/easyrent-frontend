@@ -7,7 +7,7 @@ import iconStore from '@img/home/store-icon.svg'
 import iconCheckBlue from '@img/signUp/check-circle-blue.svg'
 import '../../styles/payDetail/ContentPayDetail.css'
 
-export default function ContentPayDetail({ id, category, onDeleteClick }) {
+export default function ContentPayDetail({ id, category, onDeleteClick, onStatusChange }) {
   const [detail, setDetail] = useState(null);
 
   useEffect(() => {
@@ -17,6 +17,7 @@ export default function ContentPayDetail({ id, category, onDeleteClick }) {
       try {
         const data = await getContractDetail(id);
         setDetail(data);
+        onStatusChange?.(data.status);
       } catch (error) {
         console.error('계약 상세 정보 조회 실패:', error);
       }

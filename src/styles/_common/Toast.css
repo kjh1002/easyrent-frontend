@@ -17,6 +17,7 @@
   .toast-icon {
     width: 20px;
     height: 20px;
+    margin-right: 4px;
   }
 
   .toast-text {
@@ -24,6 +25,9 @@
     font-weight: 500;
     font-size: 14px;
     color: var(--color-white);
+    white-space: pre-line;
+    text-align: center;
+    margin-right: 8px;
   }
 }
 
