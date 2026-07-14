@@ -167,6 +167,7 @@ export default function SignUp() {
         {step === 'etc' && (
           <ETC
             onNext={handleNext}
+            initialName={profile.name || ''}
             initialEmail={isValidInitialEmail(profile.email) ? profile.email : ''}
             initialBirth={profile.birth}
             initialRefCode={initialRefCode}

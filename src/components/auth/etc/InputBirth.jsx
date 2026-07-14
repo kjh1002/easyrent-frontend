@@ -5,7 +5,7 @@ const getMaxDays = (y, m) => {
   return new Date(y, m, 0).getDate()
 }
 
-export default function InputBirth({ year, month, day, setYear, setMonth, setDay, visible }) {
+export default function InputBirth({ year, month, day, setYear, setMonth, setDay, visible, locked = false }) {
   const yearNum = parseInt(year, 10)
   const monthNum = parseInt(month, 10)
   const dayNum = parseInt(day, 10)
@@ -13,6 +13,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
 
   // 이벤트 처리
   const handleChangeYear = (e) => {
+    if (locked) return
     const value = e.target.value
     if (value === '' || /^\d{0,4}$/.test(value)) {
       const numValue = parseInt(value, 10)
@@ -33,6 +34,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
   }
 
   const handleChangeMonth = (e) => {
+    if (locked) return
     const value = e.target.value
     if (value === '' || (/^\d{0,2}$/.test(value) && parseInt(value, 10) <= 12 && parseInt(value, 10) > 0)) {
       setMonth(value)
@@ -44,6 +46,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
   }
 
   const handleChangeDay = (e) => {
+    if (locked) return
     const value = e.target.value
     if (value === '' || (/^\d{0,2}$/.test(value) && parseInt(value, 10) <= maxDays && parseInt(value, 10) > 0)) {
       setDay(value)
@@ -60,6 +63,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
           placeholder='년도'
           value={year}
           onChange={handleChangeYear}
+          readOnly={locked}
         />
       </div>
       <div className={`etc-input ${month ? 'has-value' : ''}`}>
@@ -70,6 +74,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
           placeholder='월'
           value={month}
           onChange={handleChangeMonth}
+          readOnly={locked}
         />
       </div>
       <div className={`etc-input ${day ? 'has-value' : ''}`}>
@@ -80,6 +85,7 @@ export default function InputBirth({ year, month, day, setYear, setMonth, setDay
           placeholder='일'
           value={day}
           onChange={handleChangeDay}
+          readOnly={locked}
         />
       </div>
     </div>

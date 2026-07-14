@@ -12,7 +12,7 @@ function parseBirth(birthStr) {
   return { year: y || '', month: m || '', day: d || '' }
 }
 
-export default function ETC({ onNext, initialEmail = '', initialBirth = '', initialRefCode = '' }) {
+export default function ETC({ onNext, initialName = '', initialEmail = '', initialBirth = '', initialRefCode = '' }) {
   const { year: iy, month: im, day: id } = parseBirth(initialBirth)
   const [email, setEmail] = useState(initialEmail)
   const [year, setYear] = useState(iy)
@@ -20,13 +20,16 @@ export default function ETC({ onNext, initialEmail = '', initialBirth = '', init
   const [day, setDay] = useState(id)
   const [code, setCode] = useState(initialRefCode)
 
+  // 소셜에서 받은 생일은 수정 불가 (미성년 우회 가입 차단)
+  const birthLocked = Boolean(iy && im && id)
+
   const isValidEmail = validateEmail(email)
   const isValidBirth = validateBirth(year, month, day)
 
   const handleSubmit = () => {
     if (isValidEmail && isValidBirth) {
       const birthDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
-      onNext({ email, birthDate, code })
+      onNext({ name: initialName, email, birthDate, code })
     }
   }
 
@@ -47,6 +50,7 @@ export default function ETC({ onNext, initialEmail = '', initialBirth = '', init
           setMonth={setMonth}
           setDay={setDay}
           visible={isValidEmail}
+          locked={birthLocked}
         />
         <InputReference code={code} setCode={setCode} visible={isValidBirth} />
       </div>

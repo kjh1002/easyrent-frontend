@@ -3,7 +3,7 @@ import iconXCircle from '@img/toast/errorIcon.svg'
 
 import '../../styles/_common/Toast.css'
 
-export default function ToastSuccess({ trigger, duration = 10000, text}) {
+export default function ToastSuccess({ trigger, duration = 2000, text}) {
   const [isVisible, setIsVisible] = useState(false)
   const [isHiding, setIsHiding] = useState(false)
   const [animationKey, setAnimationKey] = useState(0)
