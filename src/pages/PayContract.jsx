@@ -53,6 +53,9 @@ export default function PayContract() {
   const [initialEditData, setInitialEditData] = useState(null)
   /** 수정 모드 + 파일 변경 시: 재검증 모달에서 업데이트 완료 시 사용할 non-file patchBody */
   const [pendingPatchBody, setPendingPatchBody] = useState(null)
+  // 신규 등록 중 생성된 PENDING 계약 ID. '다시 시도' 시 이 계약을 재사용해
+  // 파일만 교체하므로 재시도할 때마다 계약 레코드가 새로 쌓이지 않는다.
+  const [createdContractId, setCreatedContractId] = useState(null)
 
   const contentRef = useRef(null)
   const navigate = useNavigate()
@@ -426,6 +429,8 @@ export default function PayContract() {
           redirectPath={redirectPath}
           isEditMode={isEditMode && !!contractId}
           contractId={contractId}
+          reusableContractId={createdContractId}
+          onContractCreated={setCreatedContractId}
           pendingPatchBody={pendingPatchBody}
           onUpdateComplete={() => {
             const targetPath = (redirectPath === '/pay/contract/detail' && contractId)

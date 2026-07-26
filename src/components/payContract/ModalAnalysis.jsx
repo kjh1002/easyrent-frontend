@@ -14,7 +14,7 @@ import {
 import { createContract, updateContract, getUploadUrl } from '../../js/apis/contract'
 import { BANKS_BY_ID } from './3rd/banks'
 
-export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, redirectPath, isEditMode, contractId, pendingPatchBody, onUpdateComplete }) {
+export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, redirectPath, isEditMode, contractId, pendingPatchBody, onUpdateComplete, reusableContractId, onContractCreated }) {
   const navigate = useNavigate()
 
   const [completedResults, setCompletedResults] = useState([])
@@ -49,12 +49,17 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       if (isNewMode) {
         // 1) 모달이 뜬 즉시 파일 업로드 + 계약 생성 (status=PENDING)
         //    → 사용자가 이탈/잠금하더라도 데이터는 살아남음
+        //    재시도(다시 시도)로 다시 들어온 경우엔 이미 만들어둔 계약을 재사용해서
+        //    파일만 교체한다. (재시도마다 계약 레코드가 쌓이는 문제 방지)
         try {
-          const created = await uploadFilesAndCreateNewContract()
+          const created = reusableContractId
+            ? await uploadFilesAndReuseContract(reusableContractId)
+            : await uploadFilesAndCreateNewContract()
           if (!isMounted) return
           analyzeContractId = created.contractId
           pendingContractIdRef.current = created.contractId
           setPendingContractId(created.contractId)
+          if (!reusableContractId) onContractCreated?.(created.contractId)
         } catch (err) {
           if (!isMounted) return
           if (import.meta.env.DEV) console.error('계약 사전 생성 실패:', err)
@@ -104,6 +109,53 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
   }, [files])
 
   const firstFailReason = completedResults.find(r => r.status === 'fail')?.failReason
+
+  /** 파일들을 스토리지에 업로드하고 type 별 fileUrl 맵을 만든다. (생성/재시도 공용) */
+  const uploadFilesToStorage = async () => {
+    const uploadedFileUrls = []
+    for (const fileData of files) {
+      const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
+      await fetch(uploadUrl, {
+        method: 'PUT',
+        body: fileData.file,
+        headers: { 'Content-Type': fileData.file.type },
+      })
+      uploadedFileUrls.push(fileUrl)
+    }
+
+    const fileUrlMap = {}
+    files.forEach((fileData, index) => {
+      const url = uploadedFileUrls[index]
+      if (!url) return
+      if (fileData.type === 'lease' && !fileUrlMap.contractFileUrl) {
+        fileUrlMap.contractFileUrl = url
+      } else if (fileData.type === 'extension' && !fileUrlMap.extensionFileUrl) {
+        fileUrlMap.extensionFileUrl = url
+      } else if (fileData.type === 'business' && !fileUrlMap.businessFileUrl) {
+        fileUrlMap.businessFileUrl = url
+      }
+    })
+    return fileUrlMap
+  }
+
+  /**
+   * 재시도 모드: 이미 만들어둔 PENDING 계약에 새 파일만 붙여 재분석한다.
+   * 신규 생성을 하지 않으므로 재시도할 때마다 계약 레코드가 쌓이지 않는다.
+   */
+  const uploadFilesAndReuseContract = async (existingId) => {
+    setIsCreatingContract(true)
+    try {
+      const fileUrlMap = await uploadFilesToStorage()
+      await updateContract(existingId, {
+        contractFileUrl: fileUrlMap.contractFileUrl || undefined,
+        extensionFileUrl: fileUrlMap.extensionFileUrl || undefined,
+        businessFileUrl: fileUrlMap.businessFileUrl || undefined,
+      })
+      return { contractId: existingId }
+    } finally {
+      setIsCreatingContract(false)
+    }
+  }
 
   /** 신규 모드: 파일 업로드 + 신규 contract 생성 (status=PENDING). 분석 결과와 무관하게 즉시 수행. */
   const uploadFilesAndCreateNewContract = async () => {
