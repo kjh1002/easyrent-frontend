@@ -68,7 +68,23 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
         }
       }
 
-      // 2) 분석 잡 enqueue + 폴링. contractId 전달 시 워커가 분석 성공하면 PENDING → ACTIVE 전이
+      if (isEditMode && contractId) {
+        // 수정 모드: 분석 '전에' 파일 교체 PATCH 를 먼저 보낸다.
+        //   PATCH 가 재검증 상태(DRAFT/PENDING)로 초기화하고 lastAnalysisRequestedAt 을 갱신하므로,
+        //   그 이후 큐잉된 이 분석의 결과만 계약에 반영된다.
+        //   (분석 후에 PATCH 하면 방금 나온 AI 검수결과(AUTO_PASSED)가 PENDING 으로 덮여 유실됨)
+        try {
+          await uploadFilesAndPatchContract()
+          if (!isMounted) return
+        } catch (err) {
+          if (!isMounted) return
+          if (import.meta.env.DEV) console.error('계약 수정 실패:', err)
+          alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
+          return
+        }
+      }
+
+      // 2) 분석 잡 enqueue + 폴링. contractId 전달 시 워커가 분석 결과로 상태를 전이
       files.forEach((file) => {
         analyzeContractFileAsync(file.file, file.type, {
           contractId: analyzeContractId,
@@ -218,11 +234,11 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
   }
 
   /**
-   * 수정 모드 흐름: 분석 성공/실패 후 PATCH. statusOverride 가 전달되면 PATCH body 에 포함되어
-   * 같은 트랜잭션에서 상태를 덮어쓴다 (수동 검수 요청 시 REVIEW_PENDING). 분리된 API 호출보다
-   * 안전 — onUpdateComplete 의 navigate 와 race 가 없다.
+   * 수정 모드: 파일 업로드 + 계약 PATCH. 분석 '전에' 호출해 재검증 상태를 초기화한다.
+   * statusOverride 는 사용자가 명시적으로 요청한 전이에만 쓴다(직접 검수 요청 → REVIEW_PENDING).
+   * 검수 결과(REGISTERED/REVIEW_PENDING + reviewStage)는 백엔드 워커가 단독으로 결정한다.
    */
-  const uploadFilesAndUpdateContract = async (statusOverride) => {
+  const uploadFilesAndPatchContract = async (statusOverride) => {
     try {
       setIsCreatingContract(true)
       const uploadedFileUrls = []
@@ -263,10 +279,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       if (rentId) {
         try { await deleteDraftRent(rentId) } catch (_) {}
       }
-      onUpdateComplete?.()
-    } catch (error) {
-      if (import.meta.env.DEV) console.error('계약 수정 실패:', error)
-      alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
+    } finally {
       setIsCreatingContract(false)
     }
   }
@@ -289,8 +302,9 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       return
     }
 
-    if (isEditMode && pendingPatchBody && !isCreatingContract) {
-      uploadFilesAndUpdateContract()
+    // 수정 모드: PATCH 는 분석 전에 이미 보냈으므로 여기서는 이동만 한다.
+    if (isEditMode && !isCreatingContract) {
+      onUpdateComplete?.()
     }
   }, [isComplete, hasFailed, isCreatingContract, createdContractId])
 
@@ -315,13 +329,16 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       return
     }
 
-    if (isEditMode && pendingPatchBody) {
-      const firstFile = files[0]?.file
-      if (!(firstFile instanceof File)) {
-        alert('계약서 파일을 다시 등록해주세요.')
+    if (isEditMode && contractId) {
+      // 파일 교체 PATCH 는 분석 전에 이미 완료됐으므로 상태 전이만 요청한다.
+      try {
+        await updateContract(contractId, { status: 'REVIEW_PENDING' })
+      } catch (err) {
+        if (import.meta.env.DEV) console.error('수동 검수 요청 실패:', err)
+        alert('수동 검수 요청 중 오류가 발생했습니다. 다시 시도해주세요.')
         return
       }
-      await uploadFilesAndUpdateContract('REVIEW_PENDING')
+      onUpdateComplete?.()
     }
   }
 

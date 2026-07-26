@@ -356,8 +356,8 @@ export default function PayContract() {
             })
 
           if (toVerify.length > 0) {
-            // 파일 변경 시 재검증 모달 표시 (검증 → 업로드 → PATCH는 모달에서 처리)
-            patchBody.status = 'REGISTERED'
+            // 파일 변경 시 재검증 모달 표시 (업로드 → PATCH → 검증을 모달에서 처리)
+            // status 는 넘기지 않는다: 검수 결과에 따른 상태 전이는 백엔드 워커가 단독으로 결정한다.
             setPendingPatchBody(patchBody)
             setShowAnalysisModal(true)
             return
