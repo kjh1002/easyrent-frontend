@@ -57,6 +57,11 @@
                 color: var(--color-gray-700);
               }
 
+              /* 적용된(선택된) 쿠폰 제목은 primary 색상 */
+              .selected & .text-title {
+                color: var(--color-primary);
+              }
+
               .text-description {
                 font-family: 'Pretendard';
                 font-weight: 500;

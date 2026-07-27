@@ -18,7 +18,7 @@ export default function Fee({ finalFeeRate = 1.95 }) {
           <p className='info-label'>현재 나의 수수료</p>
           <p className='info-value'>{formatFeePercent(displayRate)}%</p>
         </div>
-        <span className='feeCard-description'>쿠폰 적용으로 수수료를 낮춰보세요</span>
+        <span className='feeCard-description'>쿠폰 할인이 적용된 수수료예요</span>
       </div>
     </div>
   )

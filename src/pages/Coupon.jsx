@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react'
 import HeaderSimple from '../components/_common/HeaderSimple'
 import Fee from '../components/coupon/Fee'
 import CouponList from '../components/coupon/CouponList'
-import ToastSuccess from '../components/_common/ToastSuccess'
-import { applyCoupon, cancelCoupon, getAvailableCoupons } from '../js/apis/user/coupon'
+import { getAvailableCoupons } from '../js/apis/user/coupon'
 import { getUserFee } from '../js/apis/user/fee'
 import { findBestFeeCoupon } from '../js/funtions/minFeeRate'
 
@@ -11,9 +10,7 @@ import '../styles/coupon/Coupon.css'
 
 export default function Coupon() {
   const [selectedCoupon, setSelectedCoupon] = useState(null)
-  const [toastTrigger, setToastTrigger] = useState(0)
   const [baseFeeRate, setBaseFeeRate] = useState(1.95) // 기본값 1.95
-  const [isInitialLoad, setIsInitialLoad] = useState(true) // 초기 로드 여부
 
   useEffect(() => {
     const fetchFee = async () => {
@@ -27,41 +24,24 @@ export default function Coupon() {
     fetchFee()
   }, [])
 
-  // 초기 로드 시 가장 좋은 쿠폰 자동 선택
+  // 가장 좋은 쿠폰은 자동 적용되므로, 적용된 쿠폰만 표시용으로 조회
   useEffect(() => {
-    const autoSelectBestCoupon = async () => {
-      if (!isInitialLoad || selectedCoupon) {
-        return // 이미 선택된 쿠폰이 있으면 스킵
-      }
-
+    const fetchBestCoupon = async () => {
       try {
         const coupons = await getAvailableCoupons()
         const bestCoupon = findBestFeeCoupon(coupons)
-
         if (bestCoupon) {
-          // 쿠폰 검증 후 자동 선택
-          try {
-            const result = await applyCoupon(bestCoupon.couponCode, 500000)
-            if (result.isValid) {
-              setSelectedCoupon(bestCoupon)
-              // 초기 자동 선택이므로 토스트는 표시하지 않음
-            }
-          } catch (error) {
-            // 검증 실패 시 자동 선택하지 않음
-            console.debug('[Coupon] 최고 쿠폰 자동 선택 실패:', error)
-          }
+          setSelectedCoupon(bestCoupon)
         }
       } catch (error) {
         console.error('[Coupon] 쿠폰 목록 조회 실패:', error)
-      } finally {
-        setIsInitialLoad(false)
       }
     }
 
-    autoSelectBestCoupon()
-  }, [isInitialLoad, selectedCoupon])
+    fetchBestCoupon()
+  }, [])
 
-  // 수수료율 계산 (하나의 쿠폰만 적용, FEE_DISCOUNT 는 %p 합연산 차감)
+  // 수수료율 계산 (자동 적용된 쿠폰 기준, FEE_DISCOUNT 는 %p 합연산 차감)
   // 예: 1.95% 수수료 + FEE_DISCOUNT 0.5 → 1.95 - 0.5 = 1.45%
   const calculateFinalFeeRate = () => {
     if (!selectedCoupon) return baseFeeRate
@@ -74,35 +54,12 @@ export default function Coupon() {
 
   const finalFeeRate = calculateFinalFeeRate()
 
-  const handleCouponSelect = async (coupon) => {
-    if (!coupon) {
-      // 쿠폰 선택 해제
-      if (selectedCoupon) {
-        const result = await cancelCoupon(selectedCoupon.id)
-        if (result.success) {
-          setSelectedCoupon(null)
-        }
-      }
-    } else {
-      // 쿠폰 적용
-      const result = await applyCoupon(coupon.couponCode, 500000)
-      if (result.isValid) {
-        setSelectedCoupon(coupon)
-        setToastTrigger((prev) => prev + 1)
-      }
-    }
-  }
-
   return (
     <div className='coupon'>
-      <ToastSuccess trigger={toastTrigger} text={'쿠폰이 적용되었습니다'} />
       <HeaderSimple title='쿠폰' />
       <div className='coupon-content'>
         <Fee finalFeeRate={finalFeeRate} />
-        <CouponList
-          selectedCoupon={selectedCoupon}
-          onCouponSelect={handleCouponSelect}
-        />
+        <CouponList selectedCoupon={selectedCoupon} />
       </div>
     </div>
   )

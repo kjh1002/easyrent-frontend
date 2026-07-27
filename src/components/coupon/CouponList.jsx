@@ -42,7 +42,7 @@ const formatDiscountLabel = (coupon) => {
   return `${Number(d).toLocaleString()}원`
 }
 
-export default function CouponList({ selectedCoupon = null, onCouponSelect }) {
+export default function CouponList({ selectedCoupon = null }) {
   const [availableCoupons, setAvailableCoupons] = useState([])
   const [usedCoupons, setUsedCoupons] = useState([])
 
@@ -56,15 +56,6 @@ export default function CouponList({ selectedCoupon = null, onCouponSelect }) {
     fetchCoupons()
   }, [])
 
-  const handleCouponClick = (coupon) => {
-    // 이미 선택된 쿠폰을 다시 클릭하면 선택 해제, 아니면 새로 선택
-    if (selectedCoupon?.id === coupon.id) {
-      onCouponSelect?.(null)
-    } else {
-      onCouponSelect?.(coupon)
-    }
-  }
-
   return (
     <div className='coupon-couponList'>
       <div className='coupon-section'>
@@ -76,7 +67,6 @@ export default function CouponList({ selectedCoupon = null, onCouponSelect }) {
               <div
                 key={coupon.id}
                 className={`list-container ${isSelected ? 'selected' : ''}`}
-                onClick={() => handleCouponClick(coupon)}
               >
                 <img className='list-bg' src={isSelected ? couponBgOn : couponBg} alt='' />
                 <div className='list-card'>
