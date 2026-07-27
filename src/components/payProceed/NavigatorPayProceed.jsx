@@ -11,16 +11,24 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
   const [isProcessing, setIsProcessing] = useState(false);
   const animatedTotalAmount = useAnimatedNumber(totalAmount, 400);
 
-  const loadSDK = async () => {
-    const danalInstance = await loadDanalPaymentsSDK({
-      clientKey: import.meta.env.VITE_DANAL_CLIENT_KEY
-    });
-    setDanal(danalInstance);
-  };
+  // 선정산 결제는 별도 가맹점으로 처리되므로 결제창 SDK 도 전용 clientKey 로 초기화한다.
+  const isPreSettlement = !!paymentInfo?.preSettlement?.applicable;
 
+  // 선정산 여부가 바뀌면 해당 가맹점 clientKey 로 SDK 를 다시 로드한다. 로드 완료 전에는 danal 을 비워
+  // (결제 버튼 가드) 잘못된 가맹점으로 결제창이 열리지 않게 한다.
   useEffect(() => {
-    loadSDK();
-  }, []);
+    let cancelled = false;
+    setDanal(null);
+    const clientKey = isPreSettlement
+      ? import.meta.env.VITE_DANAL_CLIENT_KEY_PRESETTLEMENT || import.meta.env.VITE_DANAL_CLIENT_KEY
+      : import.meta.env.VITE_DANAL_CLIENT_KEY;
+    loadDanalPaymentsSDK({ clientKey }).then((danalInstance) => {
+      if (!cancelled) setDanal(danalInstance);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isPreSettlement]);
 
   const handleIntegratedPayment = async () => {
     if (!danal) {
