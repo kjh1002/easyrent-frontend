@@ -43,7 +43,7 @@ export default function SetSecond({ data, onValidChange, onDataChange }) {
           <p className='text-title'>월세 납부일 주소지를 입력하세요</p>
           <p className='text-description'>월세 납부일과 월세 납부 주소를 입력해주세요</p>
         </div>
-        <SetDate data={dateSelection} onSelectionChange={setDateSelection} />
+        <SetDate data={dateSelection} onSelectionChange={setDateSelection} onInfoClick={() => setShowPayGuide(true)} />
         <SetAddress data={addressSelection} onSelectionChange={setAddressSelection} />
       </div>
       {showPayGuide && <ModalPayGuide onClose={() => setShowPayGuide(false)} />}
