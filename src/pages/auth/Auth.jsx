@@ -24,6 +24,7 @@ export default function Auth() {
             <p className='slogan-highlight'>월세, 카드</p>
             <p className='slogan-normal'>로 내는 가장 쉬운 방법</p>
           </div>
+          <p className='title-sub'>By. 신영에스엘피</p>
         </div>
 
         <div className='auth-buttons'>
