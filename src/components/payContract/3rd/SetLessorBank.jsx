@@ -24,7 +24,7 @@ export default function SetLessorBank({ data, onDataChange }) {
   return (
     <div className='setThird-setLessorBank'>
       <div className='setLessorBank-select'>
-        <p className='select-text'>집주인 은행</p>
+        <p className='select-text'>임대인 은행</p>
         <button className={`select-button${selectedBank ? ' select' : ''}`} onClick={() => setShowModal(true)}>
           {selectedBank ? (
             <img className='button-image' src={BANKS_BY_ID[selectedBank].banner} alt={selectedBank} />
@@ -36,7 +36,7 @@ export default function SetLessorBank({ data, onDataChange }) {
       {selectedBank && (
         <div className='setLessorBank-input'>
           <div className='input-title'>
-            <p className='title-text'>집주인 계좌 번호</p>
+            <p className='title-text'>임대인 계좌 번호</p>
           </div>
           <div className={`input-container${accountNumber ? ' has-value' : ''}`}>
             <input

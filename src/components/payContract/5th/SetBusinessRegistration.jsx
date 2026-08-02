@@ -9,7 +9,7 @@ export default function SetBusinessRegistration({ isActive, files = [], onOpenMo
       <div className='setFile-content'>
         <div className='setFile-text'>
           <p className='text-title'>사업자 등록증 등록</p>
-          <p className='text-desciption'>집주인이 법인일 경우, 사업자 등록증이 필요해요</p>
+          <p className='text-desciption'>임대인이 법인일 경우, 사업자 등록증이 필요해요</p>
         </div>
         <div
           className={`setFile-button ${isActive ? 'active' : ''}`}

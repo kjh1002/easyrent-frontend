@@ -31,13 +31,13 @@ export default function SetLessorName({ data, onDataChange }) {
     <div className='setThird-setLessorName'>
       <div className='setLessorName-input'>
         <div className='input-title'>
-          <p className='title-text'>집주인 정보</p>
+          <p className='title-text'>임대인 정보</p>
         </div>
         <div className={`input-container ${lessorName ? 'has-value' : ''}`}>
           <input
             type='text'
             className='input-field'
-            placeholder='집주인 이름 입력'
+            placeholder='임대인 이름 입력'
             value={lessorName}
             onChange={lessorNameInput.onChange}
             onCompositionStart={lessorNameInput.onCompositionStart}
@@ -50,11 +50,11 @@ export default function SetLessorName({ data, onDataChange }) {
       </div>
       <div className='setLessorName-selectGroup'>
         <div className='selectGroup-select' onClick={handleCorporationToggle} style={{ cursor: 'pointer' }}>
-          <p className={`select-text ${isCorporation ? 'active' : ''}`}>집주인 유형이 법인이에요</p>
+          <p className={`select-text ${isCorporation ? 'active' : ''}`}>임대인 유형이 법인이에요</p>
           <img className='select-icon' src={isCorporation ? iconCheckCircleBlue : iconCheckCircle} alt="" />
         </div>
         <div className='selectGroup-select' onClick={handleDifferentDepositorToggle} style={{ cursor: 'pointer' }}>
-          <p className={`select-text ${isDifferentDepositor ? 'active' : ''}`}>집주인과 예금주 이름이 달라요</p>
+          <p className={`select-text ${isDifferentDepositor ? 'active' : ''}`}>임대인과 예금주 이름이 달라요</p>
           <img className='select-icon' src={isDifferentDepositor ? iconCheckCircleBlue : iconCheckCircle} alt="" />
         </div>
       </div>

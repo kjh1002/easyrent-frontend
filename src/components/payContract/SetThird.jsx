@@ -41,8 +41,8 @@ export default function SetThird({ data, onValidChange, onCorporationChange, onD
   return (
     <div className='payContract-setThird'>
       <div className='setThird-text'>
-        <p className='text-title'>집주인 정보를 입력하세요</p>
-        <p className='text-description'>집주인의 이름과 계좌번호를 입력해주세요</p>
+        <p className='text-title'>임대인 정보를 입력하세요</p>
+        <p className='text-description'>임대인의 이름과 계좌번호를 입력해주세요</p>
       </div>
       <div className='setThird-content'>
         <SetLessorName data={nameData} onDataChange={setNameData} />
