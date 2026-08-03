@@ -28,25 +28,25 @@
     .top-edit {
       width: 25%;
       height: 11.7vw;
-      color: var(--color-gray-600);
+      color: var(--color-gray-800);
       background-color: var(--color-white);
-      border: 0.3vw solid var(--color-gray-250);
+      border: 0.3vw solid var(--color-gray-600);
     }
 
     .top-edit:active {
-      border-color: var(--color-gray-600);
+      border-color: var(--color-gray-800);
     }
 
     .top-prev {
       width: 75%;
       height: 11.7vw;
-      color: var(--color-gray-600);
+      color: var(--color-gray-800);
       background-color: var(--color-white);
-      border: 0.3vw solid var(--color-gray-250);
+      border: 0.3vw solid var(--color-gray-600);
     }
 
     .top-prev:active {
-      background-color: var(--color-gray-600);
+      border-color: var(--color-gray-800);
     }
   }
 
