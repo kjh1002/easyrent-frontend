@@ -6,6 +6,7 @@ import iconQGreen from '@img/pay/iconQGreen.svg'
 
 import { getPaymentProceed } from '../../js/apis/contracts/contracts'
 import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
+import { formatFeePercent } from '../../js/funtions/format/currency'
 import '../../styles/payProceed/ContentPayProceed.css'
 
 export default function ContentPayProceed({ onShowToast, onTotalAmountChange, onUsedPointsChange, paymentInfo, onPaymentInfoChange, onOpenCouponModal, onRefreshReady, onLoadError, onPendingContract }) {
@@ -299,13 +300,13 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
             )}
             <hr className='info-divider' />
             <div className='info-content'>
-              <p className='info-name'>수수료({amount.feeRate}%)</p>
+              <p className='info-name'>수수료({formatFeePercent(amount.feeRate)}%)</p>
               <p className='info-value'>{formatNumber(fee)}원</p>
             </div>
             {isPreSettlement && (
               <div className='info-content green' ref={feeRowRef}>
                 <div className='content-title'>
-                  <p className='info-name'>선정산 수수료(+1.0%)</p>
+                  <p className='info-name'>선정산 수수료(+{formatFeePercent(preSettlement.feeRate)}%)</p>
                   <img
                     className='info-icon'
                     src={iconQGreen}
