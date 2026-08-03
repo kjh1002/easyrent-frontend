@@ -27,6 +27,14 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
   // mount 당 1회 실행 보장. files prop 이 매 렌더마다 새 배열 ref 로 전달돼
   // useEffect 가 재실행되어 createContract 가 중복 호출되는 것을 방지.
   const hasStartedRef = useRef(false)
+  // 진짜 unmount 에서만 false. files 참조 변경으로 effect 가 재실행돼도 분석 결과 수신은 유지돼야
+  // 하므로, 클로저 변수 대신 컴포넌트 생명주기에 묶인 ref 로 stale 콜백을 판별한다.
+  const isMountedRef = useRef(true)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => { isMountedRef.current = false }
+  }, [])
 
   const isComplete = totalFiles > 0 && completedResults.length === totalFiles
   const hasFailed = completedResults.some(r => r.status === 'fail')
@@ -41,7 +49,6 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
 
     setTotalFiles(files.length)
     setCompletedResults([])
-    let isMounted = true
 
     const run = async () => {
       let analyzeContractId = isEditMode ? contractId : null
@@ -55,13 +62,13 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
           const created = reusableContractId
             ? await uploadFilesAndReuseContract(reusableContractId)
             : await uploadFilesAndCreateNewContract()
-          if (!isMounted) return
+          if (!isMountedRef.current) return
           analyzeContractId = created.contractId
           pendingContractIdRef.current = created.contractId
           setPendingContractId(created.contractId)
           if (!reusableContractId) onContractCreated?.(created.contractId)
         } catch (err) {
-          if (!isMounted) return
+          if (!isMountedRef.current) return
           if (import.meta.env.DEV) console.error('계약 사전 생성 실패:', err)
           alert('계약 등록 중 오류가 발생했습니다. 다시 시도해주세요.')
           return
@@ -75,9 +82,9 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
         //   (분석 후에 PATCH 하면 방금 나온 AI 검수결과(AUTO_PASSED)가 PENDING 으로 덮여 유실됨)
         try {
           await uploadFilesAndPatchContract()
-          if (!isMounted) return
+          if (!isMountedRef.current) return
         } catch (err) {
-          if (!isMounted) return
+          if (!isMountedRef.current) return
           if (import.meta.env.DEV) console.error('계약 수정 실패:', err)
           alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
           return
@@ -90,7 +97,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
           contractId: analyzeContractId,
         })
           .then((result) => {
-            if (!isMounted) return
+            if (!isMountedRef.current) return
             setCompletedResults((prev) => [
               ...prev,
               {
@@ -102,7 +109,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
             ])
           })
           .catch(() => {
-            if (!isMounted) return
+            if (!isMountedRef.current) return
             setCompletedResults((prev) => [
               ...prev,
               {
@@ -118,10 +125,8 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
 
     run()
 
-    return () => {
-      isMounted = false
-      // 신규 모드는 contract 가 이미 영속화돼 있어 이탈해도 안전. 분석은 백그라운드에서 계속.
-    }
+    // 신규 모드는 contract 가 이미 영속화돼 있어 이탈해도 안전. 분석은 백그라운드에서 계속.
+    // unmount 판별은 isMountedRef 가 담당하므로 여기서는 cleanup 이 필요 없다.
   }, [files])
 
   const firstFailReason = completedResults.find(r => r.status === 'fail')?.failReason
