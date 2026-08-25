@@ -39,11 +39,72 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy dist → LB html_slp
+      # 원자적 배포: 새 릴리스를 별도 디렉터리로 올린 뒤 current 심볼릭 링크만 바꾼다.
+      # 예전에는 서빙 디렉터리에 직접 rsync --delete 를 걸어서, 업로드 중에는 새 index.html 과
+      # 이전 asset 이 섞이고 실패하면 디렉터리가 불완전하게 남았다.
+      # 링크 교체(ln -sfn + mv -T)는 원자적이라 중간 상태가 노출되지 않고, 실패 시 이전 릴리스가 그대로 서빙된다.
+      - name: Deploy (원자적 릴리스 교체)
+        env:
+          SSH_OPTS: -i ~/.ssh/lb.key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts
+          TARGET: ${{ vars.DEPLOY_LB_USER }}@${{ vars.DEPLOY_LB_HOST }}
+          BASE: ${{ vars.DEPLOY_LB_PATH }}
         run: |
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/lb.key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            dist/ ${{ vars.DEPLOY_LB_USER }}@${{ vars.DEPLOY_LB_HOST }}:${{ vars.DEPLOY_LB_PATH }}/
+          set -e
+          REL="r$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          # 원격 셸은 따옴표 안의 ~ 를 확장하지 않는다. 홈 기준 상대경로로 바꿔 쓴다.
+          DIR="${BASE#~/}"; DIR="${DIR#\~/}"
+
+          # 1) 새 릴리스 디렉터리로 업로드(서빙 중인 current 는 건드리지 않는다)
+          ssh $SSH_OPTS "$TARGET" "mkdir -p '$DIR/releases/$REL'"
+          rsync -az -e "ssh $SSH_OPTS" dist/ "$TARGET:$DIR/releases/$REL/"
+
+          # 2) 업로드 검증 — index.html 이 없으면 교체하지 않는다
+          ssh $SSH_OPTS "$TARGET" "test -s '$DIR/releases/$REL/index.html'" || {
+            echo "업로드된 릴리스에 index.html 이 없습니다. current 를 교체하지 않고 중단합니다." >&2
+            ssh $SSH_OPTS "$TARGET" "rm -rf '$DIR/releases/$REL'"
+            exit 1
+          }
+
+          # 3) 원자적 교체 + 이전 릴리스 기록(롤백용)
+          ssh $SSH_OPTS "$TARGET" "
+            cd '$DIR'
+            prev=\$(readlink current || true)
+            ln -sfn 'releases/$REL' current.new && mv -T current.new current
+            echo \"\$prev\" > .previous-release
+            # 최근 5개만 남기고 정리
+            ls -1dt releases/*/ 2>/dev/null | tail -n +6 | xargs -r rm -rf
+          "
+          echo "배포 완료: $REL"
+
+      # 교체 후 실제 서빙이 정상인지 확인하고, 실패하면 이전 릴리스로 되돌린다.
+      - name: Verify & rollback on failure
+        env:
+          SSH_OPTS: -i ~/.ssh/lb.key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts
+          TARGET: ${{ vars.DEPLOY_LB_USER }}@${{ vars.DEPLOY_LB_HOST }}
+          BASE: ${{ vars.DEPLOY_LB_PATH }}
+          HEALTH_HOST: easyrent.example.com
+        run: |
+          DIR="${BASE#~/}"; DIR="${DIR#\~/}"
+          # 검증은 LB 안에서 한다. 외부에서 오는 요청은 접근 제한에 걸려(403) 배포 성패와
+          # 무관한 실패가 나기 때문이다. 여기서 보려는 건 "nginx 가 새 릴리스를 서빙하는가" 다.
+          code=$(ssh $SSH_OPTS "$TARGET" \
+            "curl -s -o /dev/null -w '%{http_code}' -m 10 -k -H 'Host: $HEALTH_HOST' https://127.0.0.1/" || echo 000)
+          if [ "$code" = "200" ]; then
+            echo "검증 성공: $HEALTH_HOST → $code"
+            exit 0
+          fi
+          echo "검증 실패($code). 이전 릴리스로 롤백합니다." >&2
+          ssh $SSH_OPTS "$TARGET" "
+            cd '$DIR'
+            prev=\$(cat .previous-release 2>/dev/null || true)
+            if [ -n \"\$prev\" ] && [ -d \"\$prev\" ]; then
+              ln -sfn \"\$prev\" current.new && mv -T current.new current
+              echo \"롤백 완료: \$prev\"
+            else
+              echo '이전 릴리스를 찾지 못해 롤백하지 못했습니다.' >&2
+            fi
+          "
+          exit 1
 
       - name: Cleanup
         if: always()
