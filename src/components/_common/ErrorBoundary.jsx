@@ -6,8 +6,7 @@ import { Component } from 'react'
  * 이게 없으면 렌더 중 예외가 하나만 나도 React 가 트리 전체를 언마운트해 "흰 화면"이 된다.
  * (특히 월세 등록/재등록 플로우처럼 단계가 많은 화면에서 중간에 흰 화면으로 보이던 증상의 방어막.)
  *
- * 폴백에서 에러 메시지와 컴포넌트 스택을 접이식으로 노출한다 — 프로덕션은 minify 되어 있어도
- * 어느 화면/컴포넌트에서 터졌는지 재현자가 바로 캡처해 전달할 수 있게 하기 위함이다.
+ * 오류 상세는 개발 환경에서만 표시한다.
  */
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -62,7 +61,7 @@ export default class ErrorBoundary extends Component {
           style={{
             marginTop: 4,
             padding: '12px 28px',
-            background: '#335FFF',
+            background: 'var(--color-primary)',
             color: '#fff',
             border: 'none',
             borderRadius: 10,
@@ -73,7 +72,7 @@ export default class ErrorBoundary extends Component {
           홈으로 돌아가기
         </button>
 
-        <details style={{ marginTop: 12, maxWidth: 520, width: '100%', textAlign: 'left' }}>
+        {import.meta.env.DEV && <details style={{ marginTop: 12, maxWidth: 520, width: '100%', textAlign: 'left' }}>
           <summary style={{ fontSize: 12, color: '#aaa', cursor: 'pointer' }}>
             오류 상세 (개발용)
           </summary>
@@ -93,7 +92,7 @@ export default class ErrorBoundary extends Component {
             {String(error?.stack || error?.message || error)}
             {info?.componentStack ? `\n\n--- component stack ---${info.componentStack}` : ''}
           </pre>
-        </details>
+        </details>}
       </div>
     )
   }

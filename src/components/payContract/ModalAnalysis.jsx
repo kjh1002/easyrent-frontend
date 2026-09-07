@@ -19,6 +19,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
 
   const [completedResults, setCompletedResults] = useState([])
   const [totalFiles, setTotalFiles] = useState(0)
+  const [setupError, setSetupError] = useState(null)
   const [isCreatingContract, setIsCreatingContract] = useState(false)
   const [createdContractId, setCreatedContractId] = useState(null)
   // 신규 모드에서 mount 직후 생성된 PENDING 계약 ID
@@ -70,7 +71,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
         } catch (err) {
           if (!isMountedRef.current) return
           if (import.meta.env.DEV) console.error('계약 사전 생성 실패:', err)
-          alert('계약 등록 중 오류가 발생했습니다. 다시 시도해주세요.')
+          setSetupError('계약 등록 중 오류가 발생했어요. 다시 시도해주세요.')
           return
         }
       }
@@ -86,7 +87,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
         } catch (err) {
           if (!isMountedRef.current) return
           if (import.meta.env.DEV) console.error('계약 수정 실패:', err)
-          alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
+          setSetupError('계약 수정 중 오류가 발생했어요. 다시 시도해주세요.')
           return
         }
       }
@@ -136,11 +137,12 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
     const uploadedFileUrls = []
     for (const fileData of files) {
       const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
-      await fetch(uploadUrl, {
+      const response = await fetch(uploadUrl, {
         method: 'PUT',
         body: fileData.file,
         headers: { 'Content-Type': fileData.file.type },
       })
+      if (!response.ok) throw new Error('파일 업로드에 실패했습니다.')
       uploadedFileUrls.push(fileUrl)
     }
 
@@ -185,11 +187,12 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       const uploadedFileUrls = []
       for (const fileData of files) {
         const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
-        await fetch(uploadUrl, {
+        const response = await fetch(uploadUrl, {
           method: 'PUT',
           body: fileData.file,
           headers: { 'Content-Type': fileData.file.type },
         })
+        if (!response.ok) throw new Error('파일 업로드에 실패했습니다.')
         uploadedFileUrls.push(fileUrl)
       }
 
@@ -249,11 +252,12 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
       const uploadedFileUrls = []
       for (const fileData of files) {
         const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
-        await fetch(uploadUrl, {
+        const response = await fetch(uploadUrl, {
           method: 'PUT',
           body: fileData.file,
           headers: { 'Content-Type': fileData.file.type },
         })
+        if (!response.ok) throw new Error('파일 업로드에 실패했습니다.')
         uploadedFileUrls.push(fileUrl)
       }
 
@@ -358,21 +362,23 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
         <div className='modalAnalysis-title'>
           <img
             className='title-icon'
-            src={hasFailed ? iconAnalysisFail : iconAnalysis}
+            src={hasFailed || setupError ? iconAnalysisFail : iconAnalysis}
             alt=""
           />
           <p className='title-name'>
-            {hasFailed
+            {setupError ? '계약 등록을 완료하지 못했어요' : hasFailed
               ? '문서 검증에 실패했어요'
               : 'AI가 첨부 파일을 분석 중이에요'}
           </p>
           <p className='title-desciption'>
-            {hasFailed ? firstFailReason : '잠시만 기다려 주세요'}
+            {setupError || (hasFailed ? firstFailReason : '잠시만 기다려 주세요')}
           </p>
         </div>
         <div className='modalAnalysis-content'>
           {files.map((file, index) => {
-            const result = completedResults.find(r => r.fileType === file.type)
+            const result = setupError
+              ? { status: 'fail' }
+              : completedResults.find(r => r.fileType === file.type)
             return (
               <div
                 key={index}
@@ -392,9 +398,9 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
             )
           })}
         </div>
-        {isComplete && hasFailed && (
+        {(setupError || (isComplete && hasFailed)) && (
           <div className='modalAnalysis-button'>
-            <button
+            {!setupError && <button
               className='button-top'
               onClick={handleManualRequest}
               disabled={isCreatingContract}
@@ -403,7 +409,7 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
               <div className='button-desciption'>
                 {isCreatingContract ? '등록 중...' : '최대 1일 소요'}
               </div>
-            </button>
+            </button>}
             <button className='button-bottom' onClick={handleRetry} disabled={isCreatingContract}>
               다시 시도
             </button>

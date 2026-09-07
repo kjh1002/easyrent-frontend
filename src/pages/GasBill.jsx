@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import HeaderSimpleGasBill from '../components/gasBill/HeaderSimpleGasBill'
 import BannerGasBill from '../components/gasBill/BannerGasBill'
 import GraphGasBill from '../components/gasBill/GraphGasBill'
@@ -32,6 +31,7 @@ const STEP = {
 // '2026-04' 형식으로 (오늘 - N개월) 변환
 const monthKey = (offset) => {
   const d = new Date()
+  d.setDate(1)
   d.setMonth(d.getMonth() - offset)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
@@ -39,7 +39,6 @@ const monthKey = (offset) => {
 const parseAmount = (v) => parseInt(String(v || '').replace(/,/g, ''), 10) || 0
 
 export default function GasBill() {
-  const navigate = useNavigate()
   const [step, setStep] = useState(null) // null = 초기 분기 판정 중
   const [latest, setLatest] = useState(null)
   const [records, setRecords] = useState([])
@@ -114,7 +113,8 @@ export default function GasBill() {
 
   // 저장 성공 → 리포트 데이터 다시 불러오고 REPORT 스텝으로 (페이지 이동 없음)
   const handleSubmitSuccess = async () => {
-    await loadReport()
+    const hasRecord = await loadReport()
+    if (!hasRecord) throw new Error('예측 결과를 불러오지 못했습니다.')
     setStep(STEP.REPORT)
   }
 

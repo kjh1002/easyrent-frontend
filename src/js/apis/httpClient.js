@@ -18,7 +18,7 @@ const isLocalhost =
   typeof window !== 'undefined' &&
   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
 const AUTH_MODE =
-  isLocalhost && import.meta.env.VITE_AUTH_MODE === 'header' ? 'header' : 'cookie';
+  import.meta.env.DEV && isLocalhost && import.meta.env.VITE_AUTH_MODE === 'header' ? 'header' : 'cookie';
 
 // 공통 axios 인스턴스
 export const apiClient = axios.create({
@@ -29,7 +29,9 @@ export const apiClient = axios.create({
 // header 모드에서 사용할 액세스 토큰 (메모리 보관)
 // .env의 VITE_ACCESS_TOKEN은 오직 로컬 header 모드에서만 로드한다.
 // 호스팅 환경(cookie 모드)에서는 빌드에 값이 섞여 있어도 절대 사용하지 않는다.
-let accessToken = AUTH_MODE === 'header' ? import.meta.env.VITE_ACCESS_TOKEN || null : null;
+let accessToken = import.meta.env.DEV && AUTH_MODE === 'header'
+  ? import.meta.env.VITE_ACCESS_TOKEN || null
+  : null;
 
 export const setAccessToken = (token) => {
   accessToken = token || null;
@@ -130,6 +132,10 @@ apiClient.interceptors.response.use(
         }
         const refreshResponse = await refreshPromise;
         const newAccessToken = refreshResponse.data?.accessToken;
+        const newRefreshToken = refreshResponse.data?.refreshToken;
+        if (newRefreshToken) {
+          setRefreshToken(newRefreshToken);
+        }
         if (newAccessToken) {
           setAccessToken(newAccessToken);
         }
@@ -145,4 +151,3 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-

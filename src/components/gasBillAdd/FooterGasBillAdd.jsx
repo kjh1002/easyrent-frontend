@@ -16,9 +16,10 @@ export default function FooterGasBillAdd({ isValid, onSubmit, onLoadingComplete 
       await onSubmit?.()
       setIsLoading(false)
       setIsNavigating(true)
-      onLoadingComplete?.()
+      await onLoadingComplete?.()
     } catch (e) {
       setIsLoading(false)
+      setIsNavigating(false)
       setFailTrigger((prev) => prev + 1)
     }
   }
