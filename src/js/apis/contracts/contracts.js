@@ -283,6 +283,7 @@ export const getContractDetail = async (contractId) => {
     id: data.id,
     isUnderReview: data.status === 'DRAFT' || data.status === 'REVIEW_PENDING',
     status: data.status,
+    rejectReason: data.rejectReason ?? null,
     tenant: {
       name: data.tenantName ?? '',
       displayName: data.tenantName ?? '',

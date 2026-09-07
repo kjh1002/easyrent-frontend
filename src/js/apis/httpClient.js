@@ -8,8 +8,17 @@ const API_BASE_URL =
 
 // 인증 모드: 'cookie' | 'header'
 // - cookie : HttpOnly 쿠키 기반 (prod, 실제 소셜 로그인 플로우)
-// - header : Authorization 헤더 기반 (dev, 토큰을 JS에서 들고 다니는 모드)
-const AUTH_MODE = import.meta.env.VITE_AUTH_MODE || 'cookie';
+// - header : Authorization 헤더 기반 (로컬 개발 전용, 토큰을 JS에서 들고 다니는 모드)
+//
+// ⚠️ header 모드는 반드시 로컬(localhost) 개발에서만 허용한다.
+// 빌드에 VITE_ACCESS_TOKEN 이 실려 배포되면, 그 토큰 계정으로 '로그인 없이' 자동 인증돼
+// 남의 계정으로 접속된 것처럼 보이는 사고가 난다(과거 관측된 증상의 원인 경로).
+// 따라서 호스팅 환경에서는 env 값과 무관하게 항상 cookie 모드로 강제한다.
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+const AUTH_MODE =
+  isLocalhost && import.meta.env.VITE_AUTH_MODE === 'header' ? 'header' : 'cookie';
 
 // 공통 axios 인스턴스
 export const apiClient = axios.create({
@@ -18,8 +27,9 @@ export const apiClient = axios.create({
 });
 
 // header 모드에서 사용할 액세스 토큰 (메모리 보관)
-// .env의 VITE_ACCESS_TOKEN이 있으면 로드 시 자동 적용 (로컬 개발용)
-let accessToken = import.meta.env.VITE_ACCESS_TOKEN || null;
+// .env의 VITE_ACCESS_TOKEN은 오직 로컬 header 모드에서만 로드한다.
+// 호스팅 환경(cookie 모드)에서는 빌드에 값이 섞여 있어도 절대 사용하지 않는다.
+let accessToken = AUTH_MODE === 'header' ? import.meta.env.VITE_ACCESS_TOKEN || null : null;
 
 export const setAccessToken = (token) => {
   accessToken = token || null;

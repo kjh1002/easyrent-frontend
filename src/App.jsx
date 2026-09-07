@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import PageTransition from './components/_common/PageTransition'
 import PrivateRoute from './components/_common/PrivateRoute'
+import ErrorBoundary from './components/_common/ErrorBoundary'
 import { onForegroundMessage } from './js/firebase'
 
 // 첫 진입 화면(로그인/홈)은 즉시 로드 — 나머지는 라우트 단위로 코드 분할
@@ -136,9 +137,11 @@ function App() {
 
   return (
     <div className='app'>
-      <BrowserRouter>
-        <AnimatedRoutes />
-      </BrowserRouter>
+      <ErrorBoundary>
+        <BrowserRouter>
+          <AnimatedRoutes />
+        </BrowserRouter>
+      </ErrorBoundary>
     </div>
   )
 }

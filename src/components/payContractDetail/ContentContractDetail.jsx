@@ -32,14 +32,41 @@ export default function ContentContractDetail({ onReviewStatusChange, onContract
   const { tenant, landlord, address, payment, rent } = contractData
   // 이름 = 로그인한 사용자 이름, 통장 표시 이름 = 계약에 저장된 tenantName
   const tenantDisplayName = tenant.displayName ?? ''
+  // 반려 사유는 백엔드가 검수 반려 건에서만 내려준다. 있으면 반려 상태로 본다.
+  const rejectReason = contractData.rejectReason ?? null
+  const isRejected = !!rejectReason
 
   return (
     <div className='contractDetail-content'>
       <div className='content-title'>
-        <img className='title-icon' src={iconSuccess} alt="" />
-        <p className='title-name'>월세 정보 등록을 완료했어요</p>
-        <p className='title-desciption'>등록하신 내용을 확인해주세요</p>
+        {isRejected ? (
+          <>
+            <p className='title-name'>계약서가 반려되었어요</p>
+            <p className='title-desciption'>아래 반려 사유를 확인해주세요</p>
+          </>
+        ) : (
+          <>
+            <img className='title-icon' src={iconSuccess} alt="" />
+            <p className='title-name'>월세 정보 등록을 완료했어요</p>
+            <p className='title-desciption'>등록하신 내용을 확인해주세요</p>
+          </>
+        )}
       </div>
+
+      {isRejected && (
+        <div
+          style={{
+            margin: '0 0 16px',
+            padding: '14px 16px',
+            background: '#FEF2F2',
+            border: '1px solid #FEE2E2',
+            borderRadius: 12,
+          }}
+        >
+          <p style={{ fontSize: 13, color: '#DC2626', fontWeight: 600, marginBottom: 4 }}>반려 사유</p>
+          <p style={{ fontSize: 13, color: '#B91C1C', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{rejectReason}</p>
+        </div>
+      )}
 
       <div className='content-container'>
         <div className='container-info'>

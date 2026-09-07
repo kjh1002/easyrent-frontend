@@ -37,14 +37,6 @@ export const findAccount = async (data) => {
 };
 
 /**
- * [개발용] 테스트 토큰 발급
- */
-export const getDevToken = async () => {
-    const response = await apiClient.get('/api/v1/auth/dev-token');
-    return response.data;
-};
-
-/**
  * 회원탈퇴 검증 (진행 중인 계약/결제/환불 확인)
  * @returns {Promise<{canWithdraw: boolean, blockReasons: string[], warnings: string[]}>}
  */
