@@ -10,7 +10,7 @@
  */
 
 import { initializeApp } from 'firebase/app';
-import { getMessaging, getToken, onMessage } from 'firebase/messaging';
+import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messaging';
 
 // Firebase 프로젝트 설정 (환경변수로 옮기려면 .env에 VITE_ 접두사로 넣고 import.meta.env.VITE_* 사용)
 const firebaseConfig = {
@@ -32,14 +32,23 @@ const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY || '';
 // Firebase 앱 초기화 (한 번만)
 const app = initializeApp(firebaseConfig);
 
-/** Messaging 인스턴스 (브라우저 환경에서만 생성, SSR 대비) */
+/** Messaging 인스턴스 (웹 브라우저 환경에서만 생성, SSR 대비) */
 let messaging = null;
-function getMessagingInstance() {
+let messagingPromise = null;
+async function getMessagingInstance() {
   if (typeof window === 'undefined') return null;
-  if (!messaging) {
-    messaging = getMessaging(app);
+  // RN WebView에서는 웹 푸시를 초기화하지 않는다.
+  if (typeof window.ReactNativeWebView?.postMessage === 'function') return null;
+  if (messaging) return messaging;
+  if (!messagingPromise) {
+    messagingPromise = (async () => {
+      // WKWebView has no Service Worker/Push APIs. Check before constructing FCM.
+      if (!(await isSupported())) return null;
+      messaging = getMessaging(app);
+      return messaging;
+    })().catch(() => null).finally(() => { messagingPromise = null; });
   }
-  return messaging;
+  return messagingPromise;
 }
 
 /**
@@ -47,7 +56,7 @@ function getMessagingInstance() {
  * @returns {Promise<string|null>} 토큰 문자열. 권한 거부/에러 시 null
  */
 export async function getFCMToken() {
-  const msg = getMessagingInstance();
+  const msg = await getMessagingInstance();
   if (!msg) return null;
   if (!VAPID_KEY) {
     console.warn('[FCM] VITE_FIREBASE_VAPID_KEY가 없습니다. .env에 VAPID 키를 설정하세요.');
@@ -74,10 +83,12 @@ export async function getFCMToken() {
  * @returns {() => void} 구독 해제 함수 (호출 시 리스너 제거)
  */
 export function onForegroundMessage(callback) {
-  const msg = getMessagingInstance();
-  if (!msg) return () => {};
-  const unsubscribe = onMessage(msg, callback);
-  return unsubscribe;
+  let disposed = false;
+  let unsubscribe = () => {};
+  void getMessagingInstance().then((msg) => {
+    if (msg && !disposed) unsubscribe = onMessage(msg, callback);
+  }).catch(() => {}); // Optional push must never prevent the customer UI from loading.
+  return () => { disposed = true; unsubscribe(); };
 }
 
 export { app };
