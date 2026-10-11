@@ -2,6 +2,7 @@
 import { apiClient } from '../httpClient'
 import { getContractFileUrl } from '../contract'
 import { resolveBankId } from '../../../components/payContract/3rd/banks'
+import { calcPaymentFee } from '../../funtions/paymentFee'
 
 const mapAliasToCategory = (alias) => {
   const map = { home: 'house', store: 'store', etc: 'etc' }
@@ -23,7 +24,7 @@ export const getContracts = async () => {
       params: { page: 0, size: 20 },
     })
     return {
-      feeRate: data.feeRate ?? 1.95,
+      feeRate: data.feeRate ?? 2.9,
       addresses: (data.contracts ?? []).map((c) => ({
         id: c.id,
         paymentId: c.paymentId ?? null,
@@ -42,7 +43,7 @@ export const getContracts = async () => {
     }
   } catch (err) {
     console.error('getContracts 실패:', err)
-    return { feeRate: 1.95, addresses: [] }
+    return { feeRate: 2.9, addresses: [] }
   }
 }
 
@@ -245,11 +246,11 @@ export const getPaymentProceed = async (contractId) => {
     amount: {
       rent: data.rentAmount ?? 0,
       managementFee: data.managementFee ?? 0,
-      baseFeeRate: 1.95,
+      baseFeeRate: 2.9,
       discountRate: data.discountRate != null ? Number(data.discountRate) : 0,
       feeRate: data.discountRate != null
-        ? Math.max(0, 1.95 * (1 - Number(data.discountRate) / 100))
-        : 1.95,
+        ? Math.max(0, 2.9 * (1 - Number(data.discountRate) / 100))
+        : 2.9,
     },
     benefits: {
       availablePoints,
@@ -340,17 +341,16 @@ export const getContractDetail = async (contractId) => {
  * 결제 성공 정보 조회
  * @throws API 에러 시 throw (더미 fallback 없음)
  */
-export const getPaymentSuccess = async (contractId) => {
+export const getPaymentSuccess = async (contractId, knownAmount = null) => {
   if (!contractId) throw new Error('contractId is required')
 
   const data = await getPaymentProceed(contractId)
   const recipient = data?.recipient ?? {}
   const schedule = data?.schedule ?? {}
   const amount = data?.amount ?? {}
-  const subtotal = (amount.rent ?? 0) + (amount.managementFee ?? 0)
-  const fee = Math.floor(subtotal * (amount.feeRate ?? 0) / 100)
-  const preSettlementFee = data?.preSettlement?.applicable ? (data.preSettlement.fee ?? 0) : 0
-  const totalAmount = subtotal + fee + preSettlementFee
+  // 실제 결제액은 결제 준비 때 저장한 draft(쿠폰·포인트 반영). 없으면 계약 기준 예상액(부가세 포함).
+  const { subtotal, feeTotal } = calcPaymentFee({ ...amount, preSettlement: data?.preSettlement })
+  const totalAmount = knownAmount ?? subtotal + feeTotal
 
   const now = new Date()
   const paymentCompletedDate = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`
@@ -371,16 +371,15 @@ export const getPaymentSuccess = async (contractId) => {
  * 결제 실패 정보 조회
  * @throws API 에러 시 throw (더미 fallback 없음)
  */
-export const getPaymentFail = async (contractId) => {
+export const getPaymentFail = async (contractId, knownAmount = null) => {
   if (!contractId) throw new Error('contractId is required')
 
   const data = await getPaymentProceed(contractId)
   const recipient = data?.recipient ?? {}
   const amount = data?.amount ?? {}
-  const subtotal = (amount.rent ?? 0) + (amount.managementFee ?? 0)
-  const fee = Math.floor(subtotal * (amount.feeRate ?? 0) / 100)
-  const preSettlementFee = data?.preSettlement?.applicable ? (data.preSettlement.fee ?? 0) : 0
-  const totalAmount = subtotal + fee + preSettlementFee
+  // 실제 결제액은 결제 준비 때 저장한 draft(쿠폰·포인트 반영). 없으면 계약 기준 예상액(부가세 포함).
+  const { subtotal, feeTotal } = calcPaymentFee({ ...amount, preSettlement: data?.preSettlement })
+  const totalAmount = knownAmount ?? subtotal + feeTotal
 
   return {
     id: data.id ?? contractId,

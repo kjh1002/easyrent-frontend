@@ -188,3 +188,17 @@
     }
   }
 }
+/* 빈 목록 안내 */
+.coupon-couponList .coupon-section .section-empty {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-size: 3.2vw;
+  color: var(--color-gray-500);
+  padding: 2.1vw 0;
+}
+@media screen and (min-width: 690px) {
+  .coupon-couponList .coupon-section .section-empty {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+}

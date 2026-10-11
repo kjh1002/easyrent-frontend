@@ -10,7 +10,7 @@ import '../styles/coupon/Coupon.css'
 
 export default function Coupon() {
   const [selectedCoupon, setSelectedCoupon] = useState(null)
-  const [baseFeeRate, setBaseFeeRate] = useState(1.95) // 기본값 1.95
+  const [baseFeeRate, setBaseFeeRate] = useState(2.9) // 기본값 2.9
 
   useEffect(() => {
     const fetchFee = async () => {
@@ -42,7 +42,7 @@ export default function Coupon() {
   }, [])
 
   // 수수료율 계산 (자동 적용된 쿠폰 기준, FEE_DISCOUNT 는 %p 합연산 차감)
-  // 예: 1.95% 수수료 + FEE_DISCOUNT 0.5 → 1.95 - 0.5 = 1.45%
+  // 예: 2.9% 수수료 + FEE_DISCOUNT 0.5 → 2.9 - 0.5 = 2.4%
   const calculateFinalFeeRate = () => {
     if (!selectedCoupon) return baseFeeRate
     if (selectedCoupon.discountType === 'FEE_DISCOUNT') {
@@ -58,7 +58,7 @@ export default function Coupon() {
     <div className='coupon'>
       <HeaderSimple title='쿠폰' />
       <div className='coupon-content'>
-        <Fee finalFeeRate={finalFeeRate} />
+        <Fee finalFeeRate={finalFeeRate} hasCoupon={!!selectedCoupon} />
         <CouponList selectedCoupon={selectedCoupon} />
       </div>
     </div>

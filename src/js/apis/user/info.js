@@ -71,6 +71,7 @@ export const updateUserBirthDate = async (birthDate) => {
 };
 
 // 유저 핸드폰 번호 수정
-export const updateUserPhone = async (phone) => {
-  return await updateUserInfo({ phone });
+// 번호 변경은 SMS 인증 결과(verifyToken)가 필수 — 서버가 토큰의 번호와 일치하는지 확인한다.
+export const updateUserPhone = async (phone, verifyToken) => {
+  return await updateUserInfo({ phone: phone.replace(/[^\d]/g, ''), verifyToken });
 };

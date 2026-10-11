@@ -11,8 +11,8 @@ import { paymentSuccess as confirmPayment } from '../js/apis/payment'
 import { refreshMinFeeRate } from '../js/funtions/minFeeRate'
 
 import '../styles/paySuccess/PaySuccess.css'
+import { readDraft, clearDraft, draftAmountOf } from '../js/funtions/paymentFee'
 
-const DRAFT_STORAGE_KEY = 'easyrent.payment.draft'
 
 export default function PaySuccess() {
   const { id } = useParams()
@@ -22,6 +22,8 @@ export default function PaySuccess() {
   const [paymentId, setPaymentId] = useState(null)
   const [loadError, setLoadError] = useState(false)
   const hasConfirmedRef = useRef(false)
+  // 콜백 처리에서 draft 가 지워지기 전에 읽어 둔다 (같은 계약·주문의 것만)
+  const draftRef = useRef(readDraft(id, searchParams.get('orderId') || undefined))
 
   // 1) PG 결제창 완료 → BE handleSuccess 호출 후, 그 결과로 생성된 최신 paymentId 조회.
   //    confirm 이 끝나야 Payment.status 가 SUCCESS 로 바뀌므로 순차 실행 필수 (race 방지).
@@ -29,8 +31,7 @@ export default function PaySuccess() {
     if (hasConfirmedRef.current) return
     hasConfirmedRef.current = true
 
-    const draftRaw = sessionStorage.getItem(DRAFT_STORAGE_KEY)
-    const draft = draftRaw ? safeParse(draftRaw) : null
+    const draft = draftRef.current
     const orderId = searchParams.get('orderId') || draft?.orderId
 
     const run = async () => {
@@ -44,7 +45,7 @@ export default function PaySuccess() {
 
         try {
           await confirmPayment({ code, message, transactionId, orderId, method, amount })
-          sessionStorage.removeItem(DRAFT_STORAGE_KEY)
+          clearDraft()
         } catch (err) {
           console.error('결제 승인 동기화 실패:', err)
           setLoadError(true)
@@ -72,7 +73,7 @@ export default function PaySuccess() {
     const fetchPaymentSuccess = async () => {
       if (!id) return
       try {
-        const data = await getPaymentSuccess(id)
+        const data = await getPaymentSuccess(id, draftAmountOf(draftRef.current))
         setPaymentSuccess(data)
         refreshMinFeeRate().catch(() => {})
       } catch (err) {
@@ -104,8 +105,4 @@ export default function PaySuccess() {
       <NavigatorPaySuccess id={id} paymentId={paymentId} />
     </div>
   )
-}
-
-function safeParse(raw) {
-  try { return JSON.parse(raw) } catch { return null }
 }

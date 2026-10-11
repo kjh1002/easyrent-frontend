@@ -1,5 +1,5 @@
 export const getUserFee = async () => {
     return {
-        feeRate: 1.95,
+        feeRate: 2.9,
     };
 };

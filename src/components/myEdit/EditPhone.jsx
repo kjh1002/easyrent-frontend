@@ -28,6 +28,7 @@ export default function EditPhone({ onToast }) {
   const [certNum, setCertNum] = useState('')
   const [isCodeSent, setIsCodeSent] = useState(false)
   const [verifyStatus, setVerifyStatus] = useState(null)
+  const [verifyToken, setVerifyToken] = useState(null)
   const [timeLeft, setTimeLeft] = useState(0)
   const timerRef = useRef(null)
 
@@ -49,6 +50,7 @@ export default function EditPhone({ onToast }) {
         const result = await verifyCode(phoneNumber, value)
         if (result?.verified) {
           if (timerRef.current) clearInterval(timerRef.current)
+          setVerifyToken(result.verifyToken)
           setVerifyStatus('success')
         } else {
           if (timerRef.current) clearInterval(timerRef.current)
@@ -112,8 +114,13 @@ export default function EditPhone({ onToast }) {
   }
 
   const handleSubmit = async () => {
-    await updateUserPhone(phoneNumber)
-    navigate('/my/detail', { state: { type: '휴대폰 번호', status: 'success' } })
+    try {
+      await updateUserPhone(phoneNumber, verifyToken)
+      navigate('/my/detail', { state: { type: '휴대폰 번호', status: 'success' } })
+    } catch (e) {
+      // 다른 회원이 쓰는 번호(PHONE_ALREADY_EXISTS), 인증 만료 등 — 서버 메시지 안내
+      alert(e?.response?.data?.message || '휴대폰 번호를 변경하지 못했어요. 다시 인증해 주세요.')
+    }
   }
 
   const isValid = verifyStatus === 'success'

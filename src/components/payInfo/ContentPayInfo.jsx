@@ -15,13 +15,14 @@ import iconCheckBlue from '@img/pay/iconCheckBlue.svg'
 import ModalCoupon from '../payProceed/ModalCoupon'
 
 import '../../styles/payInfo/ContentPayInfo.css'
+import { calcPaymentFee } from '../../js/funtions/paymentFee';
 
 export default function ContentPayInfo({ category, onShowToast }) {
   const { id } = useParams()
   const navigate = useNavigate();
 
   const [payInfo, setPayInfo] = useState(null);
-  const [baseFeeRate, setBaseFeeRate] = useState(1.95);
+  const [baseFeeRate, setBaseFeeRate] = useState(2.9);
   const [lastPaymentDate, setLastPaymentDate] = useState(null);
   const [coupons, setCoupons] = useState([]);
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -54,7 +55,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
   useEffect(() => {
     const fetchFeeAndCoupons = async () => {
       const [feeData, available] = await Promise.all([
-        getUserFee().catch(() => ({ feeRate: 1.95 })),
+        getUserFee().catch(() => ({ feeRate: 2.9 })),
         getAvailableCoupons().catch(() => []),
       ]);
 
@@ -85,8 +86,13 @@ export default function ContentPayInfo({ category, onShowToast }) {
     ? Number(appliedCoupon.discountValue ?? 0)
     : 0;
   const feeRatePercent = Math.max(0, baseFeeRate - couponDiscount);
-  const serviceFee = Math.round((payInfo.monthlyRent + payInfo.managementFee) * (feeRatePercent / 100));
-  const totalAmount = payInfo.monthlyRent + payInfo.managementFee + serviceFee;
+  // 일반정산 기준 (선정산 여부는 결제 단계에서 판정). 총 결제 금액에는 수수료 부가세 10% 포함.
+  const { fee: serviceFee, subtotal, feeTotal } = calcPaymentFee({
+    rent: payInfo.monthlyRent,
+    managementFee: payInfo.managementFee,
+    feeRate: feeRatePercent,
+  });
+  const totalAmount = subtotal + feeTotal;
 
   // 쿠폰 선택/해제 (null 이면 미적용)
   const handleCouponSelect = (coupon) => {
@@ -162,14 +168,19 @@ export default function ContentPayInfo({ category, onShowToast }) {
             <p className='info-text light'>결제 수수료 ({feeRatePercent}%)</p>
             <p className='info-text thin light'>{formatCurrency(serviceFee)}</p>
           </div>
+          <div className='container-info'>
+            <p className='info-text light'>부가세 (수수료의 10%)</p>
+            <p className='info-text thin light'>{formatCurrency(feeTotal - serviceFee)}</p>
+          </div>
           <div className='container-info button' onClick={() => setIsCouponModalOpen(true)}>
             <p className='info-text'>쿠폰 적용하기</p>
           </div>
           <hr className='container-divider' />
           <div className='container-info'>
-            <p className='info-text'>총 결제 금액</p>
+            <p className='info-text'>예상 결제 금액</p>
             <p className='info-text highlight'>{formatCurrency(totalAmount)}</p>
           </div>
+          <p className='info-text thin light'>일반정산 기준이에요. 선정산이면 1.0%p가 추가되고, 최종 금액은 결제 단계에서 확정돼요.</p>
           <div className='container-button'>
             <button className='button-detail' onClick={() => navigate(`/pay/${id}/detail?category=${category}`)}>
               상세보기

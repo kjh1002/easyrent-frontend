@@ -42,7 +42,14 @@ export default function ContentPayDetail({ onCancelClick }) {
   if (!detail) return null
 
   const isCancelled = detail.status === 'cancelled'
-  const displayStatus = detail.transferredAt && !isCancelled ? 'transferred' : detail.status
+  // 날짜 추론으로 'transferring' 이 됐어도 서버가 취소 가능(송금 전)이라고 하면 완료 상태로 본다
+  const inferredStatus = detail.transferredAt && !isCancelled ? 'transferred' : detail.status
+  const displayStatus = inferredStatus === 'transferring' && detail.cancelable === true ? 'completed' : inferredStatus
+  // 완료 상태라도 서버가 취소 불가로 판정하면(선정산·마감 경과) 버튼만 '취소 불가'로 표시
+  const cancelButton =
+    displayStatus === 'completed' && detail.cancelable === false
+      ? CANCEL_BUTTON_MAP.transferring
+      : CANCEL_BUTTON_MAP[displayStatus]
   const totalLabel = isCancelled ? '결제 취소 금액' : '총 결제 금액'
 
   return (
@@ -126,18 +133,56 @@ export default function ContentPayDetail({ onCancelClick }) {
           <div className='payDetail-cardDivider' />
         </div>
         <div className='payDetail-cardBody payDetail-cardBodyAmount'>
-          <div className='payDetail-cardRow'>
-            <p className='payDetail-cardLabel'>월세</p>
-            <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.rent)}</p>
-          </div>
-          <div className='payDetail-cardRow'>
-            <p className='payDetail-cardLabel'>관리비</p>
-            <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.managementFee)}</p>
-          </div>
+          {/* 결제 후 계약 금액이 바뀌었으면 현재 계약값 대신 결제 당시 기준금액을 보여준다 (항목 합 = 총액 유지) */}
+          {detail.amountDetail.baseAmount > 0 &&
+          detail.amountDetail.rent + detail.amountDetail.managementFee !== detail.amountDetail.baseAmount ? (
+            <div className='payDetail-cardRow'>
+              <p className='payDetail-cardLabel'>월세·관리비 (결제 당시)</p>
+              <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.baseAmount)}</p>
+            </div>
+          ) : (
+            <>
+              <div className='payDetail-cardRow'>
+                <p className='payDetail-cardLabel'>월세</p>
+                <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.rent)}</p>
+              </div>
+              <div className='payDetail-cardRow'>
+                <p className='payDetail-cardLabel'>관리비</p>
+                <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.managementFee)}</p>
+              </div>
+            </>
+          )}
           <div className='payDetail-cardRow'>
             <p className='payDetail-cardLabel'>수수료 ({detail.amountDetail.feeRate}%)</p>
             <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.fee)}</p>
           </div>
+          {detail.amountDetail.preSettlementFee > 0 && (
+            <div className='payDetail-cardRow'>
+              <p className='payDetail-cardLabel'>선정산 수수료</p>
+              <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.preSettlementFee)}</p>
+            </div>
+          )}
+          {detail.amountDetail.vat != null && (
+            <div className='payDetail-cardRow'>
+              <p className='payDetail-cardLabel'>부가세</p>
+              <p className='payDetail-cardValue'>{formatAmount(detail.amountDetail.vat)}</p>
+            </div>
+          )}
+          {(detail.amountDetail.couponName || detail.amountDetail.couponDiscount > 0) && (
+            <div className='payDetail-cardRow'>
+              <p className='payDetail-cardLabel'>쿠폰{detail.amountDetail.couponName ? ` (${detail.amountDetail.couponName})` : ''}</p>
+              {/* 수수료율 할인 쿠폰은 위 수수료에 이미 반영돼 있어 금액을 다시 빼지 않는다 */}
+              <p className='payDetail-cardValue'>
+                {detail.amountDetail.couponDiscount > 0 ? `-${formatAmount(detail.amountDetail.couponDiscount)}` : '수수료에 적용'}
+              </p>
+            </div>
+          )}
+          {detail.amountDetail.pointDiscount > 0 && (
+            <div className='payDetail-cardRow'>
+              <p className='payDetail-cardLabel'>포인트 사용</p>
+              <p className='payDetail-cardValue'>-{formatAmount(detail.amountDetail.pointDiscount)}</p>
+            </div>
+          )}
           <div className='payDetail-cardTotal'>
             <p className='payDetail-cardTotalLabel'>{totalLabel}</p>
             <p className='payDetail-cardTotalValue'>{formatAmount(detail.amountDetail.total)}</p>
@@ -182,13 +227,13 @@ export default function ContentPayDetail({ onCancelClick }) {
         </div>
       </div>
 
-      {CANCEL_BUTTON_MAP[displayStatus] && (
+      {cancelButton && (
         <button
-          className={`payDetail-cancelButton status-${displayStatus}`}
-          disabled={CANCEL_BUTTON_MAP[displayStatus].disabled}
+          className={`payDetail-cancelButton status-${cancelButton === CANCEL_BUTTON_MAP.transferring ? "transferring" : displayStatus}`}
+          disabled={cancelButton.disabled}
           onClick={onCancelClick}
         >
-          {CANCEL_BUTTON_MAP[displayStatus].label}
+          {cancelButton.label}
         </button>
       )}
     </div>

@@ -44,8 +44,8 @@ export default function ModalPointInfo({ isOpen, onClose }) {
           </div>
           <div className='content-body'>
             <p className='body-text'>월세 결제 시 수수료 결제에 사용 가능</p>
-            <p className='body-text'>1P = 1원, 최소 1000P부터 사용</p>
-            <p className='body-text'>유효기간: 적립일로부터 2년</p>
+            <p className='body-text'>1P = 1원, 최소 1,000P부터 사용</p>
+            <p className='body-text'>유효기간 없음</p>
           </div>
         </div>
         <button className='modal-closeButton' onClick={handleClose}>

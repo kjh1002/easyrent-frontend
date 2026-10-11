@@ -12,10 +12,10 @@ import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
 
 import '../../styles/pay/ModalCalFee.css'
 import ModalCalCoupon from './ModalCalCoupon'
+import { calcPaymentFee } from '../../js/funtions/paymentFee'
 
 const MAX_VALUE = 450000000000 // 4500억
-const DEFAULT_FEE_RATE = 0.0195 // 기본 수수료율 1.95%
-const VAT_RATE = 0.1 // 수수료에 부과되는 부가세율 (소수점 버림)
+const DEFAULT_FEE_RATE = 0.029 // 기본 수수료율 2.9%
 
 export default function ModalCalFee({ onClose }) {
   const [isClosing, setIsClosing] = useState(false)
@@ -46,9 +46,9 @@ export default function ModalCalFee({ onClose }) {
   const fetchFeeRate = async (coupon = null) => {
     try {
       const data = await getUserFee()
-      // getUserFee()가 퍼센트 값(1.95)을 반환하므로 소수점(0.0195)으로 변환
-      const baseRatePercent = data?.feeRate ?? 2.5
-      const baseRate = baseRatePercent / 100 // 2.5% → 0.025
+      // getUserFee()가 퍼센트 값(2.9)을 반환하므로 소수점(0.029)으로 변환
+      const baseRatePercent = data?.feeRate ?? 2.9
+      const baseRate = baseRatePercent / 100 // 2.9% → 0.029
       
       // 쿠폰이 전달되면 해당 쿠폰으로 계산, 없으면 selectedCoupon 사용
       const couponToUse = coupon ?? selectedCoupon
@@ -160,9 +160,9 @@ export default function ModalCalFee({ onClose }) {
   const managementFeeNumber = parseInt(managementFee.replace(/,/g, ''), 10) || 0
   const subtotal = rentNumber + managementFeeNumber
   const baseFeeRate = DEFAULT_FEE_RATE // 기본 수수료율
-  const baseFee = Math.round(subtotal * baseFeeRate) // 기본 수수료
-  const fee = Math.round(subtotal * feeRate) // 할인된 수수료
-  const vat = Math.floor(fee * VAT_RATE) // 부가세 (수수료의 10%, 소수점 버림)
+  // 결제 화면과 같은 계산(일반정산 기준, 수수료·부가세 각각 반올림)
+  const baseFee = calcPaymentFee({ rent: subtotal, feeRate: baseFeeRate * 100 }).fee // 기본 수수료
+  const { fee, vat } = calcPaymentFee({ rent: subtotal, feeRate: feeRate * 100 }) // 할인된 수수료·부가세
   const discountAmount = baseFee - fee // 할인 금액
   const total = subtotal + fee + vat
   const feePercentValue = feeRate * 100

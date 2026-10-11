@@ -12,7 +12,7 @@ import { findBestFeeCoupon, getMinFeeRateCouponIdFromStorage, refreshMinFeeRate 
 import { applyCoupon } from '../js/apis/user/coupon'
 
 export default function PayProceed() {
-  const POINT_TOAST_TEXT = '보유 포인트가 부족합니다. (최소 500P 필요)'
+  const POINT_TOAST_TEXT = '포인트는 1,000P 이상 보유했을 때 사용할 수 있어요.'
 
   const navigate = useNavigate()
   const { id } = useParams()
@@ -38,10 +38,11 @@ export default function PayProceed() {
 
   const handleCouponSelect = (coupon) => {
     if (!paymentInfo) return
-    const baseFeeRate = paymentInfo.amount?.baseFeeRate ?? 1.95
-    let newFeeRate = baseFeeRate
+    const baseFeeRate = paymentInfo.amount?.baseFeeRate ?? 2.9
+    // 쿠폰 미사용이면 계약 할인율을 비율 적용한 요율로 복귀 (백엔드 PaymentService.prepare 와 동일)
+    const contractDiscountRate = Number(paymentInfo.amount?.discountRate ?? 0)
+    let newFeeRate = Math.max(0, baseFeeRate * (1 - contractDiscountRate / 100))
 
-    // coupon 이 null 이면 쿠폰 미사용 (기본 수수료율로 복귀)
     if (coupon?.discountType === 'FEE_DISCOUNT') {
       // FEE_DISCOUNT 는 %p 합연산 차감
       const discount = Number(coupon.discountValue ?? coupon.discount ?? 0)

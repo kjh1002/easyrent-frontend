@@ -4,6 +4,13 @@ import iconRecurring from '@img/benefit/eventRecurring.svg'
 import iconFirstpay from '@img/benefit/eventFirstpay.svg'
 import '../../styles/benefit/EventGroup.css'
 import { Link } from 'react-router-dom'
+import partyIcon from '@img/benefit/partyIcon.svg'
+import ticketIcon from '@img/ad/ticket-icon.svg'
+import percentIcon from '@img/ad/percent-icon.svg'
+
+// 이벤트 iconUrl 이 짧은 키면 앱 번들 아이콘을, URL 이면 그대로 쓴다 (BenefitEventInitializer 참고)
+const BUNDLED_ICONS = { party: partyIcon, ticket: ticketIcon, percent: percentIcon }
+const resolveIcon = (iconUrl) => BUNDLED_ICONS[iconUrl] ?? iconUrl
 
 // 혜택 이벤트 목데이터 (3종). 추후 getEvents() 연동 시 동일 형태로 교체.
 const MOCK_EVENTS = [
@@ -41,7 +48,7 @@ export default function EventGroup() {
       {events.map((event) => (
         <Link key={event.id} className='eventGroup-item' to={event.link}>
           <div className='item-content'>
-            <img className='item-icon' src={event.iconUrl} />
+            <img className='item-icon' src={resolveIcon(event.iconUrl)} />
             <div className='item-text'>
               <div className='text-titleRow'>
                 <p className='titleRow-title'>{event.title}</p>

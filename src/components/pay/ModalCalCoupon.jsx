@@ -10,7 +10,7 @@ import { findBestFeeCoupon } from '../../js/funtions/minFeeRate'
 
 // 날짜 포맷팅 (2026-02-28 -> 2026년 2월 28일)
 const formatDate = (dateString) => {
-  if (!dateString) return '사용 완료'
+  if (!dateString) return '기한 없음'
   const date = new Date(dateString)
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -124,7 +124,7 @@ export default function ModalCalCoupon({ onClose, onSelect, initialSelectedCoupo
                       <div className='card-discount'>
                         <span className='discount-value'>
                           {coupon.discountType === 'FEE_DISCOUNT'
-                            ? `${Number(coupon.discount ?? coupon.discountValue ?? 0)}%`
+                            ? `${Number(coupon.discount ?? coupon.discountValue ?? 0)}%p`
                             : `${Number(coupon.discount ?? coupon.discountValue ?? 0).toLocaleString()}원`}
                         </span>
                       </div>

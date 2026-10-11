@@ -8,6 +8,7 @@ import { getPaymentProceed } from '../../js/apis/contracts/contracts'
 import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 import '../../styles/payProceed/ContentPayProceed.css'
+import { calcPaymentFee } from '../../js/funtions/paymentFee'
 
 export default function ContentPayProceed({ onShowToast, onTotalAmountChange, onUsedPointsChange, paymentInfo, onPaymentInfoChange, onOpenCouponModal, onRefreshReady, onLoadError, onPendingContract }) {
   const { id: contractId } = useParams()
@@ -84,58 +85,39 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   const isPreSettlement = !!preSettlement.applicable
   const scheduleTypeText = schedule.type === 'auto' ? '자동 결제' : '일회성 결제'
 
-  const VAT_RATE = 0.1           // 수수료에 부과되는 부가세율 (소수점 버림)
-  const subtotal = (amount.rent ?? 0) + (amount.managementFee ?? 0)
-  const fee = Math.floor(subtotal * (amount.feeRate ?? 0) / 100)
-  // 선정산 수수료는 백엔드 산정 금액 사용 (해당될 때만). 부가세는 기본+선정산 합계에 부과.
-  const preSettlementFee = isPreSettlement ? (preSettlement.fee ?? 0) : 0
-  const vat = Math.floor((fee + preSettlementFee) * VAT_RATE)
-  const feeTotal = fee + preSettlementFee + vat
-  const totalAmount = subtotal + fee + preSettlementFee + vat - usedPoints
+  const { subtotal, fee, preSettlementFee, feeTotal } = calcPaymentFee({ ...amount, preSettlement })
+  const totalAmount = subtotal + feeTotal - usedPoints
   const animatedTotalAmount = useAnimatedNumber(totalAmount, 400)
 
   useEffect(() => {
     onTotalAmountChange?.(totalAmount)
   }, [totalAmount, onTotalAmountChange])
 
-  const POINT_UNIT = 100         // 백엔드 PaymentService.POINT_UNIT
-  const MIN_POINT_USAGE = 500
-  const MIN_FEE_FOR_POINTS = 1000
-  const MIN_FEE_TOAST_TEXT = '수수료 1,000원 이상부터 사용 가능해요'
-  const canUsePoints = fee >= MIN_FEE_FOR_POINTS
-
-  // 포인트는 수수료가 MIN_FEE_FOR_POINTS 이상일 때, 수수료 한도 내에서만 사용 가능 (POINT_UNIT 단위)
-  const maxUsablePoints = canUsePoints
-    ? Math.min(
-        benefits.availablePoints ?? 0,
-        Math.max(0, Math.floor(fee / POINT_UNIT) * POINT_UNIT)
-      )
-    : 0
+  // 포인트: 보유 1,000P 이상일 때만, 부가세 포함 수수료 합계 한도 내에서 1P = 1원 (백엔드 MIN_POINT_BALANCE)
+  const MIN_POINT_BALANCE = 1000
+  const canUsePoints = (benefits.availablePoints ?? 0) >= MIN_POINT_BALANCE
+  const maxUsablePoints = canUsePoints ? Math.min(benefits.availablePoints ?? 0, feeTotal) : 0
 
   const isAllPointsUsed = maxUsablePoints > 0 && Number(pointInput) === maxUsablePoints
 
   // 쿠폰 적용 등으로 수수료 한도가 줄면, 기존 사용 포인트를 한도 내로 재조정
   useEffect(() => {
     if (usedPoints <= maxUsablePoints) return
-    const reclamped = Math.floor(maxUsablePoints / POINT_UNIT) * POINT_UNIT
-    if (reclamped < MIN_POINT_USAGE) {
+    if (maxUsablePoints <= 0) {
       setUsedPoints(0)
       setPointInput('')
       return
     }
-    setUsedPoints(reclamped)
-    setPointInput(String(reclamped))
+    setUsedPoints(maxUsablePoints)
+    setPointInput(String(maxUsablePoints))
   }, [maxUsablePoints])
 
   const handleUseAllPoints = () => {
     if (!canUsePoints) {
-      onShowToast?.(MIN_FEE_TOAST_TEXT)
-      return
-    }
-    if (maxUsablePoints < MIN_POINT_USAGE) {
       onShowToast?.()
       return
     }
+    if (maxUsablePoints <= 0) return
     setUsedPoints(maxUsablePoints)
     setPointInput(String(maxUsablePoints))
   }
@@ -167,14 +149,13 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
       setPointInput('')
       return
     }
-    // POINT_UNIT 단위로 내림 후 사용 가능 한도로 제한
-    const usable = Math.min(Math.floor(value / POINT_UNIT) * POINT_UNIT, maxUsablePoints)
-    if (usable < MIN_POINT_USAGE) {
+    if (!canUsePoints) {
       onShowToast?.()
       setUsedPoints(0)
       setPointInput('')
       return
     }
+    const usable = Math.min(value, maxUsablePoints)
     setUsedPoints(usable)
     setPointInput(String(usable))
   }
@@ -266,7 +247,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
                 <p className='text-value'>보유: {formatNumber(benefits.availablePoints)}p</p>
               </div>
               <div className='buttonGroup-content'>
-                <div className='content-inputWrap' onClick={canUsePoints ? undefined : () => onShowToast?.(MIN_FEE_TOAST_TEXT)}>
+                <div className='content-inputWrap' onClick={canUsePoints ? undefined : () => onShowToast?.()}>
                   <input className={`content-input${pointInput ? ' has-value' : ''}`} type="text" inputMode="numeric" name="" id="" placeholder='직접 입력하기' value={pointInput ? `${formatNumber(Number(pointInput))}` : ''} onChange={handlePointInputChange} onBlur={handlePointInputBlur} disabled={!canUsePoints} />
                   {pointInput && (
                     <>

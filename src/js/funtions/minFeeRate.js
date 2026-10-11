@@ -1,7 +1,7 @@
 import { getUserFee } from '../apis/user/fee';
 import { getAvailableCoupons } from '../apis/user/coupon';
 
-const STORAGE_KEY = 'easyrent_min_fee_rate';
+const STORAGE_KEY = 'easyrent_min_fee_rate_v2'; // v2: 기본 수수료 2.9% 전환 — 이전 1.95% 캐시 무효화
 
 const readStorage = () => {
   if (typeof window === 'undefined') return null;
@@ -74,7 +74,7 @@ export const findBestFeeCoupon = (coupons = []) => {
  * - 그 외 타입은 수수료율에 반영하지 않음
  */
 export const computeMinFeeRate = (baseFeeRate, coupons = []) => {
-  const base = typeof baseFeeRate === 'number' ? baseFeeRate : 1.95;
+  const base = typeof baseFeeRate === 'number' ? baseFeeRate : 2.9;
   if (!Array.isArray(coupons) || coupons.length === 0) return base;
 
   const feeDiscountCoupons = coupons.filter((c) => c.discountType === 'FEE_DISCOUNT');
@@ -95,12 +95,12 @@ export const computeMinFeeRate = (baseFeeRate, coupons = []) => {
 export const refreshMinFeeRate = async () => {
   try {
     const [feeData, coupons] = await Promise.all([
-      getUserFee().catch(() => ({ feeRate: 1.95 })),
+      getUserFee().catch(() => ({ feeRate: 2.9 })),
       getAvailableCoupons().catch(() => []),
     ]);
 
     const baseFeeRate =
-      feeData && typeof feeData.feeRate === 'number' ? feeData.feeRate : 1.95;
+      feeData && typeof feeData.feeRate === 'number' ? feeData.feeRate : 2.9;
 
     const minRate = computeMinFeeRate(baseFeeRate, coupons);
     const bestCoupon = findBestFeeCoupon(coupons);

@@ -103,7 +103,8 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
         (import.meta.env.DEV ? 'http://localhost:8080' : 'https://api.easyrent.example.com')
       const redirectQuery = `redirect=${encodeURIComponent(frontendOrigin)}`
       const successRedirectUrl = `${apiBase}/api/v1/payments/success-redirect/${contractId}?${redirectQuery}`
-      const failRedirectUrl = `${apiBase}/api/v1/payments/fail-redirect/${contractId}?${redirectQuery}`
+      // 실패 콜백이 어느 주문인지 정확히 알도록 orderId 를 직접 싣는다 (PG 가 안 보내도 서버가 프론트로 전달)
+      const failRedirectUrl = `${apiBase}/api/v1/payments/fail-redirect/${contractId}?${redirectQuery}&orderId=${encodeURIComponent(orderId)}`
 
       danal.requestPayment({
         orderName: prepareResponse.orderName || '월세',

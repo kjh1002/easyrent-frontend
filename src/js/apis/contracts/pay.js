@@ -247,6 +247,8 @@ export const getPaymentDetail = async (paymentId) => {
       receiptUrl: def(p.receipt_url, def(p.receiptUrl, '')),
       transferredAt: def(p.transferred_at, def(p.transferredAt, null)),
       cancelledAt: def(p.cancelled_at, def(p.cancelledAt, null)),
+      // 서버 판정(선정산 불가, 일반정산은 납부일 전날 23:00까지). 구버전 응답엔 없음(undefined).
+      cancelable: typeof p.cancelable === 'boolean' ? p.cancelable : undefined,
       paymentType,
       paymentInfo: {
         type: paymentType === 'RECURRING' ? '정기 결제' : '일회성 결제',
@@ -267,8 +269,11 @@ export const getPaymentDetail = async (paymentId) => {
         managementFee: Number(def(p.management_fee, p.managementFee)) || 0,
         feeRate: Number(def(p.fee_rate, p.feeRate)) || 0,
         fee: Number(p.fee) || 0,
+        preSettlementFee: Number(def(p.pre_settlement_fee, p.preSettlementFee)) || 0,
+        vat: def(p.vat, null) != null ? Number(p.vat) : null,
         baseAmount: Number(def(p.base_amount, p.baseAmount)) || 0,
         couponDiscount: Number(def(p.coupon_discount, p.couponDiscount)) || 0,
+        couponName: def(p.coupon_name, def(p.couponName, null)),
         pointDiscount: Number(def(p.point_discount, p.pointDiscount)) || 0,
         total: amount
       },

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../../styles/pay/FeePay.css'
-import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
+import { getMinFeeRateFromStorage, refreshMinFeeRate } from '../../js/funtions/minFeeRate'
+import { calcPaymentFee } from '../../js/funtions/paymentFee'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 
 const formatCurrency = (amount) => {
@@ -14,14 +15,16 @@ export default function FeePay({ onOpenModal }) {
     const cached = getMinFeeRateFromStorage()
     if (typeof cached === 'number') {
       setMinFeeRate(cached)
+      return
     }
+    // 캐시가 없으면(첫 진입·캐시 키 변경 직후) 서버에서 다시 계산 — 비로그인이면 기본 요율 표시
+    refreshMinFeeRate().then(setMinFeeRate).catch(() => {})
   }, [])
 
-  const rate = typeof minFeeRate === 'number' ? minFeeRate : 1.95
+  const rate = typeof minFeeRate === 'number' ? minFeeRate : 2.9
 
-  const calcFee = (baseAmount) => {
-    return Math.floor(baseAmount * (rate / 100))
-  }
+  // 일반정산 기준 수수료(부가세 별도) — 결제 화면과 같은 반올림
+  const calcFee = (baseAmount) => calcPaymentFee({ rent: baseAmount, feeRate: rate }).fee
 
   return (
     <div className='pay-fee'>
@@ -41,11 +44,11 @@ export default function FeePay({ onOpenModal }) {
         
         <div className='content-example'>
           <div className='example-container'>
-            <p className='container-situation'>50만원 결제 시</p>
+            <p className='container-situation'>50만원 결제 시 (부가세 별도)</p>
             <p className='container-price'>{formatCurrency(calcFee(500000))}</p>
           </div>
           <div className='example-container'>
-            <p className='container-situation'>100만원 결제 시</p>
+            <p className='container-situation'>100만원 결제 시 (부가세 별도)</p>
             <p className='container-price'>{formatCurrency(calcFee(1000000))}</p>
           </div>
           <div className='example-container'>
@@ -55,6 +58,7 @@ export default function FeePay({ onOpenModal }) {
         </div>
         <div className='content-info'>
           <p className='info-title'>월세를 등록하고 내 수수료를 확인해 보세요</p>
+          <p className='info-description'>일반정산 기준이며, 선정산은 1.0%p가 추가돼요</p>
           <p className='info-description'>쿠폰을 사용하면 수수료를 낮출 수 있어요</p>
         </div>
       </div>

@@ -33,11 +33,11 @@ const formatUsedExpiredDate = (dateString) => {
   return `~ ${year}년 ${month}월 ${day}일까지`
 }
 
-// 할인 표시: FEE_DISCOUNT 는 % 표기, 그 외는 정액으로 처리 (현 카탈로그는 FEE_DISCOUNT 만 존재)
+// 할인 표시: FEE_DISCOUNT 는 %p 표기(수수료율 차감폭), 그 외는 정액으로 처리 (현 카탈로그는 FEE_DISCOUNT 만 존재)
 const formatDiscountLabel = (coupon) => {
   const d = coupon.discount ?? coupon.discountValue ?? 0
   if (coupon.discountType === 'FEE_DISCOUNT') {
-    return `${Number(d)}%`
+    return `${Number(d)}%p`
   }
   return `${Number(d).toLocaleString()}원`
 }
@@ -60,6 +60,7 @@ export default function CouponList({ selectedCoupon = null }) {
     <div className='coupon-couponList'>
       <div className='coupon-section'>
         <span className='section-title'>사용 가능한 쿠폰</span>
+        {availableCoupons.length === 0 && <p className='section-empty'>사용 가능한 쿠폰이 없어요</p>}
         <div className='section-list'>
           {availableCoupons.map((coupon) => {
             const isSelected = selectedCoupon?.id === coupon.id
@@ -92,6 +93,7 @@ export default function CouponList({ selectedCoupon = null }) {
       {/* 사용/만료된 쿠폰 (최근 7일) */}
       <div className='coupon-section used'>
         <span className='section-title'>사용/만료된 쿠폰</span>
+        {usedCoupons.length === 0 && <p className='section-empty'>최근 7일 동안 사용하거나 만료된 쿠폰이 없어요</p>}
         <div className='section-list'>
           {usedCoupons.map((coupon) => (
             <div key={coupon.id} className='list-container'>

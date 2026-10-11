@@ -15,7 +15,7 @@ export default {
   // 연락처는 운영사 공용 계정을 사용한다.
   contact: {
     csPhone: '1588-0000',
-    email: 'support@example.com',
+    email: 'contact@node-corp.com',
     kakaoChannel: '@제때페이',
   },
 }

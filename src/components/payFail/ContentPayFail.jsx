@@ -6,8 +6,10 @@ import { getPaymentProceed } from '../../js/apis/contracts/contracts'
 import iconFail from '@img/pay/iconFail.svg'
 
 import '../../styles/payFail/ContentPayFail.css'
+import { calcPaymentFee } from '../../js/funtions/paymentFee'
 
-export default function ContentPayFail() {
+
+export default function ContentPayFail({ draftAmount: draftAmountProp } = {}) {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const code = searchParams.get('code') || ''
@@ -27,10 +29,11 @@ export default function ContentPayFail() {
       try {
         const data = await getPaymentProceed(id)
         const recipient = data?.recipient ?? {}
-        const amount = data?.amount ?? {}
-        const subtotal = (amount.rent ?? 0) + (amount.managementFee ?? 0)
-        const fee = Math.floor(subtotal * (amount.feeRate ?? 0) / 100)
-        const totalAmount = subtotal + fee
+        const { subtotal, feeTotal } = calcPaymentFee({ ...(data?.amount ?? {}), preSettlement: data?.preSettlement })
+        // 실제 PG 요청 금액(쿠폰·포인트 반영)은 결제 준비 때 저장한 draft 에 있다. 없으면 계약 기준 예상액.
+        // 부모(PayFail)가 계약·주문을 확인해 넘긴 금액만 사용 — 여기서 다시 읽으면 다른 주문 금액이 섞일 수 있다
+        const draftAmount = draftAmountProp ?? null
+        const totalAmount = draftAmount ?? subtotal + feeTotal
         setFailInfo({
           recipientName: recipient.name ?? '',
           bankName: recipient.bankName ?? '',

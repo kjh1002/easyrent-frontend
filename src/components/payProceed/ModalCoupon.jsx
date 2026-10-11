@@ -8,7 +8,7 @@ import '../../styles/payProceed/ModalCoupon.css'
 
 // 날짜 포맷팅 (2026-02-28T... -> 2026년 2월 28일)
 const formatDate = (dateString) => {
-  if (!dateString) return '사용 완료'
+  if (!dateString) return '기한 없음'
   const date = new Date(dateString)
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -19,7 +19,7 @@ const formatDate = (dateString) => {
 // 할인율 표시 포맷팅
 const formatDiscount = (coupon) => {
   if (coupon.discountType === 'FEE_DISCOUNT') {
-    return `${Number(coupon.discountValue ?? coupon.discount ?? 0)}%`
+    return `${Number(coupon.discountValue ?? coupon.discount ?? 0)}%p`
   }
   return `-${Number(coupon.discountValue ?? coupon.discount ?? 0).toLocaleString()}원`
 }
