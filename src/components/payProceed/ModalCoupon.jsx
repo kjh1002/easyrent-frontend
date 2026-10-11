@@ -19,7 +19,7 @@ const formatDate = (dateString) => {
 // 할인율 표시 포맷팅
 const formatDiscount = (coupon) => {
   if (coupon.discountType === 'FEE_DISCOUNT') {
-    return `${Number(coupon.discountValue ?? coupon.discount ?? 0)}%p`
+    return `${Number(coupon.discountValue ?? coupon.discount ?? 0)}%`
   }
   return `-${Number(coupon.discountValue ?? coupon.discount ?? 0).toLocaleString()}원`
 }

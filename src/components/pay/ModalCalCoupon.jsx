@@ -124,7 +124,7 @@ export default function ModalCalCoupon({ onClose, onSelect, initialSelectedCoupo
                       <div className='card-discount'>
                         <span className='discount-value'>
                           {coupon.discountType === 'FEE_DISCOUNT'
-                            ? `${Number(coupon.discount ?? coupon.discountValue ?? 0)}%p`
+                            ? `${Number(coupon.discount ?? coupon.discountValue ?? 0)}%`
                             : `${Number(coupon.discount ?? coupon.discountValue ?? 0).toLocaleString()}원`}
                         </span>
                       </div>

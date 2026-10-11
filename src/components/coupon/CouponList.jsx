@@ -33,11 +33,11 @@ const formatUsedExpiredDate = (dateString) => {
   return `~ ${year}년 ${month}월 ${day}일까지`
 }
 
-// 할인 표시: FEE_DISCOUNT 는 %p 표기(수수료율 차감폭), 그 외는 정액으로 처리 (현 카탈로그는 FEE_DISCOUNT 만 존재)
+// 할인 표시: FEE_DISCOUNT 는 % 표기(수수료율 차감폭), 그 외는 정액으로 처리 (현 카탈로그는 FEE_DISCOUNT 만 존재)
 const formatDiscountLabel = (coupon) => {
   const d = coupon.discount ?? coupon.discountValue ?? 0
   if (coupon.discountType === 'FEE_DISCOUNT') {
-    return `${Number(d)}%p`
+    return `${Number(d)}%`
   }
   return `${Number(d).toLocaleString()}원`
 }
