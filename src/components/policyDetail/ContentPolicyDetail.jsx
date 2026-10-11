@@ -231,11 +231,14 @@ export default function ContentPolicyDetail() {
   const { code } = useParams()
   const [policy, setPolicy] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     const fetchPolicyDetail = async () => {
       setLoading(true)
+      setFailed(false)
       try {
         const data = await getPolicyDetail(code)
         if (cancelled) return
@@ -244,16 +247,29 @@ export default function ContentPolicyDetail() {
         if (import.meta.env.DEV) console.debug('[ContentPolicyDetail] 약관 상세 조회 실패:', error)
         if (cancelled) return
         setPolicy(null)
+        setFailed(true)
       } finally {
         if (!cancelled) setLoading(false)
       }
     }
     fetchPolicyDetail()
     return () => { cancelled = true }
-  }, [code])
+  }, [code, attempt])
 
   if (loading) return <ContentPolicyDetailSkeleton />
-  if (!policy) return null
+  if (failed || !policy) {
+    return (
+      <div className='policyDetail-content'>
+        <div className='content-error' role='alert'>
+          <p className='error-text'>약관을 불러오지 못했어요.</p>
+          <p className='error-subtext'>네트워크 상태를 확인하고 다시 시도해 주세요.</p>
+          <button type='button' className='error-retry' onClick={() => setAttempt((n) => n + 1)}>
+            다시 시도
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className='policyDetail-content'>
