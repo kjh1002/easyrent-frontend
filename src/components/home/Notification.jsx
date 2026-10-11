@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import imgXClose from '@img/home/x-close.svg'
 import { getNotifications } from '../../js/apis/ad/notification'
 import '../../styles/home/Notification.css'
+import { resolveAdIcon } from '../../js/funtions/adIcon'
 
 export default function Notification() {
   const [isVisible, setIsVisible] = useState(true)
@@ -35,7 +36,7 @@ export default function Notification() {
     <div className={`home-notification${isClosing ? ' closing' : ''}`}>
       <div className='notification-content'>
         <div className='notification-icon'>
-          <img src={notification.iconUrl} alt='' className='icon-image' />
+          <img src={resolveAdIcon(notification.iconUrl)} alt='' className='icon-image' />
         </div>
         <div className='notification-text'>
           <span className='text-label'>{notification.label}</span>

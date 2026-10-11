@@ -3,6 +3,7 @@ import brand from '@brand'
 import { getBenefits } from '../../js/apis/ad/notification'
 import { autoSlide, touchSlide, slideTransition } from '../../js/funtions/animation/slideTransition'
 import '../../styles/home/BenefitsSlide.css'
+import { resolveAdIcon } from '../../js/funtions/adIcon'
 
 export default function BenefitsSlide() {
   const [benefits, setBenefits] = useState([])
@@ -71,7 +72,7 @@ export default function BenefitsSlide() {
       <div className='benefits-slider' ref={sliderRef}>
         <div className='benefits-card' ref={contentRef}>
           <div className='card-main'>
-            <img src={benefit.iconUrl} alt='' className='card-icon' />
+            <img src={resolveAdIcon(benefit.iconUrl)} alt='' className='card-icon' />
             <div className='card-text'>
               <p className='text-title'>{benefit.title}</p>
               <p className='text-description'>{benefit.description}</p>

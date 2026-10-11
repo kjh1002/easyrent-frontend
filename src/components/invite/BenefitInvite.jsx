@@ -17,7 +17,7 @@ export default function BenefitInvite() {
           </div>
           <div className='invite-benefitItem'>
             <span className='invite-benefitLabel'>초대한 나</span>
-            <span className='invite-benefitText'>친구가 첫 결제 시 5,000P 적립</span>
+            <span className='invite-benefitText'>친구가 첫 결제를 마치면 2,000P 적립</span>
           </div>
         </div>
       </div>
