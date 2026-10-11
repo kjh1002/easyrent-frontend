@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import PageTransition from './components/_common/PageTransition'
+import NavigationBar from './components/_common/NavigationBar'
 import PrivateRoute from './components/_common/PrivateRoute'
 import ErrorBoundary from './components/_common/ErrorBoundary'
 import { onForegroundMessage } from './js/firebase'
@@ -45,10 +46,14 @@ const LottoRentResult = lazy(() => import('./pages/LottoRentResult'))
 const LottoRentRecords = lazy(() => import('./pages/LottoRentRecords'))
 const SavedLottoRent = lazy(() => import('./pages/SavedLottoRent'))
 
+// 하단 탭바는 페이지 전환 애니메이션 밖에 두어 탭 이동 시 고정되게 한다
+const TAB_PATHS = ['/', '/pay', '/benefit', '/my']
+
 function AnimatedRoutes() {
   const location = useLocation()
 
   return (
+    <>
     <PageTransition>
       <Suspense fallback={null}>
         <Routes location={location}>
@@ -105,6 +110,8 @@ function AnimatedRoutes() {
         </Routes>
       </Suspense>
     </PageTransition>
+    {TAB_PATHS.includes(location.pathname) && <NavigationBar />}
+    </>
   )
 }
 

@@ -5,7 +5,8 @@
 
 
 .pageTransition-enter {
-  animation: pageFadeIn 0.1s ease-out forwards;
+  /* forwards 를 쓰면 끝난 뒤에도 stacking context 가 남아 페이지 안 모달(z-index)이 바깥 탭바 아래로 깔린다 */
+  animation: pageFadeIn 0.1s ease-out;
 }
 
 .pageTransition-exit {

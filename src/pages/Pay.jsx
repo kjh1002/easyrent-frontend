@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams, useLocation } from 'react-router'
 import Header from '../components/_common/Header'
-import NavigationBar from '../components/_common/NavigationBar'
 
 import '../styles/pay/Pay.css'
 import IntroPay from '../components/pay/IntroPay'
@@ -61,8 +60,6 @@ export default function Pay() {
           <UpcommingPay />
         </div>
       )}
-
-      <NavigationBar />
     </div>
   )
 }

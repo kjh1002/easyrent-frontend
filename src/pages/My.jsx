@@ -17,7 +17,6 @@
 import React from 'react'
 import brand from '@brand'
 import Header from '../components/_common/Header'
-import NavigationBar from '../components/_common/NavigationBar'
 import UserInfo from '../components/my/UserInfo'
 import ButtonListMy from '../components/my/ButtonListMy'
 
@@ -34,7 +33,6 @@ export default function My() {
           <p className='version-text'>앱 버전 {brand.version} · 최신 버전</p>
         </div>
       </div>
-      <NavigationBar />
     </div>
   )
 }

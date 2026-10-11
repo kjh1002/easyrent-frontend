@@ -14,7 +14,6 @@
  */
 import React from 'react'
 import Header from '../components/_common/Header'
-import NavigationBar from '../components/_common/NavigationBar'
 import CardGroup from '../components/benefit/CardGroup'
 import EventGroup from '../components/benefit/EventGroup'
 import benefitBg from '@img/benefit/benefitBg.svg'
@@ -38,7 +37,6 @@ export default function Benefit() {
         <CardGroup />
         <EventGroup />
       </div>
-      <NavigationBar />
     </div>
   )
 }

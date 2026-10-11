@@ -21,7 +21,6 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import Header from '../components/_common/Header'
-import NavigationBar from '../components/_common/NavigationBar'
 import ToastSuccess from '../components/_common/ToastSuccess'
 
 import BannerGroup from '../components/home/BannerGroup'
@@ -138,7 +137,6 @@ export default function Home() {
         <PayHistory onOpenModal={handleOpenModal} />
         <BenefitsSlide />
       </main>
-      <NavigationBar />
 
       <ModalNewConstract
         isOpen={isModalOpen}
