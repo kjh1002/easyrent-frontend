@@ -3,20 +3,32 @@ import { useState, useEffect } from 'react'
 import arrowGray from '@img/home/chevron-right-gray.svg'
 
 import { getFAQList } from '../../js/apis/counsel/FAQ'
+import ListFAQSkeleton from './ListFAQSkeleton'
 
 import '../../styles/counsel/ListFAQ.css'
 import { Link } from 'react-router-dom'
 
 export default function ListFAQ() {
-  const [faqList, setFaqList] = useState([])
+  // null = 불러오는 중, [] = FAQ 없음
+  const [faqList, setFaqList] = useState(null)
 
   useEffect(() => {
+    let cancelled = false
     const fetchFAQList = async () => {
-      const data = await getFAQList()
-      setFaqList(data)
+      let data = []
+      try {
+        data = await getFAQList()
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ListFAQ] FAQ 목록 조회 실패:', error)
+      }
+      if (cancelled) return
+      setFaqList(data ?? [])
     }
     fetchFAQList()
+    return () => { cancelled = true }
   }, [])
+
+  if (faqList === null) return <ListFAQSkeleton />
 
   return (
     <div className='counsel-FAQ'>

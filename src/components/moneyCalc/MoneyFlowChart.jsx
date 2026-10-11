@@ -3,6 +3,7 @@
  * 피그마 디자인: 옅은 파란 곡선 + 그라데이션 영역. 데이터는 최대 6개월의 available 값을 시간 순으로.
  * @param {{ records: Array<{ yearMonth: string, available: number }>, currentYearMonth?: string }} props
  */
+import Skeleton from '../_common/Skeleton'
 import '../../styles/moneyCalc/MoneyFlowChart.css'
 
 // 데이터 포인트들을 부드러운 베지에 곡선 path 로 변환 (Catmull-Rom → Cubic Bezier 근사)
@@ -32,7 +33,16 @@ const buildSmoothPath = (points) => {
   return d
 }
 
-export default function MoneyFlowChart({ records, currentYearMonth }) {
+export default function MoneyFlowChart({ records, currentYearMonth, loading = false }) {
+  // 월별 기록 로딩 중: svg 와 같은 크기의 블록 (빈 상태 문구가 먼저 깜빡이지 않도록)
+  if (loading) {
+    return (
+      <div className='moneyFlowChart'>
+        <Skeleton className='moneyFlowChart-skeleton' />
+      </div>
+    )
+  }
+
   if (!records || records.length === 0) {
     return <p className='moneyFlowChart-empty'>아직 기록이 없어요</p>
   }

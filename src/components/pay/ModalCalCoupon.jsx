@@ -1,3 +1,5 @@
+import AppImage from '../_common/AppImage.jsx'
+import Skeleton, { SkeletonGroup } from '../_common/Skeleton'
 import { useState, useEffect } from 'react'
 
 import couponBg from '@img/benefit/couponBg.svg'
@@ -7,6 +9,8 @@ import iconClose from '@img/home/x-close.svg'
 import '../../styles/pay/ModalCalCoupon.css'
 import { getAvailableCoupons } from '../../js/apis/user/coupon'
 import { findBestFeeCoupon } from '../../js/funtions/minFeeRate'
+
+const SKELETON_ROWS = 2
 
 // 날짜 포맷팅 (2026-02-28 -> 2026년 2월 28일)
 const formatDate = (dateString) => {
@@ -96,10 +100,30 @@ export default function ModalCalCoupon({ onClose, onSelect, initialSelectedCoupo
         </div>
 
         <div className='modalCalCoupon-content'>
+          {loading ? (
+            // 로딩: 실제 쿠폰 행 구조(배경·할인 원) 그대로, 제목/설명/기간/할인값 자리만 블록
+            <SkeletonGroup className='content-couponList modalCalCoupon-skeleton' label='쿠폰을 불러오는 중'>
+              {Array.from({ length: SKELETON_ROWS }, (_, index) => (
+                <div key={index} className='list-container'>
+                  <AppImage className='list-bg' src={couponBg} alt='' />
+                  <div className='list-card'>
+                    <div className='card-info'>
+                      <div className='info-text'>
+                        <Skeleton variant='text' className='skeleton-title' />
+                        <Skeleton variant='text' className='skeleton-description' />
+                      </div>
+                      <Skeleton variant='text' className='skeleton-expiry' />
+                    </div>
+                    <div className='card-discount'>
+                      <Skeleton variant='text' className='on-primary skeleton-discount' />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </SkeletonGroup>
+          ) : (
           <div className='content-couponList'>
-            {loading ? (
-              <p className='list-loading'>쿠폰을 불러오는 중...</p>
-            ) : coupons.length === 0 ? (
+            {coupons.length === 0 ? (
               <p className='list-empty'>사용 가능한 쿠폰이 없습니다.</p>
             ) : (
               coupons.map((coupon) => {
@@ -134,6 +158,7 @@ export default function ModalCalCoupon({ onClose, onSelect, initialSelectedCoupo
               })
             )}
           </div>
+          )}
 
           <button className='content-button' onClick={handleConfirm}>사용하기</button>
         </div>

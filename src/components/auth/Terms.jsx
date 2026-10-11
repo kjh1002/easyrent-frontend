@@ -5,6 +5,7 @@ import iconCheck from '@img/signUp/iconCheck.svg'
 import iconCheckActive from '@img/signUp/iconCheckActive.svg'
 import iconArrow from '@img/signUp/iconArrow.svg'
 import { getTermsList, getTermsDetail } from '../../js/apis/counsel/policy'
+import TermsSkeleton from './TermsSkeleton'
 import '../../styles/auth/Terms.css'
 
 /** API 응답을 평탄 목록으로 변환하고 필수 약관이 상단에 오도록 정렬 */
@@ -83,7 +84,7 @@ export default function Terms({ onNext }) {
         <div className="terms-title">
           <p className="title-text">시작을 위해서는<br /><span className="text-highlight">약관 동의</span>가 필요해요</p>
         </div>
-        <p className="terms-loading">약관 목록을 불러오는 중...</p>
+        <TermsSkeleton />
       </div>
     )
   }

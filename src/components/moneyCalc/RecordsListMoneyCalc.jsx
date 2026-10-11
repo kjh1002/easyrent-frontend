@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import iconBack from '@img/signUp/iconBack.svg'
 import ToastSuccess from '../_common/ToastSuccess'
+import RecordsListMoneyCalcSkeleton from './RecordsListMoneyCalcSkeleton'
 
 import { getRecords, deleteRecord } from '../../js/apis/moneyCalc/moneyCalc'
 
@@ -65,7 +66,7 @@ export default function RecordsListMoneyCalc({ onBack }) {
       </header>
 
       <main className='recordsListMoneyCalc-scroll'>
-        {loading && <p className='records-empty'>불러오는 중...</p>}
+        {loading && <RecordsListMoneyCalcSkeleton />}
         {!loading && error && <p className='records-empty'>기록을 불러올 수 없어요.</p>}
         {!loading && !error && records.length === 0 && (
           <p className='records-empty'>저장된 기록이 없어요</p>

@@ -161,3 +161,26 @@
     }
   }
 }
+/* 스켈레톤: 예측 월·금액·증감 자리만 블록 */
+.gasBill.gasBill-skeleton .gasBill-banner .banner-container {
+  .container-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+
+    .skeleton-month { width: 32vw; height: 5.3vw; }
+    .skeleton-amount { width: 44vw; height: 7.5vw; }
+  }
+  .container-predict .skeleton-diff { width: 26vw; height: 3.7vw; }
+}
+@media screen and (min-width: 690px) {
+  .gasBill.gasBill-skeleton .gasBill-banner .banner-container {
+    .container-title {
+      gap: 6px;
+
+      .skeleton-month { width: 120px; height: 20px; }
+      .skeleton-amount { width: 165px; height: 28px; }
+    }
+    .container-predict .skeleton-diff { width: 98px; height: 14px; }
+  }
+}

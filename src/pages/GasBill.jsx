@@ -4,6 +4,7 @@ import BannerGasBill from '../components/gasBill/BannerGasBill'
 import GraphGasBill from '../components/gasBill/GraphGasBill'
 import HistoryGasBill from '../components/gasBill/HistoryGasBill'
 import TipGasBill from '../components/gasBill/TipGasBill'
+import GasBillSkeleton from '../components/gasBill/GasBillSkeleton'
 import ToastSuccess from '../components/_common/ToastSuccess'
 import HeaderSimple from '../components/_common/HeaderSimple'
 import IntroGasBillAdd from '../components/gasBillAdd/IntroGasBillAdd'
@@ -44,6 +45,8 @@ export default function GasBill() {
   const [records, setRecords] = useState([])
   const [toastTrigger, setToastTrigger] = useState(0)
   const [currentMonthNum, setCurrentMonthNum] = useState(0)
+  // 입력 완료로 리포트에 들어온 경우에만 섹션 등장 애니메이션 (초기 로딩은 스켈레톤 → 바로 표시)
+  const [animateReport, setAnimateReport] = useState(false)
 
   // 입력 폼 상태
   const [isValid, setIsValid] = useState(false)
@@ -115,11 +118,12 @@ export default function GasBill() {
   const handleSubmitSuccess = async () => {
     const hasRecord = await loadReport()
     if (!hasRecord) throw new Error('예측 결과를 불러오지 못했습니다.')
+    setAnimateReport(true)
     setStep(STEP.REPORT)
   }
 
-  // 분기 판정 전(step === null)엔 빈 렌더 — 이전 화면 깜빡임 방지
-  if (step === null) return null
+  // 분기 판정 전(step === null)엔 리포트 구조 그대로의 스켈레톤 — 이전 화면 깜빡임 방지
+  if (step === null) return <GasBillSkeleton />
 
   if (step === STEP.INTRO) {
     return <IntroGasBillAdd onComplete={() => setStep(STEP.INPUT)} />
@@ -140,11 +144,11 @@ export default function GasBill() {
   }
 
   return (
-    <div className='gasBill'>
+    <div className={`gasBill${animateReport ? ' gasBill--enter' : ''}`}>
       <ToastSuccess trigger={toastTrigger} text={`${currentMonthNum}월 가스비를 입력해주세요`} />
       <HeaderSimpleGasBill title={'가스비 예측'} onAdd={handleAdd} />
       <div className='gasBill-content'>
-        <BannerGasBill latest={latest} loading={false} />
+        <BannerGasBill latest={latest} />
         <GraphGasBill latest={latest} />
         <HistoryGasBill records={records} />
         <TipGasBill tips={latest?.tips} />

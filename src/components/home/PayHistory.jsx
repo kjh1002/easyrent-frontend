@@ -8,6 +8,7 @@ import '../../styles/home/PayHistory.css'
 import { getPaymentHistoryRecent } from '../../js/apis/contracts/pay'
 import { truncateMiddle } from '../../js/funtions/format/address'
 import { useAddressMaxLength } from '../../js/hooks/useAddressMaxLength'
+import PayHistorySkeleton from './PayHistorySkeleton'
 
 export default function PayHistory({ onOpenModal }) {
   const navigate = useNavigate()
@@ -15,14 +16,21 @@ export default function PayHistory({ onOpenModal }) {
   const addressMaxLength = useAddressMaxLength()
 
   useEffect(() => {
+    let cancelled = false
     const fetchPaymentHistoryRecent = async () => {
-      const data = await getPaymentHistoryRecent()
-      setPaymentHistory(data)
+      try {
+        const data = await getPaymentHistoryRecent()
+        if (!cancelled) setPaymentHistory(Array.isArray(data) ? data : [])
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[PayHistory] 최근 결제 내역 조회 실패:', error)
+        if (!cancelled) setPaymentHistory([])
+      }
     }
     fetchPaymentHistoryRecent()
+    return () => { cancelled = true }
   }, [])
 
-  if (paymentHistory === null) return null
+  if (paymentHistory === null) return <PayHistorySkeleton />
 
   const isEmpty = paymentHistory.length === 0
 

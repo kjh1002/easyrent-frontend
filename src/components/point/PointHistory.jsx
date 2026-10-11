@@ -3,18 +3,28 @@ import { useState, useEffect } from 'react'
 import { getPointHistory } from '../../js/apis/user/point'
 
 import pointIcon from '@img/benefit/pointIcon.svg'
+import PointHistorySkeleton from './PointHistorySkeleton'
 
 import '../../styles/point/PointHistory.css'
 
 export default function PointHistory({ filter = 'all' }) {
-  const [history, setHistory] = useState([])
+  // null = 불러오는 중, [] = 내역 없음
+  const [history, setHistory] = useState(null)
 
   useEffect(() => {
+    let cancelled = false
     const fetchHistory = async () => {
-      const data = await getPointHistory()
+      let data = []
+      try {
+        data = await getPointHistory()
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[PointHistory] 포인트 내역 조회 실패:', error)
+      }
+      if (cancelled) return
       setHistory(data)
     }
     fetchHistory()
+    return () => { cancelled = true }
   }, [])
 
   const formatDate = (dateString) => {
@@ -26,6 +36,8 @@ export default function PointHistory({ filter = 'all' }) {
     if (type === 'earn') return `+${amount.toLocaleString()}p`
     return `-${amount.toLocaleString()}p`
   }
+
+  if (history === null) return <PointHistorySkeleton />
 
   const filteredHistory = history.filter((item) => {
     if (filter === 'all') return true

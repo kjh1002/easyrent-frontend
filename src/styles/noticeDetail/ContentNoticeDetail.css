@@ -97,3 +97,29 @@
     }
   }
 }
+/* 스켈레톤: 제목/날짜/본문 줄 자리만 블록 */
+.noticeDetail-content.noticeDetail-skeleton {
+  .content-title .title-text {
+    .skeleton-name { width: 64vw; height: 4.8vw; }
+    .skeleton-date { width: 22vw; height: 3.7vw; }
+  }
+  .content-main .skeleton-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4vw;
+
+    .skeleton-line { height: 3.5vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .noticeDetail-content.noticeDetail-skeleton {
+    .content-title .title-text {
+      .skeleton-name { width: 240px; height: 18px; }
+      .skeleton-date { width: 84px; height: 14px; }
+    }
+    .content-main .skeleton-body {
+      gap: 9px;
+      .skeleton-line { height: 13px; }
+    }
+  }
+}

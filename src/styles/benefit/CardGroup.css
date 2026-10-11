@@ -207,3 +207,15 @@
     }
   }
 }
+/* ---- 스켈레톤 (CardGroupSkeleton) ---- */
+.benefit-cardGroup.cardGroup-skeleton {
+  .cardGroup-card .card-content {
+    .content-text .skeleton-amount { margin-top: 1.1vw; width: 24vw; height: 6.9vw; }
+    .content-button .button-detail { cursor: default; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .benefit-cardGroup.cardGroup-skeleton {
+    .cardGroup-card .card-content .content-text .skeleton-amount { margin-top: 4px; width: 90px; height: 26px; }
+  }
+}

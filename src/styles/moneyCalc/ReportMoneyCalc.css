@@ -4,7 +4,11 @@
   background-color: var(--color-gray-100);
   display: flex;
   flex-direction: column;
-  animation: reportFadeIn 0.4s ease forwards;
+
+  /* 저장 → 리포트 진입에서만 페이드 인. 스켈레톤 뒤 초기 표시는 바로 */
+  &.moneyCalcReport--enter {
+    animation: reportFadeIn 0.4s ease forwards;
+  }
 
   .moneyCalcReport-scroll {
     flex: 1 1 auto;
@@ -581,6 +585,80 @@
         border-radius: 16px;
         font-size: 16px;
       }
+    }
+  }
+}
+
+/* 스켈레톤: 배지 문구·헤드라인·비율/금액/칩·지출 항목·인사이트 문장 자리만 블록 */
+.moneyCalcReport.moneyCalcReport-skeleton {
+  .moneyCalcReport-banner {
+    .banner-badge .skeleton-badge { width: 26vw; height: 3.2vw; }
+    .banner-headline {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1vw;
+
+      .skeleton-headline { width: 42vw; height: 5.3vw; }
+      .skeleton-headlineAmount { width: 56vw; height: 7.4vw; }
+    }
+  }
+
+  .moneyCalcReport-grid {
+    .skeleton-fixedValue { width: 12vw; height: 5.3vw; }
+    .skeleton-cardValue { width: 26vw; height: 5.3vw; }
+    .skeleton-chip { width: 14vw; height: 5.3vw; border-radius: 8vw; }
+    .skeleton-highlight { width: 30vw; height: 4vw; }
+    .card--list .breakdown-item {
+      .skeleton-breakdownLabel { width: 14vw; height: 4.3vw; }
+      .skeleton-breakdownValue { width: 9vw; height: 4.3vw; }
+    }
+  }
+
+  .moneyCalcReport-insight {
+    .insight-card .skeleton-insightLines {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.9vw;
+
+      .skeleton-insightLine { width: 70vw; height: 3.7vw; }
+      .skeleton-insightLine:nth-child(2) { width: 48vw; }
+    }
+    .skeleton-tip { width: 86vw; height: 3.7vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .moneyCalcReport.moneyCalcReport-skeleton {
+    .moneyCalcReport-banner {
+      .banner-badge .skeleton-badge { width: 98px; height: 12px; }
+      .banner-headline {
+        gap: 8px;
+
+        .skeleton-headline { width: 158px; height: 20px; }
+        .skeleton-headlineAmount { width: 210px; height: 28px; }
+      }
+    }
+
+    .moneyCalcReport-grid {
+      .skeleton-fixedValue { width: 45px; height: 20px; }
+      .skeleton-cardValue { width: 98px; height: 20px; }
+      .skeleton-chip { width: 52px; height: 20px; border-radius: 30px; }
+      .skeleton-highlight { width: 112px; height: 14px; }
+      .card--list .breakdown-item {
+        .skeleton-breakdownLabel { width: 52px; height: 16px; }
+        .skeleton-breakdownValue { width: 34px; height: 16px; }
+      }
+    }
+
+    .moneyCalcReport-insight {
+      .insight-card .skeleton-insightLines {
+        gap: 7px;
+
+        .skeleton-insightLine { width: 260px; height: 14px; }
+        .skeleton-insightLine:nth-child(2) { width: 180px; }
+      }
+      .skeleton-tip { width: 320px; height: 14px; }
     }
   }
 }

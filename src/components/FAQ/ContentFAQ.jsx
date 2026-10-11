@@ -4,19 +4,35 @@ import arrowGray from '@img/home/chevron-right-gray.svg'
 
 import { getFAQDetail } from '../../js/apis/counsel/FAQ'
 
+import ContentFAQSkeleton from './ContentFAQSkeleton'
+
 import '../../styles/FAQ/ContentFAQ.css'
 
 export default function ContentFAQ({ id }) {
   const [faq, setFaq] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     const fetchFAQDetail = async () => {
-      const data = await getFAQDetail(id)
-      setFaq(data)
+      setLoading(true)
+      try {
+        const data = await getFAQDetail(id)
+        if (cancelled) return
+        setFaq(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ContentFAQ] FAQ 상세 조회 실패:', error)
+        if (cancelled) return
+        setFaq(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
     fetchFAQDetail()
+    return () => { cancelled = true }
   }, [id])
 
+  if (loading) return <ContentFAQSkeleton />
   if (!faq) return null
 
   return (

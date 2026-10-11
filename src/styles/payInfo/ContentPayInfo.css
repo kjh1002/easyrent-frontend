@@ -312,3 +312,41 @@
     }
   }
 }
+/* 스켈레톤: 배너·라벨·구분선·버튼은 실제 그대로, 주소/값 자리만 블록 */
+.payInfo-content.payInfo-skeleton .payInfo-container {
+  .container-title .title-main .title-text {
+    .skeleton-address { width: 55vw; height: 4.3vw; }
+    .skeleton-addressDetail { width: 30vw; height: 3.7vw; }
+  }
+  .container-main .container-info {
+    align-items: center;
+
+    .skeleton-name { width: 14vw; height: 4vw; }
+    .skeleton-account { width: 32vw; height: 4vw; }
+    .skeleton-alias { width: 18vw; height: 4vw; }
+    .skeleton-date { width: 22vw; height: 4vw; }
+    .skeleton-amount { width: 20vw; height: 4vw; }
+    .skeleton-fee { width: 16vw; height: 4vw; }
+    .skeleton-total { width: 24vw; height: 4vw; }
+    /* "결제 수수료 (N%)" 의 비율 자리: 라벨 옆 인라인 블록 */
+    .skeleton-feeRate { display: inline-block; vertical-align: middle; width: 9vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .payInfo-content.payInfo-skeleton .payInfo-container {
+    .container-title .title-main .title-text {
+      .skeleton-address { width: 206px; height: 16px; }
+      .skeleton-addressDetail { width: 112px; height: 14px; }
+    }
+    .container-main .container-info {
+      .skeleton-name { width: 52px; height: 15px; }
+      .skeleton-account { width: 120px; height: 15px; }
+      .skeleton-alias { width: 68px; height: 15px; }
+      .skeleton-date { width: 82px; height: 15px; }
+      .skeleton-amount { width: 75px; height: 15px; }
+      .skeleton-fee { width: 60px; height: 15px; }
+      .skeleton-total { width: 90px; height: 15px; }
+      .skeleton-feeRate { width: 34px; height: 12px; }
+    }
+  }
+}

@@ -225,3 +225,38 @@
     }
   }
 }
+/* 스켈레톤: 배너·카드·라벨·버튼은 실제 그대로, 주소/값 자리만 블록 */
+.payDetail-content.payDetail-skeleton {
+  .content-address .address-text {
+    .skeleton-address { width: 55vw; height: 4.3vw; }
+    .skeleton-addressDetail { width: 30vw; height: 3.7vw; }
+  }
+  .content-container .container-text {
+    .skeleton-payType { width: 24vw; height: 4.3vw; }
+    .skeleton-payDay { width: 16vw; height: 4.3vw; }
+    .skeleton-date { width: 22vw; height: 4.3vw; }
+    .skeleton-name { width: 14vw; height: 4.3vw; }
+    .skeleton-account { width: 32vw; height: 4.3vw; }
+    .skeleton-alias { width: 18vw; height: 4.3vw; }
+    .skeleton-amount { width: 20vw; height: 4.3vw; }
+    .skeleton-total { width: 24vw; height: 4.5vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .payDetail-content.payDetail-skeleton {
+    .content-address .address-text {
+      .skeleton-address { width: 206px; height: 16px; }
+      .skeleton-addressDetail { width: 112px; height: 14px; }
+    }
+    .content-container .container-text {
+      .skeleton-payType { width: 90px; height: 16px; }
+      .skeleton-payDay { width: 60px; height: 16px; }
+      .skeleton-date { width: 82px; height: 16px; }
+      .skeleton-name { width: 52px; height: 16px; }
+      .skeleton-account { width: 120px; height: 16px; }
+      .skeleton-alias { width: 68px; height: 16px; }
+      .skeleton-amount { width: 75px; height: 16px; }
+      .skeleton-total { width: 90px; height: 17px; }
+    }
+  }
+}

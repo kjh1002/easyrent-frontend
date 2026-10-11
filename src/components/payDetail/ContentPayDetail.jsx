@@ -5,26 +5,43 @@ import { getContractDetail } from '../../js/apis/contract'
 import iconHouse from '@img/home/house-icon.svg'
 import iconStore from '@img/home/store-icon.svg'
 import iconCheckBlue from '@img/signUp/check-circle-blue.svg'
+import ContentPayDetailSkeleton from './ContentPayDetailSkeleton'
 import '../../styles/payDetail/ContentPayDetail.css'
 
 export default function ContentPayDetail({ id, category, onDeleteClick, onStatusChange }) {
   const [detail, setDetail] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!id || !/^\d+$/.test(String(id))) return;
+    if (!id || !/^\d+$/.test(String(id))) {
+      setLoading(false);
+      return;
+    }
 
+    let cancelled = false
     const fetchDetail = async () => {
+      setLoading(true);
       try {
         const data = await getContractDetail(id);
+        if (cancelled) return
         setDetail(data);
         onStatusChange?.(data.status);
       } catch (error) {
-        console.error('계약 상세 정보 조회 실패:', error);
+        if (import.meta.env.DEV) console.debug('[ContentPayDetail] 계약 상세 정보 조회 실패:', error);
+        if (cancelled) return
+        setDetail(null);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchDetail();
+    return () => { cancelled = true }
   }, [id]);
+
+  if (loading) {
+    return <ContentPayDetailSkeleton category={category} />;
+  }
 
   if (!detail) {
     return null;

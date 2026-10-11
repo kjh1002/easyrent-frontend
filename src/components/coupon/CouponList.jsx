@@ -3,6 +3,7 @@ import couponBg from '@img/benefit/couponBg.svg'
 import couponBgOn from '@img/benefit/couponBgOn.svg'
 import couponBgGray from '@img/benefit/couponBgGray.svg'
 import { getAvailableCoupons, getUsedExpiredCoupons } from '../../js/apis/user/coupon'
+import CouponListSkeleton from './CouponListSkeleton'
 
 import '../../styles/coupon/CouponList.css'
 
@@ -43,18 +44,30 @@ const formatDiscountLabel = (coupon) => {
 }
 
 export default function CouponList({ selectedCoupon = null }) {
-  const [availableCoupons, setAvailableCoupons] = useState([])
-  const [usedCoupons, setUsedCoupons] = useState([])
+  // null = 불러오는 중, [] = 쿠폰 없음
+  const [availableCoupons, setAvailableCoupons] = useState(null)
+  const [usedCoupons, setUsedCoupons] = useState(null)
 
   useEffect(() => {
+    let cancelled = false
     const fetchCoupons = async () => {
-      const available = await getAvailableCoupons()
-      const usedExpired = await getUsedExpiredCoupons(7)
+      let available = []
+      let usedExpired = []
+      try {
+        available = await getAvailableCoupons()
+        usedExpired = await getUsedExpiredCoupons(7)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[CouponList] 쿠폰 목록 조회 실패:', error)
+      }
+      if (cancelled) return
       setAvailableCoupons(available)
       setUsedCoupons(usedExpired)
     }
     fetchCoupons()
+    return () => { cancelled = true }
   }, [])
+
+  if (availableCoupons === null || usedCoupons === null) return <CouponListSkeleton />
 
   return (
     <div className='coupon-couponList'>

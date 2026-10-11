@@ -109,3 +109,13 @@
     }
   }
 }
+
+/* 스켈레톤: 회차 시각 자리만 블록 (카드는 LottoLinesCardSkeleton) */
+.lottoRentRecords .lottoRentRecords-content .records-round.lottoRentRecords-skeleton {
+  .skeleton-time { width: 12vw; height: 3.9vw; margin: 0 auto; }
+}
+@media screen and (min-width: 690px) {
+  .lottoRentRecords .lottoRentRecords-content .records-round.lottoRentRecords-skeleton {
+    .skeleton-time { width: 44px; height: 14px; }
+  }
+}

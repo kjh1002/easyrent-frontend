@@ -8,19 +8,29 @@ import { getUserInfo } from '../../js/apis/user/info'
 import { formatEmailDisplay } from '../../js/funtions/format/email'
 
 import '../../styles/my/UserInfo.css'
+import UserInfoSkeleton from './UserInfoSkeleton'
 
 export default function UserInfo() {
   const [userInfo, setUserInfo] = useState(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    let cancelled = false
     const fetchUserInfo = async () => {
-      const data = await getUserInfo()
-      setUserInfo(data)
+      try {
+        const data = await getUserInfo()
+        if (!cancelled) setUserInfo(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[UserInfo] 회원 정보 조회 실패:', error)
+        if (!cancelled) setFailed(true)
+      }
     }
     fetchUserInfo()
+    return () => { cancelled = true }
   }, [])
 
-  if (!userInfo) return null
+  if (failed) return null
+  if (!userInfo) return <UserInfoSkeleton />
 
   return (
     <div className='my-info'>

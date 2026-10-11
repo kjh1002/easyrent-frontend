@@ -11,20 +11,7 @@ const formatLabel = (yyyymm) => {
   return m ? `${parseInt(m[2], 10)}월` : yyyymm
 }
 
-export default function BannerGasBill({ latest, loading }) {
-  if (loading && !latest) {
-    return (
-      <div className='gasBill-banner'>
-        <img src={imgBannerBg} alt='' className='banner-bg' />
-        <div className='banner-container'>
-          <div className='container-title'>
-            <p className='title-text'>예측 데이터를 불러오는 중...</p>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
+export default function BannerGasBill({ latest }) {
   if (!latest) {
     return (
       <div className='gasBill-banner'>

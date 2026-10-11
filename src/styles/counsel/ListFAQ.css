@@ -93,3 +93,18 @@
     }
   }
 }
+/* 스켈레톤: 카테고리·질문 자리만 블록 */
+.counsel-FAQ.listFAQ-skeleton {
+  .FAQ-questionList .questionList-question .question-text {
+    .skeleton-type { width: 12vw; height: 2.9vw; }
+    .skeleton-title { width: 50vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .counsel-FAQ.listFAQ-skeleton {
+    .FAQ-questionList .questionList-question .question-text {
+      .skeleton-type { width: 45px; height: 11px; }
+      .skeleton-title { width: 188px; height: 12px; }
+    }
+  }
+}

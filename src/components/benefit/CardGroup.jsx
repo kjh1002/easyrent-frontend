@@ -3,6 +3,7 @@ import cardBg from '@img/benefit/cardBg.svg'
 import infoIcon from '@img/benefit/infoIcon.svg'
 import ModalPointInfo from './ModalPointInfo'
 import { getPoints, getCoupons } from '../../js/apis/user/point'
+import CardGroupSkeleton from './CardGroupSkeleton'
 
 import '../../styles/benefit/CardGroup.css'
 import { Link } from 'react-router-dom'
@@ -11,15 +12,24 @@ export default function CardGroup() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [points, setPoints] = useState(null)
   const [couponCount, setCouponCount] = useState(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    let cancelled = false
     const fetchData = async () => {
-      const pointData = await getPoints()
-      const couponData = await getCoupons()
-      setPoints(pointData.totalPoints)
-      setCouponCount(couponData.length)
+      try {
+        // 포인트·쿠폰은 서로 독립이므로 병렬 조회 (느린 네트워크에서 대기 시간 절반)
+        const [pointData, couponData] = await Promise.all([getPoints(), getCoupons()])
+        if (cancelled) return
+        setPoints(pointData.totalPoints)
+        setCouponCount(couponData.length)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[CardGroup] 포인트/쿠폰 조회 실패:', error)
+        if (!cancelled) setFailed(true)
+      }
     }
     fetchData()
+    return () => { cancelled = true }
   }, [])
 
   const handleInfoClick = () => {
@@ -30,7 +40,8 @@ export default function CardGroup() {
     setIsModalOpen(false)
   }
 
-  if (points === null) return null
+  if (failed) return null
+  if (points === null) return <CardGroupSkeleton />
 
   const formatNumber = (num) => {
     return num.toLocaleString()

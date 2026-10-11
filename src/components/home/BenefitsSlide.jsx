@@ -4,20 +4,29 @@ import { getBenefits } from '../../js/apis/ad/notification'
 import { autoSlide, touchSlide, slideTransition } from '../../js/funtions/animation/slideTransition'
 import '../../styles/home/BenefitsSlide.css'
 import { resolveAdIcon } from '../../js/funtions/adIcon'
+import BenefitsSlideSkeleton from './BenefitsSlideSkeleton'
 
 export default function BenefitsSlide() {
-  const [benefits, setBenefits] = useState([])
+  // null: 로딩 중 / []: 혜택 없음
+  const [benefits, setBenefits] = useState(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const contentRef = useRef(null)
   const sliderRef = useRef(null)
   const autoSlideCleanupRef = useRef(null)
 
   useEffect(() => {
+    let cancelled = false
     const fetchBenefits = async () => {
-      const data = await getBenefits()
-      setBenefits(data)
+      try {
+        const data = await getBenefits()
+        if (!cancelled) setBenefits(Array.isArray(data) ? data : [])
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[BenefitsSlide] 혜택 조회 실패:', error)
+        if (!cancelled) setBenefits([])
+      }
     }
     fetchBenefits()
+    return () => { cancelled = true }
   }, [])
 
   const startAutoSlide = (length) => {
@@ -30,14 +39,16 @@ export default function BenefitsSlide() {
     })
   }
 
-  useEffect(() => {
-    if (benefits.length === 0) return
-    startAutoSlide(benefits.length)
-    return () => autoSlideCleanupRef.current?.()
-  }, [benefits.length])
+  const benefitCount = benefits?.length ?? 0
 
   useEffect(() => {
-    if (benefits.length === 0) return
+    if (benefitCount === 0) return
+    startAutoSlide(benefitCount)
+    return () => autoSlideCleanupRef.current?.()
+  }, [benefitCount])
+
+  useEffect(() => {
+    if (benefitCount === 0) return
 
     return touchSlide({
       el: sliderRef.current,
@@ -47,7 +58,7 @@ export default function BenefitsSlide() {
           direction: 'next',
           onMidpoint: () => setCurrentIndex(prev => (prev + 1) % benefits.length),
         })
-        startAutoSlide(benefits.length)
+        startAutoSlide(benefitCount)
       },
       onPrev: () => {
         slideTransition({
@@ -55,10 +66,12 @@ export default function BenefitsSlide() {
           direction: 'back',
           onMidpoint: () => setCurrentIndex(prev => (prev - 1 + benefits.length) % benefits.length),
         })
-        startAutoSlide(benefits.length)
+        startAutoSlide(benefitCount)
       },
     })
-  }, [benefits.length])
+  }, [benefitCount])
+
+  if (benefits === null) return <BenefitsSlideSkeleton />
 
   const benefit = benefits[currentIndex]
 

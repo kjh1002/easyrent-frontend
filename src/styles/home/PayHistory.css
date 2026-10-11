@@ -260,3 +260,24 @@
     }
   }
 }
+/* ---- 스켈레톤 (PayHistorySkeleton) ---- */
+.home-paymentHistory.paymentHistory-skeleton {
+  .paymentHistory-header .skeleton-more { width: 14vw; height: 3.5vw; }
+  .paymentHistory-list .list-item .item-row {
+    .skeleton-address { width: 40vw; height: 3.2vw; }
+    .skeleton-amount { width: 18vw; height: 3.2vw; }
+    .skeleton-date { width: 22vw; height: 3.2vw; }
+    .skeleton-status { width: 13vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .home-paymentHistory.paymentHistory-skeleton {
+    .paymentHistory-header .skeleton-more { width: 52px; height: 13px; }
+    .paymentHistory-list .list-item .item-row {
+      .skeleton-address { width: 150px; height: 12px; }
+      .skeleton-amount { width: 68px; height: 12px; }
+      .skeleton-date { width: 82px; height: 12px; }
+      .skeleton-status { width: 49px; height: 12px; }
+    }
+  }
+}

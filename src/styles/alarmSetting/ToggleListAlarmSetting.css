@@ -207,3 +207,29 @@
     }
   }
 }
+/* 스켈레톤: 그룹명·그룹 설명·항목명·항목 설명 자리만 블록 (토글은 실제 모양, 동작 없음) */
+.alarmSetting-toggleList.toggleListAlarmSetting-skeleton {
+  .toggleList-container {
+    .toggleList-title .skeleton-title { width: 18vw; height: 4.3vw; margin: 1.9vw 0; }
+    .skeleton-description { width: 56vw; height: 3.7vw; }
+    .toggleList-toggle .toggle-container {
+      .container-text {
+        .skeleton-name { width: 34vw; height: 3.7vw; }
+        .skeleton-itemDescription { width: 42vw; height: 3.2vw; }
+      }
+      .toggle-button { cursor: default; }
+    }
+  }
+}
+@media screen and (min-width: 690px) {
+  .alarmSetting-toggleList.toggleListAlarmSetting-skeleton {
+    .toggleList-container {
+      .toggleList-title .skeleton-title { width: 68px; height: 16px; margin: 7px 0; }
+      .skeleton-description { width: 210px; height: 14px; }
+      .toggleList-toggle .toggle-container .container-text {
+        .skeleton-name { width: 128px; height: 14px; }
+        .skeleton-itemDescription { width: 158px; height: 12px; }
+      }
+    }
+  }
+}

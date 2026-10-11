@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { getContractDetail } from '../../js/apis/contracts/contracts'
 import { getMyProfile } from '../../js/apis/user/info'
 import iconSuccess from '@img/pay/iconSuccess.svg'
+import ContentContractDetailSkeleton from './ContentContractDetailSkeleton'
 
 import '../../styles/payContractDetail/ContentContractDetail.css'
 
@@ -10,20 +11,37 @@ export default function ContentContractDetail({ onReviewStatusChange, onContract
   const { id } = useParams()
   const [contractData, setContractData] = useState(null)
   const [userName, setUserName] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     const load = async () => {
-      const [data, user] = await Promise.all([
-        getContractDetail(id),
-        getMyProfile().catch(() => null),
-      ])
-      setContractData(data)
-      setUserName(user?.name ?? null)
-      onReviewStatusChange?.(data.isUnderReview)
-      onContractDataChange?.(data)
+      setLoading(true)
+      try {
+        const [data, user] = await Promise.all([
+          getContractDetail(id),
+          getMyProfile().catch(() => null),
+        ])
+        if (cancelled) return
+        setContractData(data)
+        setUserName(user?.name ?? null)
+        onReviewStatusChange?.(data.isUnderReview)
+        onContractDataChange?.(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ContentContractDetail] 계약 상세 조회 실패:', error)
+        if (cancelled) return
+        setContractData(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
     load()
+    return () => { cancelled = true }
   }, [id])
+
+  if (loading) {
+    return <ContentContractDetailSkeleton />
+  }
 
   if (!contractData) {
     return null

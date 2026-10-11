@@ -5,6 +5,7 @@ import IntroMoneyCalc from '../components/moneyCalc/IntroMoneyCalc'
 import SalaryMoneyCalc from '../components/moneyCalc/SalaryMoneyCalc'
 import MainMoneyCalc from '../components/moneyCalc/MainMoneyCalc'
 import ReportMoneyCalc from '../components/moneyCalc/ReportMoneyCalc'
+import ReportMoneyCalcSkeleton from '../components/moneyCalc/ReportMoneyCalcSkeleton'
 import RecordsListMoneyCalc from '../components/moneyCalc/RecordsListMoneyCalc'
 import SavingsListMoneyCalc from '../components/moneyCalc/SavingsListMoneyCalc'
 import { getRecord, getRecords } from '../js/apis/moneyCalc/moneyCalc'
@@ -28,6 +29,8 @@ export default function MoneyCalc() {
   const [step, setStep] = useState(null) // null = 초기 분기 판정 중
   const [salary, setSalary] = useState(0)
   const [reportData, setReportData] = useState(null)
+  // 저장으로 리포트에 들어온 경우에만 페이드 인 (초기 로딩·서브 화면 복귀는 바로 표시)
+  const [animateReport, setAnimateReport] = useState(false)
 
   // 진입 시 사용자 상태 기반 분기:
   // - 기록 없음 → INTRO
@@ -73,6 +76,7 @@ export default function MoneyCalc() {
 
   const handleSave = (data) => {
     setReportData(data)
+    setAnimateReport(true)
     setStep(STEP.REPORT)
   }
 
@@ -91,9 +95,12 @@ export default function MoneyCalc() {
   }
   const handleViewRecords = () => setStep(STEP.RECORDS)
   const handleViewSavings = () => setStep(STEP.SAVINGS)
-  const handleSubpageBack = () => setStep(STEP.REPORT)
+  const handleSubpageBack = () => {
+    setAnimateReport(false)
+    setStep(STEP.REPORT)
+  }
 
-  if (step === null) return null // 분기 판정 전 빈 화면
+  if (step === null) return <ReportMoneyCalcSkeleton /> // 분기 판정 전: 리포트 구조 그대로의 스켈레톤
 
   if (step === STEP.INTRO) {
     return <IntroMoneyCalc onComplete={handleIntroComplete} />
@@ -126,6 +133,7 @@ export default function MoneyCalc() {
   return (
     <ReportMoneyCalc
       data={reportData}
+      animateEntry={animateReport}
       onBack={handleReportBack}
       onEdit={handleReportEdit}
       onReset={handleReportReset}

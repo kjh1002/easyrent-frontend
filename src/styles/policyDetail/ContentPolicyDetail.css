@@ -253,3 +253,29 @@
     }
   }
 }
+/* 스켈레톤: 제목·날짜·본문 줄 자리만 블록 */
+.policyDetail-content.policyDetail-skeleton {
+  .content-info {
+    .skeleton-title { width: 48vw; height: 4.3vw; margin-bottom: 1.6vw; }
+    .skeleton-date { width: 30vw; height: 3.7vw; }
+  }
+  .content-policy .policy-text .skeleton-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.1vw; /* line-height 1.6 기준 줄 간격 */
+
+    .skeleton-line { height: 3.5vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .policyDetail-content.policyDetail-skeleton {
+    .content-info {
+      .skeleton-title { width: 180px; height: 16px; margin-bottom: 6px; }
+      .skeleton-date { width: 112px; height: 14px; }
+    }
+    .content-policy .policy-text .skeleton-body {
+      gap: 8px;
+      .skeleton-line { height: 13px; }
+    }
+  }
+}

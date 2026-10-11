@@ -85,3 +85,8 @@
     }
   }
 }
+/* 스켈레톤: 이전/다음 글 제목 자리만 블록 */
+.noticeDetail-navigator .navigator-button .button-text .skeleton-title { width: 48vw; height: 3.7vw; }
+@media screen and (min-width: 690px) {
+  .noticeDetail-navigator .navigator-button .button-text .skeleton-title { width: 180px; height: 14px; }
+}

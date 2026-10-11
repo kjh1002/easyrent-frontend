@@ -131,3 +131,24 @@
     }
   }
 }
+/* 스켈레톤: 소셜 배지·이름·이메일·휴대폰·생년월일 값 자리만 블록 */
+.myDetail-buttonList.buttonListMyDetail-skeleton {
+  .buttonList-container .container-button .button-info {
+    .skeleton-badge { width: 14.1vw; height: 6.4vw; }
+    .skeleton-name { width: 14vw; height: 3.2vw; }
+    .skeleton-email { width: 36vw; height: 3.2vw; }
+    .skeleton-phone { width: 26vw; height: 3.2vw; }
+    .skeleton-birth { width: 28vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .myDetail-buttonList.buttonListMyDetail-skeleton {
+    .buttonList-container .container-button .button-info {
+      .skeleton-badge { width: 53px; height: 24px; }
+      .skeleton-name { width: 52px; height: 12px; }
+      .skeleton-email { width: 135px; height: 12px; }
+      .skeleton-phone { width: 98px; height: 12px; }
+      .skeleton-birth { width: 105px; height: 12px; }
+    }
+  }
+}

@@ -237,3 +237,21 @@
     }
   }
 }
+
+/* 스켈레톤: y축 라벨·막대·월 라벨 자리만 블록 */
+.gasBill.gasBill-skeleton .gasBill-graph .graph-content {
+  .graph-yaxis .skeleton-axis { width: 6vw; height: 3.2vw; }
+  .graph-chart .chart-bars .bar-group {
+    .skeleton-bar { width: 100%; border-radius: 1.3vw 1.3vw 0 0; }
+    .skeleton-barLabel { width: 6vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .gasBill.gasBill-skeleton .gasBill-graph .graph-content {
+    .graph-yaxis .skeleton-axis { width: 22px; height: 12px; }
+    .graph-chart .chart-bars .bar-group {
+      .skeleton-bar { border-radius: 5px 5px 0 0; }
+      .skeleton-barLabel { width: 22px; height: 12px; }
+    }
+  }
+}

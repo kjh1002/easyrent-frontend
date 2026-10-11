@@ -26,17 +26,25 @@ const badgeToneClass = (status) => {
   return 'banner-badge--danger'
 }
 
-export default function ReportMoneyCalc({ data, onBack, onEdit, onReset, onViewRecords, onViewSavings }) {
-  const [monthlyFlow, setMonthlyFlow] = useState([])
+export default function ReportMoneyCalc({ data, animateEntry = false, onBack, onEdit, onReset, onViewRecords, onViewSavings }) {
+  // null = 불러오는 중, [] = 기록 없음
+  const [monthlyFlow, setMonthlyFlow] = useState(null)
 
   useEffect(() => {
-    getRecords()
-      .then((records) => {
-        setMonthlyFlow(
-          records.map((r) => ({ yearMonth: r.yearMonth, available: r.available })),
-        )
-      })
-      .catch(() => setMonthlyFlow([]))
+    let cancelled = false
+    ;(async () => {
+      let flow = []
+      try {
+        const records = await getRecords()
+        flow = records.map((r) => ({ yearMonth: r.yearMonth, available: r.available }))
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ReportMoneyCalc] 월별 기록 조회 실패:', error)
+      }
+      if (!cancelled) setMonthlyFlow(flow)
+    })()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   if (!data) {
@@ -58,7 +66,7 @@ export default function ReportMoneyCalc({ data, onBack, onEdit, onReset, onViewR
   }
 
   return (
-    <div className='moneyCalcReport'>
+    <div className={`moneyCalcReport${animateEntry ? ' moneyCalcReport--enter' : ''}`}>
       <header className='headerSimple'>
         <button className='headerSimple-back' onClick={onBack}>
           <img className='back-image' src={iconBack} alt='뒤로가기' />
@@ -111,7 +119,11 @@ export default function ReportMoneyCalc({ data, onBack, onEdit, onReset, onViewR
           <div className='grid-row'>
             <div className='card card--chart'>
               <p className='card-title'>여유 자금 흐름</p>
-              <MoneyFlowChart records={monthlyFlow} currentYearMonth={data.yearMonth} />
+              <MoneyFlowChart
+                records={monthlyFlow ?? []}
+                currentYearMonth={data.yearMonth}
+                loading={monthlyFlow === null}
+              />
             </div>
 
             <div className='card card--list'>

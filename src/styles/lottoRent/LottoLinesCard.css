@@ -189,3 +189,13 @@
     }
   }
 }
+
+/* 스켈레톤: 번호 공 자리만 원형 블록 (.number 와 같은 크기) */
+.lottoLinesCard.lottoLinesCard-skeleton .card-lines .line .line-numbers {
+  .skeleton-number { width: 8.9vw; height: 8.9vw; }
+}
+@media screen and (min-width: 690px) {
+  .lottoLinesCard.lottoLinesCard-skeleton .card-lines .line .line-numbers {
+    .skeleton-number { width: 32px; height: 32px; }
+  }
+}

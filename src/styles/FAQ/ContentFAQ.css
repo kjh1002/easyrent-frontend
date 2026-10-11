@@ -124,3 +124,29 @@
     }
   }
 }
+/* 스켈레톤: 질문·카테고리·답변 줄 자리만 블록 */
+.FAQ-content.contentFAQ-skeleton {
+  .content-title {
+    .skeleton-question { width: 70vw; height: 4.3vw; margin-bottom: 2.4vw; }
+    .skeleton-type { width: 16vw; height: 3.7vw; }
+  }
+  .content-answer .skeleton-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4vw;
+
+    .skeleton-line { height: 3.5vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .FAQ-content.contentFAQ-skeleton {
+    .content-title {
+      .skeleton-question { width: 262px; height: 16px; margin-bottom: 9px; }
+      .skeleton-type { width: 60px; height: 14px; }
+    }
+    .content-answer .skeleton-body {
+      gap: 9px;
+      .skeleton-line { height: 13px; }
+    }
+  }
+}

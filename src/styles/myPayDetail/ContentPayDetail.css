@@ -359,3 +359,66 @@
     }
   }
 }
+/* 스켈레톤: 금액/상태 배지/결제번호/각 카드 값 자리만 블록 */
+.payDetail-content.payDetail-skeleton {
+  .payDetail-summary {
+    .payDetail-summaryTop {
+      .skeleton-amount { width: 36vw; height: 6.9vw; }
+      .skeleton-badge { width: 17.3vw; height: 7.5vw; border-radius: 999px; }
+    }
+    .skeleton-id { width: 40vw; height: 3.2vw; margin-bottom: 4vw; }
+  }
+
+  .payDetail-card .payDetail-cardBody {
+    .payDetail-cardRow {
+      align-items: center;
+
+      .skeleton-value { height: 4vw; }
+      .skeleton-type { width: 16vw; }
+      .skeleton-datetime { width: 40vw; }
+      .skeleton-day { width: 14vw; }
+      .skeleton-method { width: 14vw; }
+      .skeleton-number { width: 36vw; }
+      .skeleton-approval { width: 22vw; }
+      .skeleton-money { width: 20vw; }
+      .skeleton-fee { width: 16vw; }
+      .skeleton-name { width: 14vw; }
+      .skeleton-address { width: 52vw; }
+      .skeleton-bank { width: 16vw; }
+    }
+    .payDetail-cardTotal {
+      .skeleton-total { width: 26vw; height: 5.3vw; }
+    }
+  }
+}
+@media screen and (min-width: 690px) {
+  .payDetail-content.payDetail-skeleton {
+    .payDetail-summary {
+      .payDetail-summaryTop {
+        .skeleton-amount { width: 135px; height: 26px; }
+        .skeleton-badge { width: 65px; height: 28px; }
+      }
+      .skeleton-id { width: 150px; height: 12px; margin-bottom: 15px; }
+    }
+
+    .payDetail-card .payDetail-cardBody {
+      .payDetail-cardRow {
+        .skeleton-value { height: 16px; }
+        .skeleton-type { width: 60px; }
+        .skeleton-datetime { width: 150px; }
+        .skeleton-day { width: 52px; }
+        .skeleton-method { width: 52px; }
+        .skeleton-number { width: 135px; }
+        .skeleton-approval { width: 82px; }
+        .skeleton-money { width: 75px; }
+        .skeleton-fee { width: 60px; }
+        .skeleton-name { width: 52px; }
+        .skeleton-address { width: 195px; }
+        .skeleton-bank { width: 60px; }
+      }
+      .payDetail-cardTotal {
+        .skeleton-total { width: 98px; height: 20px; }
+      }
+    }
+  }
+}

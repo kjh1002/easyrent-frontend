@@ -47,3 +47,20 @@
     }
   }
 }
+
+/* 스켈레톤: 결제 정보 로딩 중 버튼 안 금액 자리 (비활성 회색 버튼 위라 한 단계 진하게) */
+.payProceed-navigator .navigator-button .skeleton-navAmount {
+  display: inline-block;
+  vertical-align: middle;
+  width: 18vw;
+  height: 4.3vw;
+  margin-right: 0.5vw;
+  background-color: var(--color-gray-400);
+}
+@media screen and (min-width: 690px) {
+  .payProceed-navigator .navigator-button .skeleton-navAmount {
+    width: 68px;
+    height: 16px;
+    margin-right: 2px;
+  }
+}

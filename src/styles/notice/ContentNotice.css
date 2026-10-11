@@ -1,6 +1,5 @@
 .notice-content {
   padding: 4.3vw;
-  animation: noticeContentFadeIn 0.25s ease;
 
   .notice-noticeList {
     width: 100%;
@@ -48,16 +47,6 @@
   }
 }
 
-@keyframes noticeContentFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
@@ -90,5 +79,18 @@
         }
       }
     }
+  }
+}
+/* 스켈레톤: 카드 치수는 그대로, 제목/날짜 자리만 블록 */
+.notice-content.notice-skeleton {
+  .notice-noticeList .notice-container {
+    .container-title .skeleton-title { width: 58vw; height: 3.7vw; }
+    .skeleton-date { width: 20vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .notice-content.notice-skeleton .notice-noticeList .notice-container {
+    .container-title .skeleton-title { width: 220px; height: 14px; }
+    .skeleton-date { width: 76px; height: 12px; }
   }
 }

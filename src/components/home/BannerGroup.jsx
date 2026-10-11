@@ -4,6 +4,7 @@ import Banner from './Banner'
 import BannerInit from './BannerInit'
 import BannerLast from './BannerLast'
 import ToastFail from '../_common/ToastFail'
+import BannerGroupSkeleton from './BannerGroupSkeleton'
 import imgChevronRightBlue from '@img/home/chevron-right-blue.svg'
 import { getContracts, getDraftRent } from '../../js/apis/contracts/contracts'
 import { touchSlide } from '../../js/funtions/animation/slideTransition'
@@ -53,22 +54,31 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
 
   // api 호출
   useEffect(() => {
+    let cancelled = false
     const fetchContracts = async () => {
-      const [data, draft] = await Promise.all([
-        getContracts(),
-        getDraftRent().catch(() => null),
-      ])
-      const draftEntry = buildFormDraftEntry(draft)
-      const merged = draftEntry ? [draftEntry, ...(data.addresses ?? [])] : (data.addresses ?? [])
-      setAddresses(sortHeroCards(merged))
-      setFeeRate(data.feeRate)
+      try {
+        const [data, draft] = await Promise.all([
+          getContracts(),
+          getDraftRent().catch(() => null),
+        ])
+        if (cancelled) return
+        const draftEntry = buildFormDraftEntry(draft)
+        const merged = draftEntry ? [draftEntry, ...(data.addresses ?? [])] : (data.addresses ?? [])
+        setAddresses(sortHeroCards(merged))
+        setFeeRate(data.feeRate)
+      } catch (error) {
+        // 실패 시 스켈레톤이 영구히 남지 않도록 빈 상태(첫 결제 안내 배너)로 전환
+        if (import.meta.env.DEV) console.debug('[BannerGroup] 계약 목록 조회 실패:', error)
+        if (!cancelled) setAddresses([])
+      }
 
       const cachedMinRate = getMinFeeRateFromStorage()
-      if (typeof cachedMinRate === 'number') {
+      if (typeof cachedMinRate === 'number' && !cancelled) {
         setMinFeeRateLocal(cachedMinRate)
       }
     }
     fetchContracts()
+    return () => { cancelled = true }
   }, [])
 
   const hasPaid = addresses !== null && addresses.length > 0
@@ -121,7 +131,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
     })
   }, [currentIndex, totalBanners])
 
-  if (addresses === null) return null
+  if (addresses === null) return <BannerGroupSkeleton />
 
   const isFirst = currentIndex === 0
   const isLast = currentIndex === totalBanners - 1

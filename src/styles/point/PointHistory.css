@@ -1,6 +1,5 @@
 .point-history {
   width: 100%;
-  animation: pointHistoryFadeIn 0.25s ease;
 
   .history-empty {
     width: calc(100% - 8.5vw);
@@ -105,23 +104,6 @@
   }
 }
 
-@keyframes pointHistoryFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pointHistoryFadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
@@ -180,6 +162,27 @@
           font-size: 20px;
         }
       }
+    }
+  }
+}
+/* 스켈레톤: 내역 설명/날짜/포인트 자리만 블록 */
+.point-history.pointHistory-skeleton {
+  .history-historyList .historyList-content {
+    .content-text {
+      .skeleton-title { width: 36vw; height: 3.7vw; }
+      .skeleton-date { width: 24vw; height: 3.2vw; }
+    }
+    .skeleton-value { width: 18vw; height: 5.3vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .point-history.pointHistory-skeleton {
+    .history-historyList .historyList-content {
+      .content-text {
+        .skeleton-title { width: 135px; height: 14px; }
+        .skeleton-date { width: 90px; height: 12px; }
+      }
+      .skeleton-value { width: 68px; height: 20px; }
     }
   }
 }

@@ -298,3 +298,26 @@
     }
   }
 }
+/* 스켈레톤: 쿠폰 배경·할인 원은 실제 그대로, 제목/설명/기간/할인값 자리만 블록 */
+.pay-modalCalCoupon .modalCalCoupon-content .content-couponList.modalCalCoupon-skeleton .list-container .list-card {
+  .card-info {
+    .info-text {
+      .skeleton-title { width: 36vw; height: 3.7vw; }
+      .skeleton-description { width: 28vw; height: 3.2vw; }
+    }
+    .skeleton-expiry { width: 24vw; height: 2.9vw; }
+  }
+  .card-discount .skeleton-discount { width: 8vw; height: 4.3vw; }
+}
+@media screen and (min-width: 690px) {
+  .pay-modalCalCoupon .modalCalCoupon-content .content-couponList.modalCalCoupon-skeleton .list-container .list-card {
+    .card-info {
+      .info-text {
+        .skeleton-title { width: 135px; height: 14px; }
+        .skeleton-description { width: 105px; height: 12px; }
+      }
+      .skeleton-expiry { width: 90px; height: 11px; }
+    }
+    .card-discount .skeleton-discount { width: 30px; height: 16px; }
+  }
+}

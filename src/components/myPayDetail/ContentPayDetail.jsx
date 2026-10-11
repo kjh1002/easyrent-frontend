@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { getPaymentDetail } from '../../js/apis/contracts/pay'
+import ContentPayDetailSkeleton from './MyPayDetailSkeleton'
 
 import '../../styles/myPayDetail/ContentPayDetail.css'
 
@@ -30,15 +31,30 @@ const formatAmount = (amount) => amount.toLocaleString() + '원'
 export default function ContentPayDetail({ onCancelClick }) {
   const { id } = useParams()
   const [detail, setDetail] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     const fetchDetail = async () => {
-      const data = await getPaymentDetail(id)
-      setDetail(data)
+      setLoading(true)
+      try {
+        const data = await getPaymentDetail(id)
+        if (cancelled) return
+        setDetail(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ContentPayDetail] 결제 상세 조회 실패:', error)
+        if (cancelled) return
+        setDetail(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
     fetchDetail()
+    return () => { cancelled = true }
   }, [id])
 
+  if (loading) return <ContentPayDetailSkeleton />
+  // 조회 실패 시에는 아무것도 그리지 않음
   if (!detail) return null
 
   const isCancelled = detail.status === 'cancelled'

@@ -613,3 +613,58 @@
     }
   }
 }
+/* 스켈레톤: 라벨·카드·입력창·버튼은 실제 그대로, 결제 정보 값 자리만 블록 */
+.payProceed-content.payProceed-skeleton {
+  .content-header .skeleton-scheduleType { width: 40vw; height: 4vw; }
+
+  .content-infoGroup .infoGroup-info {
+    .info-contentGroup {
+      .info-content {
+        .skeleton-name { width: 14vw; height: 4.3vw; }
+        .skeleton-account { width: 32vw; height: 4.3vw; }
+        .skeleton-payType { width: 20vw; height: 4.3vw; }
+        .skeleton-date { width: 22vw; height: 4.3vw; }
+        .skeleton-amount { width: 20vw; height: 4.3vw; }
+        .skeleton-fee { width: 16vw; height: 4.3vw; }
+        /* "수수료(N%)" 의 비율 자리: 라벨 옆 인라인 블록 */
+        .skeleton-feeRate { display: inline-block; vertical-align: middle; width: 9vw; height: 3.5vw; margin-left: 1vw; }
+      }
+      .info-badge .skeleton-feeTotal { width: 18vw; height: 3.7vw; }
+    }
+
+    .info-buttonGroup .buttonGroup-container {
+      .buttonGroup-text .skeleton-points { width: 18vw; height: 3.5vw; }
+      /* 쿠폰 입력창 안: 실제 텍스트 줄 높이를 유지하도록 위아래 여백 */
+      .buttonGroup-content .content-input--coupon .skeleton-coupon { width: 28vw; height: 4.3vw; margin: 0.45vw auto; }
+    }
+
+    .info-total .skeleton-total { width: 32vw; height: 6.4vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .payProceed-content.payProceed-skeleton {
+    .content-header .skeleton-scheduleType { width: 150px; height: 15px; }
+
+    .content-infoGroup .infoGroup-info {
+      .info-contentGroup {
+        .info-content {
+          .skeleton-name { width: 52px; height: 16px; }
+          .skeleton-account { width: 120px; height: 16px; }
+          .skeleton-payType { width: 75px; height: 16px; }
+          .skeleton-date { width: 82px; height: 16px; }
+          .skeleton-amount { width: 75px; height: 16px; }
+          .skeleton-fee { width: 60px; height: 16px; }
+          .skeleton-feeRate { width: 34px; height: 13px; margin-left: 4px; }
+        }
+        .info-badge .skeleton-feeTotal { width: 68px; height: 14px; }
+      }
+
+      .info-buttonGroup .buttonGroup-container {
+        .buttonGroup-text .skeleton-points { width: 68px; height: 13px; }
+        .buttonGroup-content .content-input--coupon .skeleton-coupon { width: 105px; height: 16px; margin: 1.5px auto; }
+      }
+
+      .info-total .skeleton-total { width: 120px; height: 24px; }
+    }
+  }
+}

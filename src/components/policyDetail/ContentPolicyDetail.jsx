@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
+import ContentPolicyDetailSkeleton from './ContentPolicyDetailSkeleton'
+
 import '../../styles/policyDetail/ContentPolicyDetail.css'
 import { getPolicyDetail } from '../../js/apis/counsel/policy'
 
@@ -228,15 +230,29 @@ function parseMarkdown(content) {
 export default function ContentPolicyDetail() {
   const { code } = useParams()
   const [policy, setPolicy] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     const fetchPolicyDetail = async () => {
-      const data = await getPolicyDetail(code)
-      setPolicy(data)
+      setLoading(true)
+      try {
+        const data = await getPolicyDetail(code)
+        if (cancelled) return
+        setPolicy(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ContentPolicyDetail] 약관 상세 조회 실패:', error)
+        if (cancelled) return
+        setPolicy(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
     fetchPolicyDetail()
+    return () => { cancelled = true }
   }, [code])
 
+  if (loading) return <ContentPolicyDetailSkeleton />
   if (!policy) return null
 
   return (

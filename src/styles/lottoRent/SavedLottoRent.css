@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
 
-  .savedLottoRent-loading,
   .savedLottoRent-error {
     margin-top: 5.5vw;
     padding: 8vw 4.4vw;
@@ -209,7 +208,6 @@
     width: 690px;
     padding: 57px 16px 32px 16px;
 
-    .savedLottoRent-loading,
     .savedLottoRent-error {
       margin-top: 20px;
       padding: 30px 16px;
@@ -285,6 +283,28 @@
           margin-left: 10px;
         }
       }
+    }
+  }
+}
+
+/* 스켈레톤: 일시·줄 수·번호 공 자리만 블록 */
+.savedRoundCard.savedRoundCard-skeleton {
+  .savedRoundCard-header {
+    .skeleton-date { width: 36vw; height: 3.9vw; }
+    .skeleton-count { width: 7vw; height: 3.9vw; }
+  }
+  .savedRoundCard-lines .line .line-numbers {
+    .skeleton-number { width: 8.9vw; height: 8.9vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .savedRoundCard.savedRoundCard-skeleton {
+    .savedRoundCard-header {
+      .skeleton-date { width: 135px; height: 14px; }
+      .skeleton-count { width: 26px; height: 14px; }
+    }
+    .savedRoundCard-lines .line .line-numbers {
+      .skeleton-number { width: 32px; height: 32px; }
     }
   }
 }

@@ -1,0 +1,68 @@
+/* 스켈레톤 UI 공통 스타일
+ * - 카드(흰 배경) 안: 기본 토큰(gray-200 → gray-100 하이라이트)
+ * - 페이지 배경(gray-180) 위에 바로 올라가는 경우: .skeleton.on-surface 로 한 단계 진하게
+ */
+.skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-gray-200);
+  border-radius: 1.6vw;
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent 0%, var(--overlay-white-60) 50%, transparent 100%);
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+
+  &.on-surface {
+    background-color: var(--color-gray-250);
+  }
+
+  /* 브랜드 색(파랑) 배너 위: 흰색 반투명 블록 */
+  &.on-primary {
+    background-color: var(--overlay-white-20);
+
+    &::after {
+      background: linear-gradient(90deg, transparent 0%, var(--overlay-white-30) 50%, transparent 100%);
+    }
+  }
+
+  &.skeleton-text {
+    /* 텍스트 한 줄: 폰트 크기만큼 높이, 살짝 둥글게 */
+    height: 3.5vw;
+    border-radius: 1.1vw;
+  }
+
+  &.skeleton-circle {
+    border-radius: 50%;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+/* 태블릿 이상 (690px~) */
+@media screen and (min-width: 690px) {
+  .skeleton {
+    border-radius: 6px;
+
+    &.skeleton-text {
+      height: 14px;
+      border-radius: 4px;
+    }
+  }
+}

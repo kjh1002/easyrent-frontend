@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadDanalPaymentsSDK } from "@danalpay/javascript-sdk";
 import useAnimatedNumber from '../../js/hooks/useAnimatedNumber';
+import Skeleton from '../_common/Skeleton';
 import { preparePayment } from '../../js/apis/payment';
 import '../../styles/payProceed/NavigatorPayProceed.css'
 
@@ -139,7 +140,7 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
         disabled={!isActive || isProcessing}
         onClick={handleIntegratedPayment}
       >
-        {formatNumber(animatedTotalAmount)}원 결제하기
+        {paymentInfo ? `${formatNumber(animatedTotalAmount)}원 결제하기` : <><Skeleton variant='text' className='skeleton-navAmount' />원 결제하기</>}
       </button>
     </div>
   )

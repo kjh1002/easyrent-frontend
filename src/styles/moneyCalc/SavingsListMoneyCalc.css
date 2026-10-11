@@ -452,43 +452,42 @@
   }
 }
 
-/* 로딩: 다른 화면과 동일한 원형 스피너 패턴 */
-.savingsListMoneyCalc-loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10vw 4vw;
-}
-
-.savingsListMoneyCalc-spinner {
-  width: 7vw;
-  height: 7vw;
-  border-radius: 50%;
-  border: 0.7vw solid var(--color-gray-350, #e0e0e0);
-  border-top-color: var(--color-gray-650, #8a8a8a);
-  animation: savingsSpin 0.8s linear infinite;
-}
-
-@keyframes savingsSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 데스크톱: 상태/에러 문구가 과도하게 커지지 않게 px 고정 + 스피너 크기 px */
+/* 데스크톱: 상태/에러 문구가 과도하게 커지지 않게 px 고정 */
 @media screen and (min-width: 690px) {
   .savingsListMoneyCalc-status {
     font-size: 14px;
     padding: 40px 0;
   }
+}
 
-  .savingsListMoneyCalc-loading {
-    padding: 48px 0;
+/* 스켈레톤: 은행/상품명/금리/태그 자리만 블록 ("최고 연" 라벨은 실제) */
+.savingsListMoneyCalc .savingsListMoneyCalc-list.savingsList-skeleton .product-card {
+  .product-head {
+    .product-name {
+      .skeleton-bank { width: 16vw; height: 3.2vw; }
+      .skeleton-name { width: 44vw; height: 4.3vw; }
+    }
+    .product-rate .skeleton-rate { margin-top: 1vw; width: 12vw; height: 5.3vw; }
   }
-
-  .savingsListMoneyCalc-spinner {
-    width: 28px;
-    height: 28px;
-    border-width: 3px;
+  .product-tags {
+    .skeleton-tag { width: 14vw; height: 5.5vw; border-radius: 8vw; }
+    .skeleton-tag:nth-child(2) { width: 18vw; }
+    .skeleton-tag:nth-child(3) { width: 16vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .savingsListMoneyCalc .savingsListMoneyCalc-list.savingsList-skeleton .product-card {
+    .product-head {
+      .product-name {
+        .skeleton-bank { width: 60px; height: 12px; }
+        .skeleton-name { width: 165px; height: 16px; }
+      }
+      .product-rate .skeleton-rate { margin-top: 4px; width: 45px; height: 20px; }
+    }
+    .product-tags {
+      .skeleton-tag { width: 52px; height: 20px; border-radius: 30px; }
+      .skeleton-tag:nth-child(2) { width: 68px; }
+      .skeleton-tag:nth-child(3) { width: 60px; }
+    }
   }
 }

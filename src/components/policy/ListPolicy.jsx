@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 
 import arrowGray from '@img/home/chevron-right-gray.svg'
 
+import ListPolicySkeleton from './ListPolicySkeleton'
+
 import '../../styles/policy/ListPolicy.css'
 import { Link } from 'react-router-dom'
 import { getPolicyList } from '../../js/apis/counsel/policy'
 
 export default function ListPolicy() {
-  const [policyGroups, setPolicyGroups] = useState([]);
+  // null = 불러오는 중, [] = 약관 없음
+  const [policyGroups, setPolicyGroups] = useState(null);
 
   // 카테고리 코드를 한글 이름으로 매핑
   const getCategoryName = (category) => {
@@ -35,12 +38,22 @@ export default function ListPolicy() {
   };
 
   useEffect(() => {
+    let cancelled = false
     const fetchPolicyList = async () => {
-      const data = await getPolicyList(); // 이미 그룹화된 데이터
-      setPolicyGroups(data);
+      let data = []
+      try {
+        data = await getPolicyList(); // 이미 그룹화된 데이터
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ListPolicy] 약관 목록 조회 실패:', error)
+      }
+      if (cancelled) return
+      setPolicyGroups(data ?? []);
     };
     fetchPolicyList();
+    return () => { cancelled = true }
   }, []);
+
+  if (policyGroups === null) return <ListPolicySkeleton />
 
   return (
     <div className='policy-listPolicy'>

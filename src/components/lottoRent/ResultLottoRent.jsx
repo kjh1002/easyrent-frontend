@@ -1,3 +1,4 @@
+import AppImage from '../_common/AppImage.jsx'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import brand from '@brand'
@@ -6,6 +7,7 @@ import iconBack from '@img/signUp/iconBack.svg'
 import iconHeartOutline from '@img/lottoRent/iconHeartOutline.svg'
 import iconChevronRight from '@img/lottoRent/iconChevronRight.svg'
 
+import Skeleton, { SkeletonGroup } from '../_common/Skeleton'
 import LottoLinesCard from './LottoLinesCard'
 
 import {
@@ -19,6 +21,7 @@ import '../../styles/_common/HeaderSimple.css'
 import '../../styles/lottoRent/ResultLottoRent.css'
 
 const DHLOTTERY_URL = 'https://dhlottery.co.kr'
+const HISTORY_SKELETON_ROWS = 2
 
 const formatRecordLabel = (isoDate) => {
   // 'YYYY-MM-DD' → 'YYYY. MM.DD'
@@ -32,12 +35,23 @@ export default function ResultLottoRent({ result, onBack, onRegenerate }) {
 
   // 결과의 lines 자체를 로컬 state로 관리: liked 변경 시 optimistic UI 업데이트
   const [lines, setLines] = useState(() => result.lines)
-  const [records, setRecords] = useState([])
+  // null = 불러오는 중, [] = 기록 없음(섹션 숨김)
+  const [records, setRecords] = useState(null)
 
   useEffect(() => {
-    getDateSummaries()
-      .then(setRecords)
-      .catch(() => setRecords([]))
+    let cancelled = false
+    ;(async () => {
+      let data = []
+      try {
+        data = await getDateSummaries()
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[ResultLottoRent] 추천 기록 조회 실패:', error)
+      }
+      if (!cancelled) setRecords(data ?? [])
+    })()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   // /saved에서 토글했거나 이전에 전체 저장했던 상태가 있을 수 있어, 마운트 시 서버의 좋아요 진실로 sync
@@ -143,7 +157,25 @@ export default function ResultLottoRent({ result, onBack, onRegenerate }) {
           <p className='actions-count'>오늘 1회 생성했어요 (회당 5줄)</p>
         </div>
 
-        {records.length > 0 && (
+        {records === null && (
+          <SkeletonGroup
+            className='resultLottoRent-history resultLottoRent-historySkeleton'
+            label='이전 추천 기록을 불러오는 중'
+          >
+            <p className='history-title'>이전 추천 기록 보기</p>
+            {Array.from({ length: HISTORY_SKELETON_ROWS }, (_, index) => (
+              <div key={index} className='history-card'>
+                <div className='history-info'>
+                  <Skeleton variant='text' className='skeleton-date' />
+                  <Skeleton variant='text' className='skeleton-count' />
+                </div>
+                <AppImage className='history-arrow' src={iconChevronRight} alt='' />
+              </div>
+            ))}
+          </SkeletonGroup>
+        )}
+
+        {records !== null && records.length > 0 && (
           <section className='resultLottoRent-history'>
             <p className='history-title'>이전 추천 기록 보기</p>
             {records.map((record) => (

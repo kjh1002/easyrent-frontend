@@ -137,3 +137,25 @@
     }
   }
 }
+
+/* ---- 스켈레톤 (EventGroupSkeleton) ---- */
+.benefit-eventGroup.eventGroup-skeleton {
+  .eventGroup-item .item-content .item-text {
+    .text-titleRow {
+      .skeleton-title { width: 28vw; height: 3.7vw; }
+      .skeleton-badge { width: 14.7vw; height: 4.5vw; border-radius: 1.9vw; }
+    }
+    .skeleton-description { width: 46vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .benefit-eventGroup.eventGroup-skeleton {
+    .eventGroup-item .item-content .item-text {
+      .text-titleRow {
+        .skeleton-title { width: 105px; height: 14px; }
+        .skeleton-badge { width: 55px; height: 17px; border-radius: 7px; }
+      }
+      .skeleton-description { width: 172px; height: 12px; }
+    }
+  }
+}

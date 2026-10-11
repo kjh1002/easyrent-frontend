@@ -98,3 +98,24 @@
     }
   }
 }
+/* 스켈레톤: 그룹명·약관명·설명 자리만 블록 */
+.policy-listPolicy.listPolicy-skeleton {
+  .listPolicy-container {
+    .skeleton-group { width: 20vw; height: 4.3vw; margin-bottom: 2.7vw; }
+    .container-policy .policy-container .container-text {
+      .skeleton-title { width: 30vw; height: 3.7vw; margin-bottom: 1.1vw; }
+      .skeleton-description { width: 44vw; height: 3.2vw; }
+    }
+  }
+}
+@media screen and (min-width: 690px) {
+  .policy-listPolicy.listPolicy-skeleton {
+    .listPolicy-container {
+      .skeleton-group { width: 75px; height: 16px; margin-bottom: 10px; }
+      .container-policy .policy-container .container-text {
+        .skeleton-title { width: 112px; height: 14px; margin-bottom: 4px; }
+        .skeleton-description { width: 165px; height: 12px; }
+      }
+    }
+  }
+}

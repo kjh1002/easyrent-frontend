@@ -168,3 +168,26 @@
     }
   }
 }
+
+/* ---- 스켈레톤 (BenefitsSlideSkeleton) ---- */
+.home-benefitsSlide.benefitsSlide-skeleton {
+  .benefits-card {
+    align-items: center;
+    .card-main .card-text {
+      .skeleton-title { width: 30vw; height: 3.5vw; }
+      .skeleton-description { width: 44vw; height: 3.7vw; }
+    }
+    .card-tail .skeleton-tail { width: 8vw; height: 2.9vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .home-benefitsSlide.benefitsSlide-skeleton {
+    .benefits-card {
+      .card-main .card-text {
+        .skeleton-title { width: 112px; height: 13px; }
+        .skeleton-description { width: 165px; height: 14px; }
+      }
+      .card-tail .skeleton-tail { width: 30px; height: 11px; }
+    }
+  }
+}

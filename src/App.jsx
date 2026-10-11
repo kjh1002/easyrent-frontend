@@ -4,6 +4,7 @@ import PageTransition from './components/_common/PageTransition'
 import NavigationBar from './components/_common/NavigationBar'
 import PrivateRoute from './components/_common/PrivateRoute'
 import ErrorBoundary from './components/_common/ErrorBoundary'
+import AppShellSkeleton from './components/_common/AppShellSkeleton'
 import { onForegroundMessage } from './js/firebase'
 
 // 첫 진입 화면(로그인/홈)은 즉시 로드 — 나머지는 라우트 단위로 코드 분할
@@ -55,7 +56,8 @@ function AnimatedRoutes() {
   return (
     <>
     <PageTransition>
-      <Suspense fallback={null}>
+      {/* 라우트 청크 다운로드 중(느린 네트워크) 흰 화면 대신 셸 스켈레톤 */}
+      <Suspense fallback={<AppShellSkeleton pathname={location.pathname} />}>
         <Routes location={location}>
           <Route path="/login" element={<Auth />} />
           <Route path='/signup' element={<SignUp />} />

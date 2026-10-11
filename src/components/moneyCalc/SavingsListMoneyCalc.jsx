@@ -4,6 +4,7 @@ import iconBack from '@img/signUp/iconBack.svg'
 import savingsBg from '@img/moneyCalc/savingsBg.svg'
 
 import { getSavingsProducts } from '../../js/apis/moneyCalc/moneyCalc'
+import SavingsListMoneyCalcSkeleton from './SavingsListMoneyCalcSkeleton'
 
 import '../../styles/_common/HeaderSimple.css'
 import '../../styles/moneyCalc/SavingsListMoneyCalc.css'
@@ -95,11 +96,7 @@ export default function SavingsListMoneyCalc({ availableMonthly = 0, onBack }) {
           ))}
         </section>
 
-        {loading && (
-          <div className='savingsListMoneyCalc-loading'>
-            <span className='savingsListMoneyCalc-spinner' role='status' aria-label='불러오는 중' />
-          </div>
-        )}
+        {loading && <SavingsListMoneyCalcSkeleton />}
         {!loading && error && (
           <p className='savingsListMoneyCalc-status'>상품 목록을 불러올 수 없어요.</p>
         )}

@@ -4,22 +4,28 @@ import '../../styles/benefit/EventGroup.css'
 import { Link } from 'react-router-dom'
 import { getEvents } from '../../js/apis/ad/notification'
 import { resolveAdIcon } from '../../js/funtions/adIcon'
+import EventGroupSkeleton from './EventGroupSkeleton'
 
 // 혜택존 이벤트 — 서버(benefit_events) 데이터. 실제 지급되는 혜택만 노출한다 (BenefitEventInitializer).
 export default function EventGroup() {
-  const [events, setEvents] = useState([])
+  const [events, setEvents] = useState(null)
 
   useEffect(() => {
     let cancelled = false
-    getEvents()
-      .then((data) => {
+    const fetchEvents = async () => {
+      try {
+        const data = await getEvents()
         if (!cancelled) setEvents(Array.isArray(data) ? data : [])
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[EventGroup] 이벤트 조회 실패:', error)
+        if (!cancelled) setEvents([])
+      }
     }
+    fetchEvents()
+    return () => { cancelled = true }
   }, [])
+
+  if (events === null) return <EventGroupSkeleton />
 
   return (
     <div className='benefit-eventGroup'>

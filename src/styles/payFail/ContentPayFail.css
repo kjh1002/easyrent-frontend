@@ -159,3 +159,16 @@
     }
   }
 }
+/* 스켈레톤: 제목·카드·라벨은 실제 그대로, 수취인/계좌/금액 값 자리만 블록 */
+.payFail-content .content-info.payFail-skeleton .info-infoList .info-container {
+  .skeleton-name { width: 14vw; height: 3.7vw; }
+  .skeleton-account { width: 36vw; height: 3.7vw; }
+  .skeleton-amount { width: 22vw; height: 4.3vw; }
+}
+@media screen and (min-width: 690px) {
+  .payFail-content .content-info.payFail-skeleton .info-infoList .info-container {
+    .skeleton-name { width: 52px; height: 14px; }
+    .skeleton-account { width: 135px; height: 14px; }
+    .skeleton-amount { width: 82px; height: 16px; }
+  }
+}

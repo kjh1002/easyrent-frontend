@@ -5,6 +5,7 @@ import iconBack from '@img/signUp/iconBack.svg'
 import iconBillCheck from '@img/lottoRent/iconBillCheck.svg'
 
 import SavedRoundCard from '../components/lottoRent/SavedRoundCard'
+import SavedRoundCardSkeleton from '../components/lottoRent/SavedRoundCardSkeleton'
 import {
   getSavedRounds,
   toggleLineLikeBatch as apiToggleLineLikeBatch,
@@ -12,6 +13,8 @@ import {
 
 import '../styles/_common/HeaderSimple.css'
 import '../styles/lottoRent/SavedLottoRent.css'
+
+const SKELETON_ROWS = 2
 
 const formatDateTimeLabel = (iso) => {
   // 'YYYY-MM-DDTHH:mm:ss(.SSS)' → 'YYYY.MM.DD HH:mm'
@@ -134,9 +137,13 @@ export default function SavedLottoRent() {
 
       <div className='savedLottoRent'>
         {loading && (
-          <div className='savedLottoRent-loading' role='status' aria-live='polite'>
-            <span>불러오는 중...</span>
-          </div>
+          <ul className='savedLottoRent-list'>
+            {Array.from({ length: SKELETON_ROWS }, (_, index) => (
+              <li key={index}>
+                <SavedRoundCardSkeleton />
+              </li>
+            ))}
+          </ul>
         )}
 
         {error && (

@@ -99,3 +99,12 @@
     }
   }
 }
+/* 스켈레톤: 초대 코드 자리만 블록 */
+.invite-codeSection.codeInvite-skeleton {
+  .invite-codeDisplay .skeleton-code { width: 30vw; height: 5.9vw; }
+}
+@media screen and (min-width: 690px) {
+  .invite-codeSection.codeInvite-skeleton {
+    .invite-codeDisplay .skeleton-code { width: 112px; height: 22px; }
+  }
+}

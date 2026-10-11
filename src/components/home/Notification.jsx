@@ -1,21 +1,30 @@
 import { useState, useEffect, useRef } from 'react'
 import imgXClose from '@img/home/x-close.svg'
 import { getNotifications } from '../../js/apis/ad/notification'
+import NotificationSkeleton from './NotificationSkeleton'
 import '../../styles/home/Notification.css'
 import { resolveAdIcon } from '../../js/funtions/adIcon'
 
 export default function Notification() {
   const [isVisible, setIsVisible] = useState(true)
   const [isClosing, setIsClosing] = useState(false)
-  const [notifications, setNotifications] = useState([])
+  // null: 로딩 중 / []: 공지 없음
+  const [notifications, setNotifications] = useState(null)
 
   // API 호출
   useEffect(() => {
+    let cancelled = false
     const fetchNotifications = async () => {
-      const data = await getNotifications()
-      setNotifications(data)
+      try {
+        const data = await getNotifications()
+        if (!cancelled) setNotifications(Array.isArray(data) ? data : [])
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[Notification] 공지 조회 실패:', error)
+        if (!cancelled) setNotifications([])
+      }
     }
     fetchNotifications()
+    return () => { cancelled = true }
   }, [])
 
   const handleClose = () => {
@@ -25,9 +34,9 @@ export default function Notification() {
     }, 300)
   }
 
-  if (!isVisible || notifications.length === 0) {
-    return null
-  }
+  if (!isVisible) return null
+  if (notifications === null) return <NotificationSkeleton />
+  if (notifications.length === 0) return null
 
   // 첫 번째 알림만 표시
   const notification = notifications[0]

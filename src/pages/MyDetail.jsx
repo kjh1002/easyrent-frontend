@@ -21,6 +21,7 @@ import { useLocation } from 'react-router-dom'
 import HeaderSimple from '../components/_common/HeaderSimple'
 import ToastSuccess from '../components/_common/ToastSuccess'
 import ButtonListMyDetail from '../components/myDetail/ButtonListMyDetail'
+import ButtonListMyDetailSkeleton from '../components/myDetail/ButtonListMyDetailSkeleton'
 import userIcon from '@img/my/userIcon.svg'
 import { getUserDetail } from '../js/apis/user/info'
 
@@ -31,14 +32,28 @@ export default function MyDetail() {
   const location = useLocation()
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState('')
+  // null = 불러오는 중(loading) 또는 조회 실패
   const [userDetail, setUserDetail] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let cancelled = false
     const fetchUserDetail = async () => {
-      const data = await getUserDetail()
-      setUserDetail(data)
+      setLoading(true)
+      try {
+        const data = await getUserDetail()
+        if (cancelled) return
+        setUserDetail(data)
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[MyDetail] 사용자 상세 조회 실패:', error)
+        if (cancelled) return
+        setUserDetail(null)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
     fetchUserDetail()
+    return () => { cancelled = true }
   }, [])
 
   // 수정 완료 후 토스트 표시
@@ -58,7 +73,7 @@ export default function MyDetail() {
         <div className='content-profile'>
           <img className='profile-image' src={userIcon} alt="" />
         </div>
-        <ButtonListMyDetail userDetail={userDetail} />
+        {loading ? <ButtonListMyDetailSkeleton /> : <ButtonListMyDetail userDetail={userDetail} />}
       </div>
       <FooterMyDetail />
       <ToastSuccess trigger={toastTrigger} text={toastText} />

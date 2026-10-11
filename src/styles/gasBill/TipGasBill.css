@@ -88,3 +88,14 @@
     }
   }
 }
+/* 스켈레톤: 팁 문장 자리만 블록 (번호 배지는 실제 그대로) */
+.gasBill.gasBill-skeleton .gasBill-tip .tip-list .list-item {
+  .skeleton-tipText { width: 62vw; height: 3.7vw; }
+  &:nth-child(2) .skeleton-tipText { width: 70vw; }
+}
+@media screen and (min-width: 690px) {
+  .gasBill.gasBill-skeleton .gasBill-tip .tip-list .list-item {
+    .skeleton-tipText { width: 300px; height: 14px; }
+    &:nth-child(2) .skeleton-tipText { width: 340px; }
+  }
+}

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import { useParams } from 'react-router'
 
+import ContentPayProceedSkeleton from './ContentPayProceedSkeleton'
 import iconXGray from '@img/pay/iconXGray.svg'
 import iconQGreen from '@img/pay/iconQGreen.svg'
 
@@ -76,6 +77,9 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   const formatNumber = (num) => {
     return num?.toLocaleString('ko-KR') ?? '0'
   }
+
+  // 결제 정보 로딩 중 여부 (훅 호출이 모두 끝난 뒤 스켈레톤으로 대체)
+  const loading = !paymentInfo
 
   const recipient = paymentInfo?.recipient ?? {}
   const schedule = paymentInfo?.schedule ?? {}
@@ -159,6 +163,9 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
     setUsedPoints(usable)
     setPointInput(String(usable))
   }
+
+  // 로딩 중: 실제 마크업을 그대로 따르는 스켈레톤 (라우트 셸과 같은 컴포넌트)
+  if (loading) return <ContentPayProceedSkeleton />
 
   return (
     <div className='payProceed-content'>

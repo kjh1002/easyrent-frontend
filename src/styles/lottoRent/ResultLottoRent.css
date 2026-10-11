@@ -262,3 +262,15 @@
     }
   }
 }
+
+/* 스켈레톤: 이전 추천 기록 날짜·생성 횟수 자리만 블록 (제목·화살표는 실제) */
+.resultLottoRent .resultLottoRent-history.resultLottoRent-historySkeleton .history-card .history-info {
+  .skeleton-date { width: 26vw; height: 3.9vw; }
+  .skeleton-count { width: 14vw; height: 3.9vw; }
+}
+@media screen and (min-width: 690px) {
+  .resultLottoRent .resultLottoRent-history.resultLottoRent-historySkeleton .history-card .history-info {
+    .skeleton-date { width: 98px; height: 14px; }
+    .skeleton-count { width: 52px; height: 14px; }
+  }
+}

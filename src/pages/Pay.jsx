@@ -9,6 +9,7 @@ import UpcommingPay from '../components/pay/UpcommingPay'
 import ModalCalFee from '../components/pay/ModalCalFee'
 import TabPay from '../components/pay/TabPay'
 import ContentPay from '../components/pay/ContentPay'
+import ContentPaySkeleton from '../components/pay/ContentPaySkeleton'
 import { getContracts } from '../js/apis/contracts/contracts'
 
 export default function Pay() {
@@ -48,7 +49,12 @@ export default function Pay() {
       {isModalOpen && <ModalCalFee onClose={() => setIsModalOpen(false)} />}
       <Header />
 
-      {loading ? null : hasPayments ? (
+      {loading ? (
+        <div className='pay-content'>
+          <TabPay activeTab={activeTab} onTabChange={setActiveTab} />
+          <ContentPaySkeleton category={activeTab} />
+        </div>
+      ) : hasPayments ? (
         <div className='pay-content'>
           <TabPay activeTab={activeTab} onTabChange={setActiveTab} />
           <ContentPay category={activeTab} allPayList={contracts} />

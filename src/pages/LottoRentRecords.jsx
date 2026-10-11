@@ -3,7 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 
 import iconBack from '@img/signUp/iconBack.svg'
 
+import Skeleton from '../components/_common/Skeleton'
 import LottoLinesCard from '../components/lottoRent/LottoLinesCard'
+import LottoLinesCardSkeleton from '../components/lottoRent/LottoLinesCardSkeleton'
 import {
   getRoundsByDate,
   toggleLineLike as apiToggleLineLike,
@@ -136,7 +138,12 @@ export default function LottoRentRecords() {
 
       <div className='lottoRentRecords'>
         <main className='lottoRentRecords-content'>
-          {loading && <p className='lottoRentRecords-status'>불러오는 중...</p>}
+          {loading && (
+            <section className='records-round lottoRentRecords-skeleton'>
+              <Skeleton variant='text' className='skeleton-time' />
+              <LottoLinesCardSkeleton />
+            </section>
+          )}
           {error && <p className='lottoRentRecords-status'>기록을 불러올 수 없어요.</p>}
           {!loading && !error && rounds.length === 0 && (
             <p className='lottoRentRecords-status'>이 날짜의 기록이 없어요.</p>

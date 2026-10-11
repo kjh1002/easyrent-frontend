@@ -3,14 +3,23 @@ import { Link } from 'react-router-dom'
 
 import '../styles/alarm/Alarm.css'
 import HeaderSimpleAlarm from '../components/alarm/HeaderSimpleAlarm'
+import AlarmListSkeleton from '../components/alarm/AlarmListSkeleton'
 import { getAlarms, readAlarm } from '../js/apis/user/alarm'
 
 export default function Alarm() {
-  const [notifications, setNotifications] = useState([]);
+  // null = 불러오는 중, [] = 알림 없음
+  const [notifications, setNotifications] = useState(null);
 
   useEffect(() => {
+    let cancelled = false
     const fetchAlarms = async () => {
-      const data = await getAlarms();
+      let data = []
+      try {
+        data = await getAlarms();
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[Alarm] 알림 조회 실패:', error)
+      }
+      if (cancelled) return
       // 7일 이내 알림만 표시
       const sevenDaysAgo = new Date();
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -26,6 +35,7 @@ export default function Alarm() {
       setNotifications(filtered);
     };
     fetchAlarms();
+    return () => { cancelled = true }
   }, []);
 
   const handleAlarmClick = async (alarmId) => {
@@ -40,7 +50,7 @@ export default function Alarm() {
   };
 
   const handleReadAll = async () => {
-    const unreadIds = notifications
+    const unreadIds = (notifications ?? [])
       .filter((notification) => notification.unread)
       .map((notification) => notification.id);
 
@@ -53,8 +63,9 @@ export default function Alarm() {
 
   return (
     <div className='alarm'>
-      <HeaderSimpleAlarm notifications={notifications} onReadAll={handleReadAll} />
+      <HeaderSimpleAlarm notifications={notifications ?? []} onReadAll={handleReadAll} />
 
+      {notifications === null ? <AlarmListSkeleton /> : (
       <div className='alarm-list'>
         {notifications.map((notification) => {
           return (
@@ -78,6 +89,7 @@ export default function Alarm() {
           )
         })}
       </div>
+      )}
       <div className='alarm-footer'>
         <p className='footer-text'>7일 전 알림까지 확인할 수 있어요</p>
       </div>

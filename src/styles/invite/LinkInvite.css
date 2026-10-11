@@ -109,3 +109,12 @@
     }
   }
 }
+/* 스켈레톤: 초대 링크 자리만 블록 */
+.invite-linkSection.linkInvite-skeleton {
+  .invite-linkDisplay .skeleton-link { width: 52vw; height: 2.9vw; }
+}
+@media screen and (min-width: 690px) {
+  .invite-linkSection.linkInvite-skeleton {
+    .invite-linkDisplay .skeleton-link { width: 195px; height: 11px; }
+  }
+}

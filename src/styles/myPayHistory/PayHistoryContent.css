@@ -1,6 +1,5 @@
 .payHistory-content {
   padding: 5.3vw 4.3vw;
-  animation: payHistoryContentFadeIn 0.25s ease;
 
   .history-empty {
     width: 100%;
@@ -152,16 +151,6 @@
   }
 }
 
-@keyframes payHistoryContentFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
@@ -241,6 +230,44 @@
               font-size: 12px;
             }
           }
+        }
+      }
+    }
+  }
+}
+
+/* 스켈레톤: 배지 문구/주소/금액/날짜/유형 자리만 블록 */
+.payHistory-content.payHistoryContent-skeleton {
+  .history-historyList .historyList-container {
+    .container-image .image-badge {
+      .skeleton-badge { width: 6.4vw; height: 2.9vw; }
+    }
+    .container-text {
+      .text-title {
+        .skeleton-address { width: 48vw; height: 3.7vw; }
+        .skeleton-price { width: 20vw; height: 4vw; }
+      }
+      .text-description {
+        .skeleton-date { width: 22vw; height: 3.2vw; }
+        .skeleton-type { width: 12vw; height: 3.2vw; }
+      }
+    }
+  }
+}
+@media screen and (min-width: 690px) {
+  .payHistory-content.payHistoryContent-skeleton {
+    .history-historyList .historyList-container {
+      .container-image .image-badge {
+        .skeleton-badge { width: 24px; height: 11px; }
+      }
+      .container-text {
+        .text-title {
+          .skeleton-address { width: 180px; height: 14px; }
+          .skeleton-price { width: 75px; height: 15px; }
+        }
+        .text-description {
+          .skeleton-date { width: 82px; height: 12px; }
+          .skeleton-type { width: 45px; height: 12px; }
         }
       }
     }

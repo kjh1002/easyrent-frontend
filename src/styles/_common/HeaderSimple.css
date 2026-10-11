@@ -71,12 +71,16 @@
     }
   }
 
+  /* 글자 버튼: 셸(span)에서도 버튼과 같이 세로 중앙 정렬되도록 flex 로 맞춤 */
   .headerSimple-readAll {
     border: none;
     outline: none;
     position: absolute;
     right: 4.3vw;
     background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     font-family: 'Pretendard';
     font-weight: 600;
@@ -93,6 +97,9 @@
     border-radius: 4.3vw;
     right: 4.3vw;
     background-color: var(--color-gray-100);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     font-family: 'Pretendard';
     font-weight: 600;

@@ -66,3 +66,18 @@
     }
   }
 }
+/* 스켈레톤: 초대 인원·적립 포인트 값 자리만 블록 */
+.invite-statusSection.statusInvite-skeleton {
+  .invite-statusList .invite-statusItem {
+    .skeleton-count { width: 8vw; height: 3.2vw; }
+    .skeleton-points { width: 14vw; height: 3.2vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .invite-statusSection.statusInvite-skeleton {
+    .invite-statusList .invite-statusItem {
+      .skeleton-count { width: 30px; height: 12px; }
+      .skeleton-points { width: 52px; height: 12px; }
+    }
+  }
+}

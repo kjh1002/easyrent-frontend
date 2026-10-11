@@ -8,6 +8,7 @@ import iconPayHistory from '@img/pay/iconPayHistory.svg'
 import iconHome from '@img/pay/iconHome.svg'
 import iconStore from '@img/pay/iconStore.svg'
 
+import PayHistoryContentSkeleton from './PayHistoryContentSkeleton'
 import '../../styles/myPayHistory/PayHistoryContent.css'
 import { Link } from 'react-router-dom'
 
@@ -23,16 +24,27 @@ const CATEGORY_ICON = {
 };
 
 export default function PayHistoryContent({ filter = 'all' }) {
-  const [historyList, setHistoryList] = useState([]);
+  // null = 불러오는 중, [] = 내역 없음
+  const [historyList, setHistoryList] = useState(null);
   const addressMaxLength = useAddressMaxLength();
 
   useEffect(() => {
+    let cancelled = false
     const fetchHistory = async () => {
-      const data = await getPaymentHistoryAll();
+      let data = []
+      try {
+        data = await getPaymentHistoryAll();
+      } catch (error) {
+        if (import.meta.env.DEV) console.debug('[PayHistoryContent] 결제 내역 조회 실패:', error)
+      }
+      if (cancelled) return
       setHistoryList(data);
     };
     fetchHistory();
+    return () => { cancelled = true }
   }, []);
+
+  if (historyList === null) return <PayHistoryContentSkeleton />
 
   const filteredList = historyList.filter((item) => {
     if (filter === 'all') return true

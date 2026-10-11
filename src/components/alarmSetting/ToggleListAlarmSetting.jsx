@@ -1,12 +1,21 @@
 import { useState, useEffect } from 'react'
 import { getAlarmSettings, updateAlarmSetting } from '../../js/apis/user/alarm'
+import ToggleListAlarmSettingSkeleton from './ToggleListAlarmSettingSkeleton'
 import '../../styles/alarmSetting/ToggleListAlarmSetting.css'
 
 export default function ToggleListAlarmSetting({ onToggle }) {
-  const [settings, setSettings] = useState([])
+  // null = 불러오는 중 (getAlarmSettings 는 실패 시 기본값을 반환하므로 보통 비지 않음)
+  const [settings, setSettings] = useState(null)
 
   useEffect(() => {
-    getAlarmSettings().then(setSettings)
+    let cancelled = false
+    getAlarmSettings()
+      .then((data) => { if (!cancelled) setSettings(data ?? []) })
+      .catch((error) => {
+        if (import.meta.env.DEV) console.debug('[ToggleListAlarmSetting] 알림 설정 조회 실패:', error)
+        if (!cancelled) setSettings([])
+      })
+    return () => { cancelled = true }
   }, [])
 
   const handleToggle = (item) => {
@@ -22,6 +31,8 @@ export default function ToggleListAlarmSetting({ onToggle }) {
     )
     onToggle?.(item.name, newEnabled)
   }
+
+  if (settings === null) return <ToggleListAlarmSettingSkeleton />
 
   return (
     <div className='alarmSetting-toggleList'>

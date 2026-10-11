@@ -113,3 +113,22 @@
     }
   }
 }
+/* ---- 스켈레톤 (NotificationSkeleton) ---- */
+.home-notification.notification-skeleton {
+  .notification-content .notification-text {
+    gap: 1.1vw;
+    .skeleton-label { width: 14vw; height: 2.9vw; }
+    .skeleton-title { width: 48vw; height: 3.7vw; }
+    .skeleton-description { width: 36vw; height: 2.9vw; }
+  }
+}
+@media screen and (min-width: 690px) {
+  .home-notification.notification-skeleton {
+    .notification-content .notification-text {
+      gap: 4px;
+      .skeleton-label { width: 52px; height: 11px; }
+      .skeleton-title { width: 180px; height: 14px; }
+      .skeleton-description { width: 135px; height: 11px; }
+    }
+  }
+}

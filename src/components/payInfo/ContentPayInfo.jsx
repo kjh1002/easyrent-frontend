@@ -13,6 +13,7 @@ import arrowWhite from '@img/pay/arrowWhite.svg'
 import iconCheckBlue from '@img/pay/iconCheckBlue.svg'
 
 import ModalCoupon from '../payProceed/ModalCoupon'
+import ContentPayInfoSkeleton from './ContentPayInfoSkeleton'
 
 import '../../styles/payInfo/ContentPayInfo.css'
 import { calcPaymentFee } from '../../js/funtions/paymentFee';
@@ -22,6 +23,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
   const navigate = useNavigate();
 
   const [payInfo, setPayInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [baseFeeRate, setBaseFeeRate] = useState(2.9);
   const [lastPaymentDate, setLastPaymentDate] = useState(null);
   const [coupons, setCoupons] = useState([]);
@@ -29,24 +31,36 @@ export default function ContentPayInfo({ category, onShowToast }) {
   const [isCouponModalOpen, setIsCouponModalOpen] = useState(false);
 
   useEffect(() => {
-    if (!id || !/^\d+$/.test(id)) return;
+    if (!id || !/^\d+$/.test(id)) {
+      setLoading(false);
+      return;
+    }
 
+    let cancelled = false
     const fetchPayInfo = async () => {
+      setLoading(true);
       try {
         const data = await getContractPayInfo(id);
+        if (cancelled) return
         setPayInfo(data);
       } catch (error) {
-        console.error('결제 정보 조회 실패:', error);
+        if (import.meta.env.DEV) console.debug('[ContentPayInfo] 결제 정보 조회 실패:', error);
+        if (cancelled) return
+        setPayInfo(null);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
 
     const fetchLastPaymentDate = async () => {
       const date = await getLastPaymentDateByContractId(id);
+      if (cancelled) return
       setLastPaymentDate(date);
     };
 
     fetchPayInfo();
     fetchLastPaymentDate();
+    return () => { cancelled = true }
   }, [id]);
 
   // 기본(할인 전) 수수료율과 사용 가능한 쿠폰 목록을 조회.
@@ -76,6 +90,10 @@ export default function ContentPayInfo({ category, onShowToast }) {
     };
     fetchFeeAndCoupons();
   }, []);
+
+  if (loading) {
+    return <ContentPayInfoSkeleton category={category} />;
+  }
 
   if (!payInfo) {
     return null;
