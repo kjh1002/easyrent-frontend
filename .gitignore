@@ -30,3 +30,6 @@ dist-ssr
 .gemini
 .claude
 CLAUDE.md
+
+# Xcode build cache
+/ios/DerivedData/

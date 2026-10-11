@@ -43,7 +43,7 @@ export default function ToggleListAlarmSetting({ onToggle }) {
             <div className='toggleList-title'>
               <p className='title-text'>{group.title}</p>
               <div className='title-badge' style={group.required ? {} : { display: 'none' }}>
-                <p className='badge-text'>필수</p>
+                <p className='badge-text'>권장</p>
               </div>
             </div>
             <p className='toggleList-description'>{group.description}</p>
