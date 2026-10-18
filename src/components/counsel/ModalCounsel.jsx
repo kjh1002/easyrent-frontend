@@ -9,7 +9,7 @@ const TYPE_TEXT = {
 const TYPE_LINK = {
   // 상담 이메일은 운영사 공용 계정을 사용한다.
   email: 'mailto:contact@node-corp.com',
-  kakao: 'http://pf.kakao.com/_ixixeAX/chat' // 카카오톡 채팅 연결 필요
+  kakao: 'https://pf.kakao.com/_pUnjC',
 }
 
 export default function ModalCounsel({ isOpen, onClose, type }) {
