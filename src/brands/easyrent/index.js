@@ -16,6 +16,7 @@ export default {
   contact: {
     csPhone: '1588-0000',
     email: 'contact@node-corp.com',
-    kakaoChannel: '@제때페이',
+    kakaoChannel: '@신영에스엘피',
+    kakaoChannelUrl: 'https://pf.kakao.com/_pUnjC',
   },
 }

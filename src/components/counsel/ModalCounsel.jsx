@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import brand from '@brand'
 import '../../styles/counsel/ModalCounsel.css'
 
 const TYPE_TEXT = {
@@ -7,9 +8,8 @@ const TYPE_TEXT = {
 }
 
 const TYPE_LINK = {
-  // 상담 이메일은 운영사 공용 계정을 사용한다.
-  email: 'mailto:contact@node-corp.com',
-  kakao: 'https://pf.kakao.com/_pUnjC',
+  email: `mailto:${brand.contact.email}`,
+  kakao: brand.contact.kakaoChannelUrl,
 }
 
 export default function ModalCounsel({ isOpen, onClose, type }) {
