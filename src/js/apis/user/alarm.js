@@ -38,6 +38,10 @@ const NOTIFICATION_TYPE_MAP = {
   MARKETING: {
     label: '마케팅 알림',
     iconUrl: percentIcon
+  },
+  MARKETING_CONSENT: {
+    label: '광고성 정보 수신 동의',
+    iconUrl: calendarIcon
   }
 };
 
@@ -87,6 +91,8 @@ function resolveLinkUrl(type, relatedId) {
       return '/benefit';
     case 'ANNOUNCEMENT':
       return relatedId ? `/notice/detail/${relatedId}` : '/notice';
+    case 'MARKETING_CONSENT':
+      return '/alarm/setting';
     default:
       return relatedId ? `/pay/${relatedId}` : null;
   }
