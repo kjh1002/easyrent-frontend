@@ -195,26 +195,6 @@ export const getAlarmSettings = async () => {
       },
       {
         id: 2,
-        title: '혜택 알림',
-        description: '쿠폰, 할인, 이벤트 등의 혜택 정보',
-        required: false,
-        items: [
-          {
-            id: 'notification_coupon_expire',
-            name: '쿠폰 만료 알림',
-            description: '쿠폰 만료 3일 전에 알려드려요',
-            enabled: settings.notification_coupon_expire !== false
-          },
-          {
-            id: 'notification_event',
-            name: '이벤트 및 프로모션',
-            description: '새로운 이벤트와 특별 혜택 소식',
-            enabled: settings.notification_event !== false
-          }
-        ]
-      },
-      {
-        id: 3,
         title: '기타 알림',
         description: '공지사항 및 서비스 관련 알림',
         required: false,
@@ -224,12 +204,34 @@ export const getAlarmSettings = async () => {
             name: '공지사항',
             description: '중요한 서비스 공지를 알려드려요',
             enabled: settings.notification_announcement !== false
-          },
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: '광고성 정보 수신 동의',
+        description: '동의한 분에게만 쿠폰·이벤트 등 광고성 정보를 보내드려요',
+        required: false,
+        items: [
           {
             id: 'notification_marketing',
-            name: '마케팅 정보 수신',
-            description: '서비스 이용 혜택 및 마케팅 정보 수신',
-            enabled: settings.notification_marketing !== false
+            name: '광고성 정보 수신 동의',
+            description: '서비스 이용 혜택 및 광고성 정보 수신',
+            enabled: settings.notification_marketing === true
+          },
+          {
+            id: 'notification_coupon_expire',
+            name: '쿠폰 만료 알림',
+            description: '쿠폰 만료 3일 전에 알려드려요',
+            enabled: settings.notification_coupon_expire === true,
+            requires: 'notification_marketing'
+          },
+          {
+            id: 'notification_event',
+            name: '이벤트 및 프로모션',
+            description: '새로운 이벤트와 특별 혜택 소식',
+            enabled: settings.notification_event === true,
+            requires: 'notification_marketing'
           }
         ]
       }
@@ -252,22 +254,22 @@ export const getAlarmSettings = async () => {
       },
       {
         id: 2,
-        title: '혜택 알림',
-        description: '쿠폰, 할인, 이벤트 등의 혜택 정보',
-        required: false,
-        items: [
-          { id: 'notification_coupon_expire', name: '쿠폰 만료 알림', description: '쿠폰 만료 3일 전에 알려드려요', enabled: true },
-          { id: 'notification_event', name: '이벤트 및 프로모션', description: '새로운 이벤트와 특별 혜택 소식', enabled: false }
-        ]
-      },
-      {
-        id: 3,
         title: '기타 알림',
         description: '공지사항 및 서비스 관련 알림',
         required: false,
         items: [
-          { id: 'notification_announcement', name: '공지사항', description: '중요한 서비스 공지를 알려드려요', enabled: true },
-          { id: 'notification_marketing', name: '마케팅 정보 수신', description: '서비스 이용 혜택 및 마케팅 정보 수신', enabled: false }
+          { id: 'notification_announcement', name: '공지사항', description: '중요한 서비스 공지를 알려드려요', enabled: true }
+        ]
+      },
+      {
+        id: 3,
+        title: '광고성 정보 수신 동의',
+        description: '동의한 분에게만 쿠폰·이벤트 등 광고성 정보를 보내드려요',
+        required: false,
+        items: [
+          { id: 'notification_marketing', name: '광고성 정보 수신 동의', description: '서비스 이용 혜택 및 광고성 정보 수신', enabled: false },
+          { id: 'notification_coupon_expire', name: '쿠폰 만료 알림', description: '쿠폰 만료 3일 전에 알려드려요', enabled: false, requires: 'notification_marketing' },
+          { id: 'notification_event', name: '이벤트 및 프로모션', description: '새로운 이벤트와 특별 혜택 소식', enabled: false, requires: 'notification_marketing' }
         ]
       }
     ];
@@ -278,13 +280,11 @@ export const getAlarmSettings = async () => {
  * 알림 설정 변경
  * - 백엔드 API: PATCH /api/v1/users/me/notification-settings
  * - 백엔드는 snake_case 필드명 사용
+ * @param {object} changes { [itemId]: enabled, ... } 여러 항목을 한 번에 변경 가능
  */
-export const updateAlarmSetting = async (itemId, enabled) => {
+export const updateAlarmSetting = async (changes) => {
   try {
-    const data = {
-      [itemId]: enabled
-    };
-    const response = await apiClient.patch('/api/v1/users/me/notification-settings', data);
+    const response = await apiClient.patch('/api/v1/users/me/notification-settings', changes);
     return response.data;
   } catch (error) {
     console.error('알림 설정 변경 실패:', error);

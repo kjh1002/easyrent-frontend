@@ -112,6 +112,12 @@
               /* OFF 상태: 왼쪽 */
             }
           }
+
+          /* 광고성 동의가 꺼져 있어 조작 불가 */
+          &.locked {
+            opacity: 0.4;
+            cursor: default;
+          }
         }
       }
     }

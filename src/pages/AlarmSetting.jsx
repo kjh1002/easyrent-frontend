@@ -28,8 +28,9 @@ export default function AlarmSetting() {
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState('')
 
-  const handleToggle = (itemName, enabled) => {
-    setToastText(enabled ? `${itemName}을 받을게요` : `${itemName}을 해제했어요`)
+  const handleToggle = (item, enabled) => {
+    const name = item.id === 'notification_marketing' ? '광고성 정보 수신' : item.name
+    setToastText(enabled ? `${name}을 받을게요` : `${name}을 해제했어요`)
     setToastTrigger(prev => prev + 1)
   }
 
