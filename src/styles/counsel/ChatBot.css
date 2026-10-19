@@ -57,13 +57,33 @@
 }
 
 .chatbot-button {
+  --chatbot-shadow-blur: 0.93125vw;
   position: fixed;
   z-index: 2;
   right: 4vw;
   bottom: 8vw;
   width: 14.9vw;
   height: 14.9vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+/* Match the SVG's 56/64 circle without filtering the icon itself. */
+.chatbot-button::before {
+  content: '';
+  position: absolute;
+  inset: 6.25%;
+  border-radius: 50%;
+  box-shadow: 0 0 var(--chatbot-shadow-blur) rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+.chatbot-button > img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .chatbot {
@@ -356,6 +376,7 @@
 /* 태블릿 이상 (690px~) */
 @media screen and (min-width: 690px) {
   .chatbot-button {
+    --chatbot-shadow-blur: 3.5px;
     right: calc(50% - 330px);
     bottom: 30px;
     width: 56px;

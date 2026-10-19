@@ -111,7 +111,16 @@ export default function ChatBot() {
 
   return (
     <>
-      <img ref={buttonRef} className='chatbot-button' src={chatbotIcon} alt="" onClick={handleOpen} />
+      <button
+        ref={buttonRef}
+        className='chatbot-button'
+        type='button'
+        aria-label='AI 고객센터 열기'
+        aria-expanded={isOpen}
+        onClick={handleOpen}
+      >
+        <img src={chatbotIcon} alt="" />
+      </button>
       {isOpen && (
         <div ref={chatbotRef} className={`chatbot ${isClosing ? 'chatbot--closing' : 'chatbot--opening'}`}>
           <div className='chatbot-header'>
