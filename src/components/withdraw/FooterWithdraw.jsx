@@ -9,13 +9,7 @@ export default function FooterWithdraw() {
   const [points, setPoints] = useState(0)
 
   useEffect(() => {
-    const fetchPoints = async () => {
-      // const data = await getPoints()
-      // setPoints(data.totalPoints)
-
-      setPoints(15000)
-    }
-    fetchPoints()
+    getPoints().then(data => setPoints(data.totalPoints))
   }, [])
 
   return (
