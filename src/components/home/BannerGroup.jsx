@@ -122,6 +122,9 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
   }
 
   // 터치 슬라이드 이벤트 등록
+  // addresses 로딩 전에는 슬라이더가 렌더되지 않아(sliderRef 가 null) 등록이 건너뛰어짐.
+  // 로딩 후 totalBanners 가 그대로(계약 0~1건)여도 재등록되도록 로딩 여부를 deps 에 포함.
+  const isLoaded = addresses !== null
   useEffect(() => {
     return touchSlide({
       el: sliderRef.current,
@@ -129,7 +132,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
       onPrev: goToPrev,
       onStart: stopHintAnimation, // 터치 시작 즉시 hint 종료 → transform 충돌 방지
     })
-  }, [currentIndex, totalBanners])
+  }, [currentIndex, totalBanners, isLoaded])
 
   if (addresses === null) return <BannerGroupSkeleton />
 
