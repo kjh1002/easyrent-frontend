@@ -2,40 +2,8 @@
   padding: 10.7vw 4.3vw 0 4.3vw;
   background-color: var(--color-gray-100);
 
-  .policy-noticeTitle {
-    font-family: 'Pretendard';
-    font-weight: 600;
-    font-size: 3.7vw;
-    color: var(--color-gray-650);
-  }
-
-  .policy-noticeList {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6vw;
-    margin-top: 2.1vw;
-
-    .policy-notice {
-      display: flex;
-      align-items: center;
-      gap: 0.5vw;
-
-      .policy-noticeIcon {
-        width: 3.2vw;
-        height: 3.2vw;
-      }
-
-      .policy-noticeText {
-        font-family: 'Pretendard';
-        font-weight: 500;
-        font-size: 2.9vw;
-        color: var(--color-gray-600);
-      }
-    }
-  }
-
   .policy-info {
-    margin: 10.1vw 0;
+    margin: 0 0 10.1vw;
 
     .info-container {
       display: flex;
@@ -66,30 +34,8 @@
   .policy-noticeSection {
     padding: 40px 16px 0 16px;
 
-    .policy-noticeTitle {
-      font-size: 14px;
-    }
-
-    .policy-noticeList {
-      gap: 6px;
-      margin-top: 8px;
-
-      .policy-notice {
-        gap: 2px;
-
-        .policy-noticeIcon {
-          width: 12px;
-          height: 12px;
-        }
-
-        .policy-noticeText {
-          font-size: 11px;
-        }
-      }
-    }
-
     .policy-info {
-      margin: 38px 0;
+      margin: 0 0 38px;
 
       .info-container {
         .container-title {
