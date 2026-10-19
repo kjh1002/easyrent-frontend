@@ -6,6 +6,7 @@ import iconCheckActive from '@img/signUp/iconCheckActive.svg'
 import iconArrow from '@img/signUp/iconArrow.svg'
 import { getTermsList, getTermsDetail } from '../../js/apis/counsel/policy'
 import TermsSkeleton from './TermsSkeleton'
+import ErrorState from '../_common/ErrorState'
 import '../../styles/auth/Terms.css'
 
 /** API 응답을 평탄 목록으로 변환하고 필수 약관이 상단에 오도록 정렬 */
@@ -22,25 +23,28 @@ function flattenTermsList(list) {
 export default function Terms({ onNext }) {
   const [list, setList] = useState([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [checkedItems, setCheckedItems] = useState({})
   const [expandedCode, setExpandedCode] = useState(null)
   const [contentCache, setContentCache] = useState({})
 
   useEffect(() => {
     let cancelled = false
+    setLoading(true)
+    setError(false)
     getTermsList()
       .then((data) => {
         if (!cancelled) setList(flattenTermsList(data))
       })
-      .catch((err) => {
-        if (!cancelled) setError(err?.message || '약관 목록을 불러오지 못했습니다.')
+      .catch(() => {
+        if (!cancelled) setError(true)
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
       })
     return () => { cancelled = true }
-  }, [])
+  }, [attempt])
 
   const allCodes = list.map((item) => item.code)
   const isAllChecked = allCodes.length > 0 && allCodes.every((code) => checkedItems[code])
@@ -95,7 +99,7 @@ export default function Terms({ onNext }) {
         <div className="terms-title">
           <p className="title-text">시작을 위해서는<br /><span className="text-highlight">약관 동의</span>가 필요해요</p>
         </div>
-        <p className="terms-error">{error}</p>
+        <ErrorState onAction={() => setAttempt((n) => n + 1)} />
       </div>
     )
   }

@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import ErrorState from './ErrorState'
 
 /**
  * 앱 전역 에러 경계.
@@ -25,75 +26,14 @@ export default class ErrorBoundary extends Component {
     console.error('[ErrorBoundary]', error, info?.componentStack)
   }
 
-  handleReset = () => {
-    // 홈으로 새로 진입 — 깨진 상태를 초기화한다.
-    window.location.assign('/')
-  }
-
   render() {
     if (!this.state.error) return this.props.children
 
-    const { error, info } = this.state
+    // 헤더가 없는 화면이라 같은 오류가 반복될 때의 탈출구로 홈 링크를 둔다.
     return (
-      <div
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '32px 20px',
-          textAlign: 'center',
-          gap: 16,
-          fontFamily: 'inherit',
-        }}
-      >
-        <p style={{ fontSize: 17, color: '#1a1a1a', fontWeight: 600 }}>
-          일시적인 오류가 발생했어요
-        </p>
-        <p style={{ fontSize: 13, color: '#888', lineHeight: 1.5 }}>
-          화면을 불러오는 중 문제가 생겼어요.
-          <br />
-          홈으로 돌아가 다시 시도해 주세요.
-        </p>
-        <button
-          onClick={this.handleReset}
-          style={{
-            marginTop: 4,
-            padding: '12px 28px',
-            background: 'var(--color-primary)',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 10,
-            fontSize: 14,
-            cursor: 'pointer',
-          }}
-        >
-          홈으로 돌아가기
-        </button>
-
-        {import.meta.env.DEV && <details style={{ marginTop: 12, maxWidth: 520, width: '100%', textAlign: 'left' }}>
-          <summary style={{ fontSize: 12, color: '#aaa', cursor: 'pointer' }}>
-            오류 상세 (개발용)
-          </summary>
-          <pre
-            style={{
-              marginTop: 8,
-              padding: 12,
-              background: '#f6f6f6',
-              borderRadius: 8,
-              fontSize: 11,
-              color: '#c0392b',
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word',
-              overflowX: 'auto',
-            }}
-          >
-            {String(error?.stack || error?.message || error)}
-            {info?.componentStack ? `\n\n--- component stack ---${info.componentStack}` : ''}
-          </pre>
-        </details>}
-      </div>
+      <ErrorState text='일시적인 오류가 발생했어요.'>
+        <a className='errorState-link' href='/'>홈으로 가기</a>
+      </ErrorState>
     )
   }
 }

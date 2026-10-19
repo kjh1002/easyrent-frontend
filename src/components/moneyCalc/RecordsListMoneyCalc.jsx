@@ -8,6 +8,7 @@ import { getRecords, deleteRecord } from '../../js/apis/moneyCalc/moneyCalc'
 
 import '../../styles/_common/HeaderSimple.css'
 import '../../styles/moneyCalc/RecordsListMoneyCalc.css'
+import ErrorState from '../_common/ErrorState'
 
 const formatDate = (iso) => {
   // 'YYYY-MM-DD' → 'YYYY년 M월 D일'
@@ -21,10 +22,12 @@ export default function RecordsListMoneyCalc({ onBack }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [toastTrigger, setToastTrigger] = useState(0)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     setLoading(true)
+    setError(null)
     getRecords()
       .then((data) => {
         if (cancelled) return
@@ -41,7 +44,7 @@ export default function RecordsListMoneyCalc({ onBack }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [attempt])
 
   const handleDelete = async (yearMonth) => {
     const prev = records
@@ -67,7 +70,7 @@ export default function RecordsListMoneyCalc({ onBack }) {
 
       <main className='recordsListMoneyCalc-scroll'>
         {loading && <RecordsListMoneyCalcSkeleton />}
-        {!loading && error && <p className='records-empty'>기록을 불러올 수 없어요.</p>}
+        {!loading && error && <ErrorState onAction={() => setAttempt((n) => n + 1)} />}
         {!loading && !error && records.length === 0 && (
           <p className='records-empty'>저장된 기록이 없어요</p>
         )}

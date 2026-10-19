@@ -4,13 +4,6 @@
     min-height: 146.7vw;
     gap: 5.3vw;
 
-    .terms-error {
-        font-family: 'Pretendard';
-        font-size: 4vw;
-        color: var(--color-red-dark);
-        margin: 4vw 0;
-    }
-
     .terms-title {
         margin: 2.7vw 0;
 

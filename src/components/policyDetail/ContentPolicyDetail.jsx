@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 import ContentPolicyDetailSkeleton from './ContentPolicyDetailSkeleton'
+import ErrorState from '../_common/ErrorState'
 
 import '../../styles/policyDetail/ContentPolicyDetail.css'
 import { getPolicyDetail } from '../../js/apis/counsel/policy'
@@ -260,13 +261,7 @@ export default function ContentPolicyDetail() {
   if (failed || !policy) {
     return (
       <div className='policyDetail-content'>
-        <div className='content-error' role='alert'>
-          <p className='error-text'>약관을 불러오지 못했어요.</p>
-          <p className='error-subtext'>네트워크 상태를 확인하고 다시 시도해 주세요.</p>
-          <button type='button' className='error-retry' onClick={() => setAttempt((n) => n + 1)}>
-            다시 시도
-          </button>
-        </div>
+        <ErrorState onAction={() => setAttempt((n) => n + 1)} />
       </div>
     )
   }

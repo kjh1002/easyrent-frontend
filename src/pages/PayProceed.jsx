@@ -10,6 +10,7 @@ import ToastFail from '../components/_common/ToastFail'
 import ModalCoupon from '../components/payProceed/ModalCoupon'
 import { findBestFeeCoupon, getMinFeeRateCouponIdFromStorage, refreshMinFeeRate } from '../js/funtions/minFeeRate'
 import { applyCoupon } from '../js/apis/user/coupon'
+import ErrorState from '../components/_common/ErrorState'
 
 export default function PayProceed() {
   const POINT_TOAST_TEXT = '포인트는 1,000P 이상 보유했을 때 사용할 수 있어요.'
@@ -119,12 +120,7 @@ export default function PayProceed() {
     return (
       <div className='payProceed'>
         <HeaderSimple url={backUrl} />
-        <div style={{ padding: '40px 20px', textAlign: 'center' }}>
-          <p style={{ fontSize: '16px', color: '#666' }}>결제 정보를 불러올 수 없습니다.</p>
-          <button onClick={() => navigate('/', { replace: true })} style={{ marginTop: '20px', padding: '12px 24px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '14px', cursor: 'pointer' }}>
-            홈으로 돌아가기
-          </button>
-        </div>
+        <ErrorState />
       </div>
     )
   }

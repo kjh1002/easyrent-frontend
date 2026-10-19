@@ -13,6 +13,7 @@ import {
 
 import '../styles/_common/HeaderSimple.css'
 import '../styles/lottoRent/SavedLottoRent.css'
+import ErrorState from '../components/_common/ErrorState'
 
 const SKELETON_ROWS = 2
 
@@ -39,10 +40,12 @@ export default function SavedLottoRent() {
   const [rounds, setRounds] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     setLoading(true)
+    setError(null)
     getSavedRounds()
       .then((data) => {
         if (cancelled) return
@@ -59,7 +62,7 @@ export default function SavedLottoRent() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [attempt])
 
   // handleBack에서 이미 서버 반영을 마쳤는지 표시 (언마운트 폴백의 중복 PATCH 방지)
   const persistedRef = useRef(false)
@@ -146,11 +149,7 @@ export default function SavedLottoRent() {
           </ul>
         )}
 
-        {error && (
-          <div className='savedLottoRent-error'>
-            <p>저장한 번호를 불러올 수 없어요.</p>
-          </div>
-        )}
+        {error && <ErrorState onAction={() => setAttempt((n) => n + 1)} />}
 
         {isEmpty && (
           <div className='savedLottoRent-empty'>

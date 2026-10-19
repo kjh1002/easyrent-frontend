@@ -8,6 +8,7 @@ import SavingsListMoneyCalcSkeleton from './SavingsListMoneyCalcSkeleton'
 
 import '../../styles/_common/HeaderSimple.css'
 import '../../styles/moneyCalc/SavingsListMoneyCalc.css'
+import ErrorState from '../_common/ErrorState'
 
 const FILTERS = [
   { key: 'maxRate', label: '최고 금리 순' },
@@ -22,6 +23,7 @@ export default function SavingsListMoneyCalc({ availableMonthly = 0, onBack }) {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -46,7 +48,7 @@ export default function SavingsListMoneyCalc({ availableMonthly = 0, onBack }) {
     return () => {
       cancelled = true
     }
-  }, [activeFilter])
+  }, [activeFilter, attempt])
 
   // 1년 누적 (단리 가정, 첫 상품의 maxRate 기준)
   const maxYearlyAmount = useMemo(() => {
@@ -97,9 +99,7 @@ export default function SavingsListMoneyCalc({ availableMonthly = 0, onBack }) {
         </section>
 
         {loading && <SavingsListMoneyCalcSkeleton />}
-        {!loading && error && (
-          <p className='savingsListMoneyCalc-status'>상품 목록을 불러올 수 없어요.</p>
-        )}
+        {!loading && error && <ErrorState onAction={() => setAttempt((n) => n + 1)} />}
         {!loading && !error && products.length === 0 && (
           <p className='savingsListMoneyCalc-status'>표시할 상품이 없어요.</p>
         )}

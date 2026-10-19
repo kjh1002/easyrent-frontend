@@ -14,6 +14,7 @@ import {
 
 import '../styles/_common/HeaderSimple.css'
 import '../styles/lottoRent/LottoRentRecords.css'
+import ErrorState from '../components/_common/ErrorState'
 
 const DHLOTTERY_URL = 'https://dhlottery.co.kr'
 
@@ -37,11 +38,13 @@ export default function LottoRentRecords() {
   const [rounds, setRounds] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!date) return
     let cancelled = false
     setLoading(true)
+    setError(null)
     getRoundsByDate(date)
       .then((data) => {
         if (cancelled) return
@@ -69,7 +72,7 @@ export default function LottoRentRecords() {
     return () => {
       cancelled = true
     }
-  }, [date])
+  }, [date, attempt])
 
   const handleBack = () => navigate(-1)
   const handleGoDhlottery = () => window.open(DHLOTTERY_URL, '_blank', 'noopener,noreferrer')
@@ -144,7 +147,7 @@ export default function LottoRentRecords() {
               <LottoLinesCardSkeleton />
             </section>
           )}
-          {error && <p className='lottoRentRecords-status'>기록을 불러올 수 없어요.</p>}
+          {error && <ErrorState onAction={() => setAttempt((n) => n + 1)} />}
           {!loading && !error && rounds.length === 0 && (
             <p className='lottoRentRecords-status'>이 날짜의 기록이 없어요.</p>
           )}

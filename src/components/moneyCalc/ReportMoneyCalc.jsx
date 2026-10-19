@@ -12,6 +12,7 @@ import { getRecords } from '../../js/apis/moneyCalc/moneyCalc'
 
 import '../../styles/_common/HeaderSimple.css'
 import '../../styles/moneyCalc/ReportMoneyCalc.css'
+import ErrorState from '../_common/ErrorState'
 
 const toneClass = (status) => {
   if (status === '안정적') return 'chip--success'
@@ -59,7 +60,7 @@ export default function ReportMoneyCalc({ data, animateEntry = false, onBack, on
           </div>
         </header>
         <main className='moneyCalcReport-scroll'>
-          <p className='records-empty'>리포트 데이터를 불러올 수 없어요.</p>
+          <ErrorState />
         </main>
       </div>
     )

@@ -279,37 +279,3 @@
     }
   }
 }
-
-/* 약관 조회 실패 안내 */
-.policyDetail-content .content-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.1vw;
-  padding: 16vw 4.3vw;
-  text-align: center;
-
-  .error-text { font-family: 'Pretendard'; font-weight: 600; font-size: 4.3vw; color: var(--color-gray-700); }
-  .error-subtext { font-family: 'Pretendard'; font-weight: 500; font-size: 3.5vw; color: var(--color-gray-500); }
-  .error-retry {
-    margin-top: 2.1vw;
-    padding: 2.7vw 6.4vw;
-    border: none;
-    border-radius: 2.7vw;
-    background-color: var(--color-primary);
-    color: var(--color-white);
-    font-family: 'Pretendard';
-    font-weight: 600;
-    font-size: 3.7vw;
-    cursor: pointer;
-  }
-}
-@media screen and (min-width: 690px) {
-  .policyDetail-content .content-error {
-    gap: 8px;
-    padding: 60px 16px;
-    .error-text { font-size: 16px; }
-    .error-subtext { font-size: 13px; }
-    .error-retry { margin-top: 8px; padding: 10px 24px; border-radius: 10px; font-size: 14px; }
-  }
-}
