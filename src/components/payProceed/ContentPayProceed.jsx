@@ -229,7 +229,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
 
         <div className='infoGroup-info'>
           <div className='info-title'>
-            <p className='title-text'>쿠폰/포인트</p>
+            <p className='title-text'>쿠폰</p>{/* [포인트 종료 2026-10] 쿠폰/포인트 → 쿠폰 */}
           </div>
           <div className='info-buttonGroup'>
             <div className='buttonGroup-container'>
@@ -248,6 +248,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
               </div>
             </div>
 
+            {/* [포인트 종료 2026-10] 포인트 사용 입력 — usedPoints 는 0 으로 고정된다
             <div className='buttonGroup-container'>
               <div className='buttonGroup-text'>
                 <p className='text-title'>포인트</p>
@@ -268,6 +269,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
                 </button>
               </div>
             </div>
+            */}
           </div>
         </div>
 

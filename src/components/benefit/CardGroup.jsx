@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react'
 import cardBg from '@img/benefit/cardBg.svg'
 import infoIcon from '@img/benefit/infoIcon.svg'
-import ModalPointInfo from './ModalPointInfo'
-import { getPoints, getCoupons } from '../../js/apis/user/point'
+// [포인트 종료 2026-10] 포인트 카드·안내 모달 숨김. 쿠폰 카드만 남긴다.
+// import ModalPointInfo from './ModalPointInfo'
+import { getCoupons } from '../../js/apis/user/point'
 import CardGroupSkeleton from './CardGroupSkeleton'
 
 import '../../styles/benefit/CardGroup.css'
 import { Link } from 'react-router-dom'
 
 export default function CardGroup() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [points, setPoints] = useState(null)
+  // const [isModalOpen, setIsModalOpen] = useState(false)
+  // const [points, setPoints] = useState(null)
   const [couponCount, setCouponCount] = useState(null)
   const [failed, setFailed] = useState(false)
 
@@ -18,10 +19,10 @@ export default function CardGroup() {
     let cancelled = false
     const fetchData = async () => {
       try {
-        // 포인트·쿠폰은 서로 독립이므로 병렬 조회 (느린 네트워크에서 대기 시간 절반)
-        const [pointData, couponData] = await Promise.all([getPoints(), getCoupons()])
+        // const [pointData, couponData] = await Promise.all([getPoints(), getCoupons()])
+        const couponData = await getCoupons()
         if (cancelled) return
-        setPoints(pointData.totalPoints)
+        // setPoints(pointData.totalPoints)
         setCouponCount(couponData.length)
       } catch (error) {
         if (import.meta.env.DEV) console.debug('[CardGroup] 포인트/쿠폰 조회 실패:', error)
@@ -32,16 +33,16 @@ export default function CardGroup() {
     return () => { cancelled = true }
   }, [])
 
-  const handleInfoClick = () => {
-    setIsModalOpen(true)
-  }
+  // const handleInfoClick = () => {
+  //   setIsModalOpen(true)
+  // }
 
-  const handleModalClose = () => {
-    setIsModalOpen(false)
-  }
+  // const handleModalClose = () => {
+  //   setIsModalOpen(false)
+  // }
 
   if (failed) return null
-  if (points === null) return <CardGroupSkeleton />
+  if (couponCount === null) return <CardGroupSkeleton />
 
   const formatNumber = (num) => {
     return num.toLocaleString()
@@ -49,7 +50,7 @@ export default function CardGroup() {
 
   return (
     <div className='benefit-cardGroup'>
-      {/* 적립 포인트 카드 */}
+      {/* [포인트 종료 2026-10] 적립 포인트 카드
       <div className='cardGroup-card'>
         <img className='card-bg' src={cardBg} alt='' />
         <div className='card-overlay'></div>
@@ -71,6 +72,7 @@ export default function CardGroup() {
           </div>
         </div>
       </div>
+      */}
 
       {/* 보유 쿠폰 카드 */}
       <div className='cardGroup-card'>
@@ -92,7 +94,7 @@ export default function CardGroup() {
         </div>
       </div>
 
-      <ModalPointInfo isOpen={isModalOpen} onClose={handleModalClose} />
+      {/* <ModalPointInfo isOpen={isModalOpen} onClose={handleModalClose} /> */}
     </div>
   )
 }

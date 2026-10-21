@@ -1,16 +1,17 @@
-import { useState, useEffect } from 'react'
+// [포인트 종료 2026-10] 포인트 잔액 안내 숨김
+// import { useState, useEffect } from 'react'
 
 import dotIcon from '@img/benefit/dotIcon.svg'
-import { getPoints } from '../../js/apis/user/point'
+// import { getPoints } from '../../js/apis/user/point'
 
 import '../../styles/withdraw/FooterWithdraw.css'
 
 export default function FooterWithdraw() {
-  const [points, setPoints] = useState(0)
+  // const [points, setPoints] = useState(0)
 
-  useEffect(() => {
-    getPoints().then(data => setPoints(data.totalPoints))
-  }, [])
+  // useEffect(() => {
+  //   getPoints().then(data => setPoints(data.totalPoints))
+  // }, [])
 
   return (
     <div className='withdraw-noticeSection'>
@@ -22,9 +23,9 @@ export default function FooterWithdraw() {
         <div className='withdraw-notice'>
           <p className='withdraw-noticeText'>월세 등록 정보 및 결제 내역</p>
         </div>
-        <div className='withdraw-notice'>
+        {/* <div className='withdraw-notice'>
           <p className='withdraw-noticeText'>보유 중인 포인트 (잔액: {points.toLocaleString()}P)</p>
-        </div>
+        </div> */}
         <div className='withdraw-notice'>
           <p className='withdraw-noticeText'>보유 중인 쿠폰</p>
         </div>

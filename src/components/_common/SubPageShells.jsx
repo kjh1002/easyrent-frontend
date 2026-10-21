@@ -13,8 +13,9 @@ import ContentNoticeDetailSkeleton from '../noticeDetail/ContentNoticeDetailSkel
 import NavigatorNoticeDetail from '../noticeDetail/NavigatorNoticeDetail'
 import Fee from '../coupon/Fee'
 import CouponListSkeleton from '../coupon/CouponListSkeleton'
-import TabPoint from '../point/TabPoint'
-import PointHistorySkeleton from '../point/PointHistorySkeleton'
+// [포인트 종료 2026-10] 포인트 내역 화면 중단
+// import TabPoint from '../point/TabPoint'
+// import PointHistorySkeleton from '../point/PointHistorySkeleton'
 // [혜택 종료 2026-10] 친구 초대 화면 중단
 // import BenefitInvite from '../invite/BenefitInvite'
 // import InviteSkeleton from '../invite/InviteSkeleton'
@@ -50,7 +51,7 @@ import '../../styles/alarmSetting/AlarmSetting.css'
 import '../../styles/notice/Notice.css'
 import '../../styles/noticeDetail/NoticeDetail.css'
 import '../../styles/coupon/Coupon.css'
-import '../../styles/point/Point.css'
+// import '../../styles/point/Point.css'
 // import '../../styles/invite/Invite.css'
 import '../../styles/myDetail/MyDetail.css'
 import '../../styles/myPayHistory/PayHistory.css'
@@ -137,13 +138,13 @@ const CouponShell = () => (
   </div>
 )
 
-const PointShell = () => (
-  <div className='point'>
-    <SimpleHeaderShell title='적립 포인트 내역' />
-    <TabPoint activeTab='전체' onTabChange={noop} />
-    <PointHistorySkeleton />
-  </div>
-)
+// const PointShell = () => (
+//   <div className='point'>
+//     <SimpleHeaderShell title='적립 포인트 내역' />
+//     <TabPoint activeTab='전체' onTabChange={noop} />
+//     <PointHistorySkeleton />
+//   </div>
+// )
 
 // const InviteShell = () => (
 //   <div className='invite'>
@@ -308,7 +309,7 @@ const SUB_SHELLS = [
   [/^\/notice\/detail\/[^/]+$/, NoticeDetailShell],
   [/^\/notice$/, NoticeShell],
   [/^\/benefit\/coupon$/, CouponShell],
-  [/^\/benefit\/point$/, PointShell],
+  // [/^\/benefit\/point$/, PointShell],
   // [/^\/benefit\/invite$/, InviteShell],
   [/^\/my\/detail$/, MyDetailShell],
   [/^\/my\/pay\/history\/[^/]+$/, MyPayDetailShell],

@@ -17,7 +17,8 @@ const SignUp = lazy(() => import('./pages/auth/SignUp'))
 const Alarm = lazy(() => import('./pages/Alarm'))
 const Benefit = lazy(() => import('./pages/Benefit'))
 const Coupon = lazy(() => import('./pages/Coupon'))
-const Point = lazy(() => import('./pages/Point'))
+// [포인트 종료 2026-10] 포인트 내역 라우트 중단
+// const Point = lazy(() => import('./pages/Point'))
 const My = lazy(() => import('./pages/My'))
 const MyDetail = lazy(() => import('./pages/MyDetail'))
 // const Invite = lazy(() => import('./pages/Invite'))
@@ -72,7 +73,7 @@ function AnimatedRoutes() {
 
             <Route path='/benefit' element={<Benefit />} />
             <Route path='/benefit/coupon' element={<Coupon />} />
-            <Route path='/benefit/point' element={<Point />} />
+            {/* <Route path='/benefit/point' element={<Point />} /> */}
             {/* <Route path='/benefit/invite' element={<Invite />} /> */}
 
             <Route path='/pay' element={<Pay />} />

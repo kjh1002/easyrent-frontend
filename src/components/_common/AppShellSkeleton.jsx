@@ -35,7 +35,7 @@ const SUB_TITLES = [
   [/^\/alarm\/setting$/, '알림 설정'],
   [/^\/alarm$/, '알림'],
   [/^\/benefit\/coupon$/, '쿠폰'],
-  [/^\/benefit\/point$/, '적립 포인트 내역'],
+  // [/^\/benefit\/point$/, '적립 포인트 내역'], // [포인트 종료 2026-10]
   // [/^\/benefit\/invite$/, '친구 초대'], // [혜택 종료 2026-10]
   [/^\/my\/counsel\/FAQ\//, '자주 묻는 질문'],
   [/^\/my\/counsel$/, '고객센터'],

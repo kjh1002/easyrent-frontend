@@ -59,7 +59,7 @@ export default function ContentPayProceedSkeleton() {
 
         <div className='infoGroup-info'>
           <div className='info-title'>
-            <p className='title-text'>쿠폰/포인트</p>
+            <p className='title-text'>쿠폰</p>
           </div>
           <div className='info-buttonGroup'>
             <div className='buttonGroup-container'>
@@ -76,6 +76,7 @@ export default function ContentPayProceedSkeleton() {
               </div>
             </div>
 
+            {/* [포인트 종료 2026-10]
             <div className='buttonGroup-container'>
               <div className='buttonGroup-text'>
                 <p className='text-title'>포인트</p>
@@ -88,6 +89,7 @@ export default function ContentPayProceedSkeleton() {
                 <button type='button' className='content-button' disabled>전액 사용</button>
               </div>
             </div>
+            */}
           </div>
         </div>
 
