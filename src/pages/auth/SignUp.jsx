@@ -26,8 +26,9 @@ import '../../styles/auth/SignUp.css'
 import Phone from '../../components/auth/Phone'
 import ETC from '../../components/auth/ETC'
 import { signUp } from '../../js/apis/user/signup'
-import { checkReferralCode } from '../../js/apis/user/invite'
-import { getStoredInviteCode, clearStoredInviteCode } from '../../js/funtions/auth/inviteCode'
+// [혜택 종료 2026-10] 친구 초대(추천인 코드) 종료 — 코드 검증·저장값 주입 중단
+// import { checkReferralCode } from '../../js/apis/user/invite'
+// import { getStoredInviteCode, clearStoredInviteCode } from '../../js/funtions/auth/inviteCode'
 import { setAccessToken, setRefreshToken } from '../../js/apis/httpClient'
 import { refreshMinFeeRate } from '../../js/funtions/minFeeRate'
 import { slideTransition } from '../../js/funtions/animation/slideTransition'
@@ -43,7 +44,7 @@ export default function SignUp() {
   const navigate = useNavigate()
   const location = useLocation()
   const profile = location.state?.profile || {}
-  const initialRefCode = getStoredInviteCode()
+  const initialRefCode = '' // getStoredInviteCode()
   const contentRef = useRef(null)
 
   // 애니메이션 함수
@@ -76,7 +77,7 @@ export default function SignUp() {
           .then(async (resp) => {
             if (resp?.accessToken) setAccessToken(resp.accessToken)
             if (resp?.refreshToken) setRefreshToken(resp.refreshToken)
-            clearStoredInviteCode()
+            // clearStoredInviteCode()
             // 가입 축하 쿠폰 발급 반영
             await refreshMinFeeRate().catch(() => {})
             // 백엔드가 referralWarning 보낸 경우(재가입자 등) 토스트가 끝까지 보이도록
@@ -106,30 +107,32 @@ export default function SignUp() {
           })
       }
 
-      const refCode = data?.code && String(data.code).trim()
-      if (refCode) {
-        checkReferralCode(refCode)
-          .then((result) => {
-            if (!result?.valid) {
-              setToastText('유효하지 않는 코드입니다')
-              setToastTrigger(prev => prev + 1)
-              return
-            }
-            // 코드 자체는 유효하지만 현재 사용자에게 적용 불가 (재가입자/본인 코드 등)
-            if (result.applicableForCurrentUser === false) {
-              setToastText(result.reason || '이미 가입된 내역이 있어 추천인 등록이 불가해요')
-              setToastTrigger(prev => prev + 1)
-              return
-            }
-            proceedSignUp()
-          })
-          .catch(() => {
-            setToastText('잠시 후 시도해주세요')
-            setToastTrigger(prev => prev + 1)
-          })
-      } else {
-        proceedSignUp()
-      }
+      // [혜택 종료 2026-10] 추천인 코드 검증 생략 — 코드 입력란이 없어 항상 바로 가입 진행
+      proceedSignUp()
+      // const refCode = data?.code && String(data.code).trim()
+      // if (refCode) {
+      //   checkReferralCode(refCode)
+      //     .then((result) => {
+      //       if (!result?.valid) {
+      //         setToastText('유효하지 않는 코드입니다')
+      //         setToastTrigger(prev => prev + 1)
+      //         return
+      //       }
+      //       // 코드 자체는 유효하지만 현재 사용자에게 적용 불가 (재가입자/본인 코드 등)
+      //       if (result.applicableForCurrentUser === false) {
+      //         setToastText(result.reason || '이미 가입된 내역이 있어 추천인 등록이 불가해요')
+      //         setToastTrigger(prev => prev + 1)
+      //         return
+      //       }
+      //       proceedSignUp()
+      //     })
+      //     .catch(() => {
+      //       setToastText('잠시 후 시도해주세요')
+      //       setToastTrigger(prev => prev + 1)
+      //     })
+      // } else {
+      //   proceedSignUp()
+      // }
     }
   }
 

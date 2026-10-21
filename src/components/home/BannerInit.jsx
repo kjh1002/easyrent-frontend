@@ -33,6 +33,7 @@ export default function BannerInit({ onOpenModal, feeRate }) {
         </div>
       </div>
 
+      {/* [혜택 종료 2026-10] 신규 가입 첫 결제 수수료 0원 쿠폰 종료 — 안내 블록 숨김
       <div className='banner-firstPayment'>
         <div className='firstPayment-info'>
           <p className='info-label'>첫 결제 혜택</p>
@@ -42,6 +43,7 @@ export default function BannerInit({ onOpenModal, feeRate }) {
           <span className='button-text'>첫 결제 하기</span>
         </button>
       </div>
+      */}
     </div>
   )
 }

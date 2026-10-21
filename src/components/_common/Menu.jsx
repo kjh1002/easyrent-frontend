@@ -54,7 +54,7 @@ export default function Menu({ isOpen, onClose }) {
             <div className='container-menuList'>
               <Link className='menuList-menu' to='/benefit/coupon'>쿠폰</Link>
               <Link className='menuList-menu' to='/my/pay/history'>결제내역</Link>
-              <Link className='menuList-menu' to='/benefit/invite'>친구초대</Link>
+              {/* [혜택 종료 2026-10] <Link className='menuList-menu' to='/benefit/invite'>친구초대</Link> */}
               <Link className='menuList-menu' to='/notice'>공지사항</Link>
             </div>
           </div>

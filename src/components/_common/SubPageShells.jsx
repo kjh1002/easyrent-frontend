@@ -15,9 +15,10 @@ import Fee from '../coupon/Fee'
 import CouponListSkeleton from '../coupon/CouponListSkeleton'
 import TabPoint from '../point/TabPoint'
 import PointHistorySkeleton from '../point/PointHistorySkeleton'
-import BenefitInvite from '../invite/BenefitInvite'
-import InviteSkeleton from '../invite/InviteSkeleton'
-import FooterInvite from '../invite/FooterInvite'
+// [혜택 종료 2026-10] 친구 초대 화면 중단
+// import BenefitInvite from '../invite/BenefitInvite'
+// import InviteSkeleton from '../invite/InviteSkeleton'
+// import FooterInvite from '../invite/FooterInvite'
 import ButtonListMyDetailSkeleton from '../myDetail/ButtonListMyDetailSkeleton'
 import FooterMyDetail from '../myDetail/FooterMyDetail'
 import TabPayHistory from '../myPayHistory/TabPayHistory'
@@ -50,7 +51,7 @@ import '../../styles/notice/Notice.css'
 import '../../styles/noticeDetail/NoticeDetail.css'
 import '../../styles/coupon/Coupon.css'
 import '../../styles/point/Point.css'
-import '../../styles/invite/Invite.css'
+// import '../../styles/invite/Invite.css'
 import '../../styles/myDetail/MyDetail.css'
 import '../../styles/myPayHistory/PayHistory.css'
 import '../../styles/myPayDetail/PayDetail.css'
@@ -144,16 +145,16 @@ const PointShell = () => (
   </div>
 )
 
-const InviteShell = () => (
-  <div className='invite'>
-    <SimpleHeaderShell title='친구 초대' />
-    <div className='invite-content'>
-      <BenefitInvite />
-      <InviteSkeleton />
-    </div>
-    <FooterInvite />
-  </div>
-)
+// const InviteShell = () => (
+//   <div className='invite'>
+//     <SimpleHeaderShell title='친구 초대' />
+//     <div className='invite-content'>
+//       <BenefitInvite />
+//       <InviteSkeleton />
+//     </div>
+//     <FooterInvite />
+//   </div>
+// )
 
 const MyDetailShell = () => (
   <div className='myDetail'>
@@ -308,7 +309,7 @@ const SUB_SHELLS = [
   [/^\/notice$/, NoticeShell],
   [/^\/benefit\/coupon$/, CouponShell],
   [/^\/benefit\/point$/, PointShell],
-  [/^\/benefit\/invite$/, InviteShell],
+  // [/^\/benefit\/invite$/, InviteShell],
   [/^\/my\/detail$/, MyDetailShell],
   [/^\/my\/pay\/history\/[^/]+$/, MyPayDetailShell],
   [/^\/my\/pay\/history$/, MyPayHistoryShell],

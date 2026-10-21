@@ -12,14 +12,15 @@ import Auth from './pages/auth/Auth'
 import Home from './pages/Home'
 
 const SignUp = lazy(() => import('./pages/auth/SignUp'))
-const InviteLanding = lazy(() => import('./pages/auth/InviteLanding'))
+// [혜택 종료 2026-10] 친구 초대 라우트 중단
+// const InviteLanding = lazy(() => import('./pages/auth/InviteLanding'))
 const Alarm = lazy(() => import('./pages/Alarm'))
 const Benefit = lazy(() => import('./pages/Benefit'))
 const Coupon = lazy(() => import('./pages/Coupon'))
 const Point = lazy(() => import('./pages/Point'))
 const My = lazy(() => import('./pages/My'))
 const MyDetail = lazy(() => import('./pages/MyDetail'))
-const Invite = lazy(() => import('./pages/Invite'))
+// const Invite = lazy(() => import('./pages/Invite'))
 const Counsel = lazy(() => import('./pages/Counsel'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Policy = lazy(() => import('./pages/Policy'))
@@ -61,7 +62,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/login" element={<Auth />} />
           <Route path='/signup' element={<SignUp />} />
-          <Route path='/invite/:code' element={<InviteLanding />} />
+          {/* <Route path='/invite/:code' element={<InviteLanding />} /> */}
 
           <Route path='/policy' element={<Policy />} />
           <Route path='/policy/detail/:code' element={<PolicyDetail />} />
@@ -72,7 +73,7 @@ function AnimatedRoutes() {
             <Route path='/benefit' element={<Benefit />} />
             <Route path='/benefit/coupon' element={<Coupon />} />
             <Route path='/benefit/point' element={<Point />} />
-            <Route path='/benefit/invite' element={<Invite />} />
+            {/* <Route path='/benefit/invite' element={<Invite />} /> */}
 
             <Route path='/pay' element={<Pay />} />
             <Route path='/pay/contract' element={<PayContract />} />

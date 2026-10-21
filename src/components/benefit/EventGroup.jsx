@@ -26,6 +26,8 @@ export default function EventGroup() {
   }, [])
 
   if (events === null) return <EventGroupSkeleton />
+  // [혜택 종료 2026-10] 진행 이벤트가 없으면 빈 영역을 남기지 않는다
+  if (events.length === 0) return null
 
   return (
     <div className='benefit-eventGroup'>

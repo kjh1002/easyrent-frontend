@@ -3,7 +3,8 @@ import '../../styles/auth/ETC.css'
 import InputEmail from './etc/InputEmail'
 import InputBirth from './etc/InputBirth'
 import { validateEmail, validateBirth } from '../../js/funtions/auth/validators'
-import InputReference from './etc/InputReference'
+// [혜택 종료 2026-10] 친구 초대(추천인 코드) 종료 — 입력란 숨김
+// import InputReference from './etc/InputReference'
 
 /** "2000-10-19" → { year, month, day } */
 function parseBirth(birthStr) {
@@ -52,7 +53,7 @@ export default function ETC({ onNext, initialName = '', initialEmail = '', initi
           visible={isValidEmail}
           locked={birthLocked}
         />
-        <InputReference code={code} setCode={setCode} visible={isValidBirth} />
+        {/* <InputReference code={code} setCode={setCode} visible={isValidBirth} /> */}
       </div>
 
       <button
