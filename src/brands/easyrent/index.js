@@ -12,11 +12,9 @@ export default {
     bizNumber: '436-86-03520',
   },
 
-  // 연락처는 운영사 공용 계정을 사용한다.
+  // 고객 문의 응대 주체: 신영에스엘피 (카카오톡 채널 미운영)
   contact: {
-    csPhone: '1588-0000',
-    email: 'contact@node-corp.com',
-    kakaoChannel: '@신영에스엘피',
-    kakaoChannelUrl: 'https://pf.kakao.com/_pUnjC',
+    csPhone: '02-6239-7035',
+    email: 'support@example.com',
   },
 }

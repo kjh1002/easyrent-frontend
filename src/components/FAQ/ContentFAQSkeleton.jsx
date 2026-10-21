@@ -24,7 +24,7 @@ export default function ContentFAQSkeleton() {
       <div className='content-counsel'>
         <div className='counsel-text'>
           <p className='text-title'>더 궁금한 점이 있으신가요?</p>
-          <p className='text-description'>고객센터로 1:1 카카오톡 상담으로 친절하게 답변드리겠습니다</p>
+          <p className='text-description'>고객센터 전화 문의로 친절하게 답변드리겠습니다</p>
         </div>
         <AppImage className='counsel-icon' src={arrowGray} alt='' />
       </div>

@@ -4,12 +4,12 @@ import '../../styles/counsel/ModalCounsel.css'
 
 const TYPE_TEXT = {
   email: '이메일을',
-  kakao: '카카오톡을',
+  phone: '전화를',
 }
 
 const TYPE_LINK = {
   email: `mailto:${brand.contact.email}`,
-  kakao: brand.contact.kakaoChannelUrl,
+  phone: `tel:${brand.contact.csPhone}`,
 }
 
 export default function ModalCounsel({ isOpen, onClose, type }) {

@@ -37,7 +37,7 @@ const fuse = new Fuse(BOT_ANSWERS, {
   includeScore: true,
 })
 
-const DEFAULT_ANSWER = `죄송합니다.\n해당 질문은 아직 학습되지 않았어요.\n\n자세한 안내가 필요하시면 아래 채널로 고객센터에 문의해 주세요.\n\n📧 ${brand.contact.email}\n💬 카카오톡 채널: ${brand.contact.kakaoChannel}\n⏰ 평일 09:00 - 18:00\n     (주말/공휴일 제외)\n\n다른 궁금하신 점이 있으신가요?`
+const DEFAULT_ANSWER = `죄송합니다.\n해당 질문은 아직 학습되지 않았어요.\n\n자세한 안내가 필요하시면 아래 채널로 고객센터에 문의해 주세요.\n\n📞 ${brand.contact.csPhone}\n📧 ${brand.contact.email}\n⏰ 평일 09:00 - 18:00\n     (점심시간 12:00 - 13:00, 주말/공휴일 제외)\n\n다른 궁금하신 점이 있으신가요?`
 
 export const SUGGESTIONS = ["처음으로", "결제 수수료 안내", "결제 취소 방법", "포인트 적립 방법", "쿠폰 사용법", "전화 상담 연결"]
 

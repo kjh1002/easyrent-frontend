@@ -11,7 +11,7 @@ export default function FooterCounsel() {
       <div className='counsel-noticeList'>
         <div className='counsel-notice'>
           <img className='counsel-noticeIcon' src={dotIcon} alt="" />
-          <p className='counsel-noticeText'>평일 : 9:00 ~ 18:00</p>
+          <p className='counsel-noticeText'>평일 : 09:00 ~ 18:00</p>
         </div>
         <div className='counsel-notice'>
           <img className='counsel-noticeIcon' src={dotIcon} alt="" />
