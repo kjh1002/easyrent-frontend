@@ -10,6 +10,7 @@ import SetFourth from '../components/payContract/4th/SetFourth';
 import SetFifth from '../components/payContract/5th/SetFifth';
 import { slideTransition } from '../js/funtions/animation/slideTransition'
 import ModalContinue from '../components/payContract/ModalContinue';
+import ModalAccountConfirm from '../components/payContract/3rd/ModalAccountConfirm';
 import { getDraftRent, createNewRent, saveRentStep, deleteDraftRent, getRentById, FILE_TYPE_LABELS } from '../js/apis/contracts/contracts';
 import { updateContract, getUploadUrl } from '../js/apis/contract';
 import { getDisplayName } from '../js/apis/user/info';
@@ -45,6 +46,7 @@ export default function PayContract() {
   // API 관련 상태
   const [rentId, setRentId] = useState(null)
   const [showContinueModal, setShowContinueModal] = useState(false)
+  const [showAccountConfirm, setShowAccountConfirm] = useState(false)
   const [showAnalysisModal, setShowAnalysisModal] = useState(false)
   const [draftData, setDraftData] = useState(null)
   /** 수정 모드: 기존 계약서 저장 경로 (완료 시 PATCH에 사용, 분석 모달 스킵) */
@@ -242,9 +244,17 @@ export default function PayContract() {
     })
   }
 
-  const handleNext = async () => {
+  const handleNext = () => {
     if (isAnimating || !isConfirm) return
+    // 3단계(임대인 계좌)는 송금 사고 방지를 위해 확인 모달을 거친 뒤 진행
+    if (STEPS[step] === 'third') {
+      setShowAccountConfirm(true)
+      return
+    }
+    proceedNext()
+  }
 
+  const proceedNext = async () => {
     // 현재 단계 데이터 저장 (5단계는 파일이므로 스킵)
     if (step !== 4) {
       const stepDataMap = {
@@ -443,6 +453,13 @@ export default function PayContract() {
         />
       )}
       <ModalContinue isOpen={showContinueModal} onNo={handleModalNo} onYes={handleModalYes} />
+      <ModalAccountConfirm
+        isOpen={showAccountConfirm}
+        bankData={thirdData.bankData}
+        depositorName={thirdData.nameData.isDifferentDepositor ? thirdData.nameData.depositorName : thirdData.nameData.lessorName}
+        onNo={() => setShowAccountConfirm(false)}
+        onYes={() => { setShowAccountConfirm(false); proceedNext() }}
+      />
       <div className='payContract-header'>
         <div className='header-back' onClick={handleBack}>
           <img src={iconBack} alt='뒤로가기' />

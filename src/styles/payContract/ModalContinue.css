@@ -99,6 +99,44 @@
     }
   }
 
+  &.accountConfirm {
+    height: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    /* 슬라이드 키프레임이 transform을 덮어써 중앙 정렬이 깨지므로 페이드만 사용 */
+    animation: modalContinueFadeIn 0.2s ease-out;
+  }
+
+  .modalContinue-account {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1vw;
+    width: 100%;
+    padding: 3.2vw 0;
+    background-color: var(--color-gray-100);
+    border-radius: 3.2vw;
+    font-family: 'Pretendard';
+
+    .account-bank {
+      font-weight: 600;
+      font-size: 3.7vw;
+      color: var(--color-gray-750);
+    }
+
+    .account-number {
+      font-weight: 700;
+      font-size: 5.3vw;
+      color: var(--color-gray-750);
+    }
+
+    .account-name {
+      font-weight: 500;
+      font-size: 3.5vw;
+      color: var(--color-gray-650);
+    }
+  }
+
   .modalContinue-button {
     display: flex;
     align-items: center;
@@ -150,6 +188,20 @@
       .text-title {
         font-size: 14px;
       }
+    }
+
+    &.accountConfirm {
+      top: 50%;
+    }
+
+    .modalContinue-account {
+      gap: 4px;
+      padding: 12px 0;
+      border-radius: 12px;
+
+      .account-bank { font-size: 14px; }
+      .account-number { font-size: 20px; }
+      .account-name { font-size: 13px; }
     }
 
     .modalContinue-button {
