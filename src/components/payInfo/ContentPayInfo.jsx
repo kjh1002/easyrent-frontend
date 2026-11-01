@@ -198,7 +198,6 @@ export default function ContentPayInfo({ category, onShowToast }) {
             <p className='info-text'>예상 결제 금액</p>
             <p className='info-text highlight'>{formatCurrency(totalAmount)}</p>
           </div>
-          <p className='info-text thin light'>일반정산 기준이에요. 선정산이면 1.0%p가 추가되고, 최종 금액은 결제 단계에서 확정돼요.</p>
           <div className='container-button'>
             <button className='button-detail' onClick={() => navigate(`/pay/${id}/detail?category=${category}`)}>
               상세보기
