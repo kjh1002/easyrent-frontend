@@ -132,6 +132,30 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
 
   const firstFailReason = completedResults.find(r => r.status === 'fail')?.failReason
 
+  const buildContractData = (fileUrlMap) => ({
+    tenantName: draftData.firstData?.name || '',
+    landlordName: draftData.thirdData?.nameData?.lessorName || '',
+    landlordBankName: BANKS_BY_ID[draftData.thirdData?.bankData?.selectedBank]?.label || '',
+    landlordAccountNumber: draftData.thirdData?.bankData?.accountNumber || '',
+    landlordDepositorName: draftData.thirdData?.nameData?.depositorName || draftData.thirdData?.nameData?.lessorName || '',
+    propertyAddress: draftData.secondData?.addressSelection?.address?.title || '',
+    propertyAddressDetail: draftData.secondData?.addressSelection?.addressDetail || '',
+    propertyAddressAlias: draftData.secondData?.addressSelection?.alias || '',
+    isCorporate: draftData.thirdData?.nameData?.isCorporation || false,
+    rentAmount: draftData.fourthData?.isAmountDifferent && draftData.fourthData?.contractRent
+      ? parseInt(draftData.fourthData.contractRent.replace(/,/g, '') || '0')
+      : parseInt(draftData.firstData?.rent?.replace(/,/g, '') || '0'),
+    managementFee: draftData.firstData?.hasManagementFee ? parseInt(draftData.firstData?.managementFee?.replace(/,/g, '') || '0') : 0,
+    contractRentAmount: draftData.fourthData?.contractRent ? parseInt(draftData.fourthData?.contractRent?.replace(/,/g, '') || '0') : null,
+    isExtended: draftData.fourthData?.isContractExtended || false,
+    paymentType: draftData.secondData?.dateSelection?.autoDay ? 'RECURRING' : 'ONE_TIME',
+    paymentDay: draftData.secondData?.dateSelection?.autoDay || null,
+    oneTimePaymentDate: draftData.secondData?.dateSelection?.manualDate || null,
+    contractFileUrl: fileUrlMap.contractFileUrl || undefined,
+    extensionFileUrl: fileUrlMap.extensionFileUrl || undefined,
+    businessFileUrl: fileUrlMap.businessFileUrl || undefined,
+  })
+
   /** 파일들을 스토리지에 업로드하고 type 별 fileUrl 맵을 만든다. (생성/재시도 공용) */
   const uploadFilesToStorage = async () => {
     const uploadedFileUrls = []
@@ -162,18 +186,14 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
   }
 
   /**
-   * 재시도 모드: 이미 만들어둔 PENDING 계약에 새 파일만 붙여 재분석한다.
+   * 재시도 모드: 이미 만들어둔 PENDING 계약을 새 파일과 수정된 입력값으로 갱신해 재분석한다.
    * 신규 생성을 하지 않으므로 재시도할 때마다 계약 레코드가 쌓이지 않는다.
    */
   const uploadFilesAndReuseContract = async (existingId) => {
     setIsCreatingContract(true)
     try {
       const fileUrlMap = await uploadFilesToStorage()
-      await updateContract(existingId, {
-        contractFileUrl: fileUrlMap.contractFileUrl || undefined,
-        extensionFileUrl: fileUrlMap.extensionFileUrl || undefined,
-        businessFileUrl: fileUrlMap.businessFileUrl || undefined,
-      })
+      await updateContract(existingId, buildContractData(fileUrlMap))
       return { contractId: existingId }
     } finally {
       setIsCreatingContract(false)
@@ -184,50 +204,9 @@ export default function ModalAnalysis({ files = [], rentId, onRetry, draftData, 
   const uploadFilesAndCreateNewContract = async () => {
     setIsCreatingContract(true)
     try {
-      const uploadedFileUrls = []
-      for (const fileData of files) {
-        const { uploadUrl, fileUrl } = await getUploadUrl(fileData.file.name)
-        const response = await fetch(uploadUrl, {
-          method: 'PUT',
-          body: fileData.file,
-          headers: { 'Content-Type': fileData.file.type },
-        })
-        if (!response.ok) throw new Error('파일 업로드에 실패했습니다.')
-        uploadedFileUrls.push(fileUrl)
-      }
-
-      const fileUrlMap = {}
-      files.forEach((fileData, index) => {
-        const url = uploadedFileUrls[index]
-        if (!url) return
-        if (fileData.type === 'lease' && !fileUrlMap.contractFileUrl) {
-          fileUrlMap.contractFileUrl = url
-        } else if (fileData.type === 'extension' && !fileUrlMap.extensionFileUrl) {
-          fileUrlMap.extensionFileUrl = url
-        } else if (fileData.type === 'business' && !fileUrlMap.businessFileUrl) {
-          fileUrlMap.businessFileUrl = url
-        }
-      })
-
+      const fileUrlMap = await uploadFilesToStorage()
       const contractData = {
-        tenantName: draftData.firstData?.name || '',
-        landlordName: draftData.thirdData?.nameData?.lessorName || '',
-        landlordBankName: BANKS_BY_ID[draftData.thirdData?.bankData?.selectedBank]?.label || '',
-        landlordAccountNumber: draftData.thirdData?.bankData?.accountNumber || '',
-        landlordDepositorName: draftData.thirdData?.nameData?.depositorName || draftData.thirdData?.nameData?.lessorName || '',
-        propertyAddress: draftData.secondData?.addressSelection?.address?.title || '',
-        propertyAddressDetail: draftData.secondData?.addressSelection?.addressDetail || '',
-        propertyAddressAlias: draftData.secondData?.addressSelection?.alias || '',
-        isCorporate: draftData.thirdData?.nameData?.isCorporation || false,
-        rentAmount: draftData.fourthData?.isAmountDifferent && draftData.fourthData?.contractRent
-          ? parseInt(draftData.fourthData.contractRent.replace(/,/g, '') || '0')
-          : parseInt(draftData.firstData?.rent?.replace(/,/g, '') || '0'),
-        managementFee: draftData.firstData?.hasManagementFee ? parseInt(draftData.firstData?.managementFee?.replace(/,/g, '') || '0') : 0,
-        contractRentAmount: draftData.fourthData?.contractRent ? parseInt(draftData.fourthData?.contractRent?.replace(/,/g, '') || '0') : null,
-        isExtended: draftData.fourthData?.isContractExtended || false,
-        paymentType: draftData.secondData?.dateSelection?.autoDay ? 'RECURRING' : 'ONE_TIME',
-        paymentDay: draftData.secondData?.dateSelection?.autoDay || null,
-        oneTimePaymentDate: draftData.secondData?.dateSelection?.manualDate || null,
+        ...buildContractData(fileUrlMap),
         contractFileUrl: fileUrlMap.contractFileUrl || '',
         extensionFileUrl: fileUrlMap.extensionFileUrl || null,
         businessFileUrl: fileUrlMap.businessFileUrl || null,

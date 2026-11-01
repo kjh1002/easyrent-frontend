@@ -208,6 +208,10 @@ export default function ContentPayInfo({ category, onShowToast }) {
                 onShowToast?.('검수가 완료되면 결제할 수 있어요')
                 return
               }
+              if (payInfo.status === 'CANCELLED') {
+                onShowToast?.('반려되었거나 해지된 계약은 결제할 수 없어요')
+                return
+              }
               // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 재결제 불가
               if (payInfo.status === 'SCHEDULED' || payInfo.status === 'TRANSFERRING') {
                 onShowToast?.('이미 결제된 월세입니다')

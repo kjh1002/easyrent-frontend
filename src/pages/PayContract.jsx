@@ -378,7 +378,7 @@ export default function PayContract() {
           navigate(targetPath, { replace: true })
         } catch (e) {
           console.error('계약 수정 실패:', e)
-          alert('계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
+          alert(e.response?.data?.message || '계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
         }
         return
       }

@@ -155,6 +155,11 @@ export const readAlarm = async (alarmId) => {
   }
 };
 
+export const readAllAlarms = async () => {
+  const response = await apiClient.patch('/api/v1/notifications/read-all');
+  return response.data;
+};
+
 /**
  * 알림 설정 조회
  * - 백엔드 API: GET /api/v1/users/me/notification-settings

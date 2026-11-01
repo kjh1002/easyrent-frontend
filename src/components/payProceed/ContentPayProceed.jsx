@@ -55,7 +55,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   const fetchPaymentInfo = async () => {
     try {
       const data = await getPaymentProceed(contractId)
-      if (data.status === 'DRAFT' || data.status === 'REVIEW_PENDING') {
+      if (data.status === 'DRAFT' || data.status === 'REVIEW_PENDING' || data.status === 'CANCELLED') {
         onPendingContract?.()
         return
       }

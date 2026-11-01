@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import '../styles/alarm/Alarm.css'
 import HeaderSimpleAlarm from '../components/alarm/HeaderSimpleAlarm'
 import AlarmListSkeleton from '../components/alarm/AlarmListSkeleton'
-import { getAlarms, readAlarm } from '../js/apis/user/alarm'
+import { getAlarms, readAlarm, readAllAlarms } from '../js/apis/user/alarm'
 
 export default function Alarm() {
   // null = 불러오는 중, [] = 알림 없음
@@ -20,19 +20,7 @@ export default function Alarm() {
         if (import.meta.env.DEV) console.debug('[Alarm] 알림 조회 실패:', error)
       }
       if (cancelled) return
-      // 7일 이내 알림만 표시
-      const sevenDaysAgo = new Date();
-      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-      const filtered = data.filter(n => {
-        // time 필드가 "X일 전" 형식이므로 rawDate로 필터링
-        if (n.rawDate) {
-          return new Date(n.rawDate) >= sevenDaysAgo;
-        }
-        // rawDate 없으면 "X월 X일" 형식은 7일 넘은 것 → 제외
-        if (n.time && /\d+월/.test(n.time)) return false;
-        return true; // "방금 전", "X분 전", "X시간 전", "X일 전" → 포함
-      });
-      setNotifications(filtered);
+      setNotifications(data);
     };
     fetchAlarms();
     return () => { cancelled = true }
@@ -50,11 +38,12 @@ export default function Alarm() {
   };
 
   const handleReadAll = async () => {
-    const unreadIds = (notifications ?? [])
-      .filter((notification) => notification.unread)
-      .map((notification) => notification.id);
-
-    await Promise.all(unreadIds.map((id) => readAlarm(id)));
+    try {
+      await readAllAlarms();
+    } catch (error) {
+      if (import.meta.env.DEV) console.debug('[Alarm] 전체 읽음 처리 실패:', error)
+      return
+    }
 
     setNotifications((prev) =>
       prev.map((notification) => ({ ...notification, unread: false }))
