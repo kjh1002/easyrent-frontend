@@ -1,6 +1,12 @@
 /* alarm api */
 import { apiClient } from '../httpClient';
-import calendarIcon from '@img/ad/calendar-icon.svg';
+import noticeIcon from '@img/alarm/notice.svg';
+import paymentSuccessIcon from '@img/alarm/payment-success.svg';
+import paymentFailedIcon from '@img/alarm/payment-failed.svg';
+import paymentScheduledIcon from '@img/alarm/payment-scheduled.svg';
+import contractActiveIcon from '@img/alarm/contract-active.svg';
+import reviewPendingIcon from '@img/alarm/review-pending.svg';
+import reviewRejectedIcon from '@img/alarm/review-rejected.svg';
 import percentIcon from '@img/ad/percent-icon.svg';
 
 /**
@@ -9,19 +15,19 @@ import percentIcon from '@img/ad/percent-icon.svg';
 const NOTIFICATION_TYPE_MAP = {
   PAYMENT_COMPLETE: {
     label: '결제 완료 알림',
-    iconUrl: calendarIcon
+    iconUrl: paymentSuccessIcon
   },
   PAYMENT_FAIL: {
     label: '결제 실패 알림',
-    iconUrl: calendarIcon
+    iconUrl: paymentFailedIcon
   },
   PAYMENT_UPCOMING: {
     label: '결제 예정 알림',
-    iconUrl: calendarIcon
+    iconUrl: paymentScheduledIcon
   },
   PAYMENT_CHANGE: {
     label: '결제 변경 알림',
-    iconUrl: calendarIcon
+    iconUrl: noticeIcon
   },
   COUPON_EXPIRE: {
     label: '쿠폰 만료 알림',
@@ -33,7 +39,7 @@ const NOTIFICATION_TYPE_MAP = {
   },
   ANNOUNCEMENT: {
     label: '공지사항',
-    iconUrl: calendarIcon
+    iconUrl: noticeIcon
   },
   MARKETING: {
     label: '마케팅 알림',
@@ -41,8 +47,23 @@ const NOTIFICATION_TYPE_MAP = {
   },
   MARKETING_CONSENT: {
     label: '광고성 정보 수신 동의',
-    iconUrl: calendarIcon
+    iconUrl: noticeIcon
+  },
+  CONTRACT_REVIEW: {
+    label: '계약 검수 알림',
+    iconUrl: reviewPendingIcon
+  },
+  DORMANCY: {
+    label: '휴면 안내',
+    iconUrl: noticeIcon
   }
+};
+
+// 계약 검수 알림은 타입 하나로 대기/승인/반려를 보내므로 백엔드 제목(ContractService)으로 구분한다.
+// 제목이 바뀌면 기본(검수 대기) 아이콘으로 표시된다.
+const CONTRACT_REVIEW_ICON_BY_TITLE = {
+  '계약서 검수가 완료되었어요': contractActiveIcon,
+  '계약서가 반려되었어요': reviewRejectedIcon
 };
 
 /**
@@ -75,6 +96,8 @@ function getRelativeTime(dateString) {
  *   PAYMENT_UPCOMING / PAYMENT_CHANGE → relatedId = contract.id
  *   COUPON_EXPIRE → relatedId = 쿠폰 id
  *   EVENT / ANNOUNCEMENT / MARKETING → relatedId 없음
+ *   CONTRACT_REVIEW → relatedId = contract.id
+ *   DORMANCY → relatedId = user.id (이동할 화면 없음)
  */
 function resolveLinkUrl(type, relatedId) {
   switch (type) {
@@ -93,6 +116,10 @@ function resolveLinkUrl(type, relatedId) {
       return relatedId ? `/notice/detail/${relatedId}` : '/notice';
     case 'MARKETING_CONSENT':
       return '/alarm/setting';
+    case 'CONTRACT_REVIEW':
+      return relatedId ? `/pay/contract/detail/${relatedId}` : '/pay';
+    case 'DORMANCY':
+      return null;
     default:
       return relatedId ? `/pay/${relatedId}` : null;
   }
@@ -106,13 +133,16 @@ function transformNotification(notification) {
   const type = notification.notificationType || notification.type;
   const typeInfo = NOTIFICATION_TYPE_MAP[type] || {
     label: '알림',
-    iconUrl: calendarIcon
+    iconUrl: noticeIcon
   };
+  const iconUrl = type === 'CONTRACT_REVIEW'
+    ? CONTRACT_REVIEW_ICON_BY_TITLE[notification.title] || typeInfo.iconUrl
+    : typeInfo.iconUrl;
   const linkUrl = resolveLinkUrl(type, notification.relatedId);
 
   return {
     id: notification.id,
-    iconUrl: typeInfo.iconUrl,
+    iconUrl,
     label: typeInfo.label,
     title: notification.title,
     message: notification.message,
