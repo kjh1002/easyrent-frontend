@@ -66,7 +66,9 @@ export default function ContentContractDetail({ onReviewStatusChange, onContract
           <>
             <img className='title-icon' src={iconSuccess} alt="" />
             <p className='title-name'>월세 정보 등록을 완료했어요</p>
-            <p className='title-desciption'>등록하신 내용을 확인해주세요</p>
+            <p className='title-desciption'>
+              {contractData.status === 'REVIEW_PENDING' ? '계약서 검수가 완료되면 결제할 수 있어요' : '등록하신 내용을 확인해주세요'}
+            </p>
           </>
         )}
       </div>
