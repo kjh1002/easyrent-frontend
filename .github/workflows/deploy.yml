@@ -21,7 +21,6 @@ jobs:
           VITE_API_BASE_URL: https://api.easyrent.example.com
           VITE_DANAL_CLIENT_KEY: ${{ secrets.VITE_DANAL_CLIENT_KEY }}
           VITE_DANAL_CLIENT_KEY_PRESETTLEMENT: ${{ secrets.VITE_DANAL_CLIENT_KEY_PRESETTLEMENT }}
-          VITE_FIREBASE_VAPID_KEY: ${{ secrets.VITE_FIREBASE_VAPID_KEY }}
           VITE_JUSO_API_KEY: ${{ secrets.VITE_JUSO_API_KEY }}
         run: npm run build
 

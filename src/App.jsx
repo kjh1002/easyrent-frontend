@@ -1,11 +1,10 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect, lazy, Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import PageTransition from './components/_common/PageTransition'
 import NavigationBar from './components/_common/NavigationBar'
 import PrivateRoute from './components/_common/PrivateRoute'
 import ErrorBoundary from './components/_common/ErrorBoundary'
 import AppShellSkeleton from './components/_common/AppShellSkeleton'
-import { onForegroundMessage } from './js/firebase'
 
 // 첫 진입 화면(로그인/홈)은 즉시 로드 — 나머지는 라우트 단위로 코드 분할
 import Auth from './pages/auth/Auth'
@@ -120,32 +119,6 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  // FCM 포그라운드 메시지 수신 (앱이 열려있을 때)
-  useEffect(() => {
-    const unsubscribe = onForegroundMessage((payload) => {
-      console.log('[FCM] 포그라운드 메시지 수신:', payload)
-
-      const title = payload.notification?.title || payload.data?.title || '알림'
-      const body = payload.notification?.body || payload.data?.body || ''
-
-      // 브라우저 알림 표시
-      if (Notification.permission === 'granted') {
-        new Notification(title, {
-          body,
-          icon: '/favicon.ico',
-          data: payload.data,
-        })
-      } else {
-        // 권한이 없으면 콘솔에만 출력 (또는 UI 토스트 메시지로 표시 가능)
-        console.log('[FCM] 알림:', title, body)
-      }
-    })
-
-    return () => {
-      unsubscribe()
-    }
-  }, [])
-
   return (
     <div className='app'>
       <ErrorBoundary>

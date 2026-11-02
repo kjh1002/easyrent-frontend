@@ -31,7 +31,6 @@ import BenefitsSlide from '../components/home/BenefitsSlide'
 
 import '../styles/home/Home.css'
 import { getMyProfile } from '../js/apis/user/info'
-import { registerFCMToken } from '../js/apis/user/deviceToken'
 import { refreshMinFeeRate } from '../js/funtions/minFeeRate'
 import { getContracts } from '../js/apis/contracts/contracts'
 import AddOn from '../components/home/AddOn'
@@ -59,7 +58,7 @@ export default function Home() {
     }
   }, [location.search, location.pathname, navigate])
 
-  // 로그인 + 회원가입 완료 여부 체크 + FCM 토큰 등록
+  // 로그인 + 회원가입 완료 여부 체크
   useEffect(() => {
     const checkSignupStatus = async () => {
       try {
@@ -68,19 +67,6 @@ export default function Home() {
         // 로그인은 되었지만 회원가입(온보딩)이 완료되지 않은 경우 → /signup으로 이동 (프로필로 폼 미리 채움)
         if (user && user.signupCompleted === false) {
           navigate('/signup', { state: { profile: user } })
-        } else if (user && user.signupCompleted === true) {
-          // 회원가입 완료된 사용자: FCM 토큰 등록 (푸시 알림)
-          try {
-            await registerFCMToken()
-            if (import.meta.env.DEV) {
-              console.log('✅ FCM 토큰 등록 완료')
-            }
-          } catch (fcmError) {
-            // FCM 등록 실패해도 앱 사용에는 문제 없음 (푸시만 안 받음)
-            if (import.meta.env.DEV) {
-              console.warn('⚠️ FCM 토큰 등록 실패:', fcmError)
-            }
-          }
         }
       } catch (error) {
         // 401 등 비로그인 상태면 그냥 홈을 보여준다
