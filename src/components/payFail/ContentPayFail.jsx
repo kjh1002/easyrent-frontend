@@ -13,7 +13,9 @@ export default function ContentPayFail({ draftAmount: draftAmountProp } = {}) {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const code = searchParams.get('code') || ''
-  const message = searchParams.get('message') || ''
+  const failReason = /CANCEL|GO_BACK/i.test(code)
+    ? '결제가 취소되었어요.'
+    : '결제가 정상적으로 처리되지 않았어요. 잠시 후 다시 시도해 주세요.'
 
   const navigate = useNavigate()
   const [failInfo, setFailInfo] = useState(null)
@@ -72,12 +74,7 @@ export default function ContentPayFail({ draftAmount: draftAmountProp } = {}) {
         </div>
         <div className='info-infoList'>
           <div className='info-container'>
-            <p className='info-name'>오류 코드</p>
-            <p className='info-value'>{code}</p>
-          </div>
-          <div className='info-container'>
-            <p className='info-name'>오류 메세지</p>
-            <p className='info-value'>{message}</p>
+            <p className='info-value'>{failReason}</p>
           </div>
         </div>
       </div>
