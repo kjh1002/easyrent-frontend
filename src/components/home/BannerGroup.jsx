@@ -164,7 +164,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
                   isCorporate={addr.isCorporate}
                   isRecurring={addr.isRecurring}
                   feeRate={displayFeeRate}
-                  status={addr.status}
+                  status={addr.transferFailed ? 'TRANSFER_FAILED' : addr.status}
                   onShowToast={handleShowToast}
                 />
               </div>

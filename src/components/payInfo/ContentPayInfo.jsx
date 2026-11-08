@@ -153,6 +153,11 @@ export default function ContentPayInfo({ category, onShowToast }) {
         </div>
 
         <div className='container-main'>
+          {payInfo.transferFailed && (
+            <p className='info-text' style={{ color: 'var(--color-error)', marginBottom: 8 }}>
+              결제는 완료됐지만 임대인 계좌로 송금하지 못했어요. 계좌를 수정하면 다시 결제하지 않아도 수정된 계좌로 송금해 드려요.
+            </p>
+          )}
           <div className='container-info'>
             <p className='info-text'>임대인</p>
             <p className='info-text thin'>{payInfo.landlordName}</p>
@@ -203,6 +208,10 @@ export default function ContentPayInfo({ category, onShowToast }) {
               상세보기
             </button>
             <button className='button-pay' onClick={() => {
+              if (payInfo.transferFailed) {
+                navigate(`/pay/contract/detail/${id}`)
+                return
+              }
               if (payInfo.status === 'DRAFT' || payInfo.status === 'REVIEW_PENDING') {
                 onShowToast?.('검수가 완료되면 결제할 수 있어요')
                 return
@@ -219,7 +228,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
               // payDetail(결제 정보)에서 진입했음을 표시 — proceed 헤더 뒤로가기 경로 분기용
               navigate(`/pay/proceed/${id}`, { state: { from: `/pay/${id}?category=${category}` } })
             }}>
-              지금 결제하기
+              {payInfo.transferFailed ? '계좌 수정하기' : '지금 결제하기'}
             </button>
           </div>
         </div>

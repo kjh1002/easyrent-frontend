@@ -72,6 +72,7 @@ export const getContractPayInfo = async (id) => {
     return {
         id: data.id,
         status: data.status,
+        transferFailed: !!data.transferFailed,
         paymentType: data.paymentType,
         address: mainAddress,
         addressDetail: detailAddress,

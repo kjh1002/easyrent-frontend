@@ -5,6 +5,7 @@
 // 밴드 (값이 작을수록 앞). B0(PAYMENT_BLOCKED) 는 현재 미구현.
 const BAND = {
   REGISTERED: 1,     // B1 진행 중 - PAYMENT_DUE (미결제)
+  TRANSFER_FAILED: 1,
   TRANSFERRING: 1,   // B1 진행 중 - REMIT_IN_PROGRESS (송금 중)
   SCHEDULED: 1,      // B1 진행 중 - REMIT_WAITING (송금 대기)
   PAID: 2,           // B2 완료 - REMIT_DONE

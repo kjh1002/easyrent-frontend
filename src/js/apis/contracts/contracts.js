@@ -37,6 +37,7 @@ export const getContracts = async () => {
         isCorporate: !!c.isCorporate,
         isRecurring: !!c.isRecurring,
         status: c.status ?? 'REGISTERED',
+        transferFailed: !!c.transferFailed,
         stateChangedAt: c.stateChangedAt ?? null,
         category: mapAliasToCategory(c.propertyAddressAlias),
       })),
