@@ -24,7 +24,6 @@ const STATUS_INFO_MAP = {
 
 const CANCEL_BUTTON_MAP = {
   completed: { label: '결제 취소', disabled: false },
-  transfer_failed: { label: '결제 취소', disabled: false },
   transferring: { label: '취소 불가', disabled: true },
   cancelled: { label: '결제 취소 완료', disabled: true },
 }
@@ -66,7 +65,7 @@ export default function ContentPayDetail({ onCancelClick }) {
   const displayStatus = inferredStatus === 'transferring' && detail.cancelable === true ? 'completed' : inferredStatus
   // 완료 상태라도 서버가 취소 불가로 판정하면(선정산·마감 경과) 버튼만 '취소 불가'로 표시
   const cancelButton =
-    (displayStatus === 'completed' || displayStatus === 'transfer_failed') && detail.cancelable === false
+    displayStatus === 'completed' && detail.cancelable === false
       ? CANCEL_BUTTON_MAP.transferring
       : CANCEL_BUTTON_MAP[displayStatus]
   const totalLabel = isCancelled ? '결제 취소 금액' : '총 결제 금액'
@@ -114,7 +113,7 @@ export default function ContentPayDetail({ onCancelClick }) {
               <p className='payDetail-cardValue'>{detail.paymentInfo.transferredAt}</p>
             </div>
           )}
-          {detail.paymentInfo.cancelledAt && (
+          {detail.paymentInfo.cancelledAt && detail.status !== 'transfer_failed' && (
             <div className='payDetail-cardRow'>
               <p className='payDetail-cardLabel'>취소 일시</p>
               <p className='payDetail-cardValue'>{detail.paymentInfo.cancelledAt}</p>
