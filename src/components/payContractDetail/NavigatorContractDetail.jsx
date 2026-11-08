@@ -12,7 +12,7 @@ export default function NavigatorContractDetail({ isUnderReview, onShowToast, co
     if (!contractData) return
 
     // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 수정 불가
-    if (contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') {
+    if ((contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') && !contractData.transferFailed) {
       onEditBlocked?.()
       return
     }

@@ -100,6 +100,7 @@ export const getContractDetail = async (id) => {
     return {
         id: data.id,
         status: data.status,
+        transferFailed: !!data.transferFailed,
         paymentType: data.paymentType,
         address: splitAddress(data.propertyAddress, data.propertyAddressDetail).main,
         addressDetail: splitAddress(data.propertyAddress, data.propertyAddressDetail).detail,

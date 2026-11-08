@@ -83,7 +83,7 @@ export const getPaymentHistoryRecent = async () => {
         paymentDay,
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
-        status: resolveStatus(p.status, paymentDay, 'failed')
+        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'failed')
       }
     })
   } catch (error) {
@@ -128,7 +128,7 @@ export const getPaymentHistoryAll = async (page = 0, size = 20) => {
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
         category: def(p.category, 'home'),
-        status: resolveStatus(p.status, paymentDay, 'cancelled')
+        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled')
       }
     })
   } catch (error) {
@@ -228,7 +228,7 @@ export const getPaymentDetail = async (paymentId) => {
     const paymentDay = def(p.payment_day, def(p.paymentDay, null));
     const paymentType = def(p.payment_type, def(p.paymentType, null));
     const nextPaymentDate = def(p.next_payment_date, def(p.nextPaymentDate, null));
-    const status = resolveStatus(p.status, paymentDay, 'cancelled');
+    const status = p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled');
     const paymentDayLabel =
       paymentType === 'ONE_TIME' && nextPaymentDate
         ? formatPaymentDate(nextPaymentDate)

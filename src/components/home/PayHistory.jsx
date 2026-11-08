@@ -77,6 +77,7 @@ export default function PayHistory({ onOpenModal }) {
                   <span className={`row-status ${item.status}`}>
                     {item.status === 'completed' && '결제 완료'}
                     {item.status === 'transferring' && '송금중'}
+                    {item.status === 'transfer_failed' && '송금 실패'}
                     {item.status === 'failed' && '결제 취소'}
                   </span>
                 </div>

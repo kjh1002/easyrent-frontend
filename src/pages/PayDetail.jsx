@@ -22,6 +22,7 @@ export default function PayDetail() {
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState('')
   const [status, setStatus] = useState(null)
+  const [transferFailed, setTransferFailed] = useState(false)
 
   const handleDeleteFail = (message) => {
     setToastText('삭제할 수 없는 월세 정보입니다')
@@ -53,8 +54,8 @@ export default function PayDetail() {
           contractId={id}
         />
       )}
-      <HeaderSimplePayDetail title={config.title + ' 등록 상세 내역'} contractId={id} category={category} status={status} onEditBlocked={handleEditBlocked} />
-      <ContentPayDetail id={id} category={category} onDeleteClick={handleDeleteClick} onStatusChange={setStatus} />
+      <HeaderSimplePayDetail title={config.title + ' 등록 상세 내역'} contractId={id} category={category} status={status} transferFailed={transferFailed} onEditBlocked={handleEditBlocked} />
+      <ContentPayDetail id={id} category={category} onDeleteClick={handleDeleteClick} onStatusChange={(nextStatus, failed) => { setStatus(nextStatus); setTransferFailed(!!failed) }} />
     </div>
   )
 }

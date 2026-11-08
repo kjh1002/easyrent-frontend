@@ -156,6 +156,10 @@
           &.failed {
             color: var(--color-gray-700);
           }
+
+          &.transfer_failed {
+            color: var(--color-error);
+          }
         }
       }
     }

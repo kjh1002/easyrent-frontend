@@ -9,6 +9,7 @@ const STATUS_MAP = {
   completed: '결제 완료',
   transferring: '송금 중',
   transferred: '송금 완료',
+  transfer_failed: '송금 실패',
   cancelled: '결제 취소',
   pending: '결제 대기',
   failed: '결제 실패',
@@ -18,10 +19,12 @@ const STATUS_INFO_MAP = {
   completed: '결제가 완료되었어요. 납부일이 되면 집주인에게 송금해 드릴게요',
   transferring: '오늘 집주인에게 월세를 송금해 드릴게요',
   transferred: '결제하신 월세를 집주인에게 송금 완료했어요',
+  transfer_failed: '입력하신 임대인 계좌로 송금하지 못했어요. 월세 정보에서 계좌를 확인하고 수정해 주세요',
 }
 
 const CANCEL_BUTTON_MAP = {
   completed: { label: '결제 취소', disabled: false },
+  transfer_failed: { label: '결제 취소', disabled: false },
   transferring: { label: '취소 불가', disabled: true },
   cancelled: { label: '결제 취소 완료', disabled: true },
 }
@@ -63,7 +66,7 @@ export default function ContentPayDetail({ onCancelClick }) {
   const displayStatus = inferredStatus === 'transferring' && detail.cancelable === true ? 'completed' : inferredStatus
   // 완료 상태라도 서버가 취소 불가로 판정하면(선정산·마감 경과) 버튼만 '취소 불가'로 표시
   const cancelButton =
-    displayStatus === 'completed' && detail.cancelable === false
+    (displayStatus === 'completed' || displayStatus === 'transfer_failed') && detail.cancelable === false
       ? CANCEL_BUTTON_MAP.transferring
       : CANCEL_BUTTON_MAP[displayStatus]
   const totalLabel = isCancelled ? '결제 취소 금액' : '총 결제 금액'
