@@ -10,6 +10,7 @@ const BAND = {
   PAID: 2,           // B2 완료 - REMIT_DONE
   DRAFT: 3,          // B3 검수 - AI 자동 검수 중 (RENT_REVIEW_PENDING)
   REVIEW_PENDING: 3, // B3 검수 - 관리자 수동 검수 중
+  CANCELLED: 3,
   FORM_DRAFT: 4,     // B4 작성중 - RENT_SETUP_INCOMPLETE
 }
 
