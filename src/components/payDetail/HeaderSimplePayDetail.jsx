@@ -14,8 +14,8 @@ export default function HeaderSimplePayDetail({ title, contractId, category, sta
   }
 
   const handleEdit = () => {
-    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 수정 불가
-    if ((status === 'SCHEDULED' || status === 'TRANSFERRING') && !transferFailed) {
+    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)·송금 완료(PAID) 후에는 수정 불가
+    if (status === 'PAID' || ((status === 'SCHEDULED' || status === 'TRANSFERRING') && !transferFailed)) {
       onEditBlocked?.()
       return
     }

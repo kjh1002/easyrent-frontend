@@ -30,7 +30,9 @@ export default function PayDetail() {
   }
 
   const handleEditBlocked = () => {
-    setToastText('송금 대기 중 월세 정보 변경은\n결제를 취소해야 가능해요')
+    setToastText(status === 'PAID'
+      ? '송금 완료된 당일에는\n수정할 수 없어요'
+      : '송금 대기 중 월세 정보 변경은\n결제를 취소해야 가능해요')
     setToastTrigger((prev) => prev + 1)
   }
 

@@ -11,8 +11,8 @@ export default function NavigatorContractDetail({ isUnderReview, onShowToast, co
   const handleEdit = async () => {
     if (!contractData) return
 
-    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)에는 수정 불가
-    if ((contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') && !contractData.transferFailed) {
+    // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)·송금 완료(PAID) 후에는 수정 불가
+    if (contractData.status === 'PAID' || ((contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') && !contractData.transferFailed)) {
       onEditBlocked?.()
       return
     }

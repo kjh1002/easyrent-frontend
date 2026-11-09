@@ -23,7 +23,9 @@ export default function PayContractDetail() {
   }
 
   const handleEditBlocked = () => {
-    setToastText('수정하기 전 결제를 취소해주세요\n송금 이후 정보 수정이 가능합니다')
+    setToastText(contractData?.status === 'PAID'
+      ? '송금 완료된 당일에는\n수정할 수 없어요'
+      : '수정하기 전 결제를 취소해주세요\n송금 이후 정보 수정이 가능합니다')
     setToastTrigger(prev => prev + 1)
   }
 
