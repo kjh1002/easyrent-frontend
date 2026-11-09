@@ -105,6 +105,10 @@
     transform: translateY(-50%);
     /* 슬라이드 키프레임이 transform을 덮어써 중앙 정렬이 깨지므로 페이드만 사용 */
     animation: modalContinueFadeIn 0.2s ease-out;
+
+    .modalContinue-button .button.no {
+      color: var(--color-black);
+    }
   }
 
   .modalContinue-account {
