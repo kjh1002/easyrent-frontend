@@ -10,6 +10,7 @@ import ModalCalFee from '../components/pay/ModalCalFee'
 import TabPay from '../components/pay/TabPay'
 import ContentPay from '../components/pay/ContentPay'
 import ContentPaySkeleton from '../components/pay/ContentPaySkeleton'
+import ToastSuccess from '../components/_common/ToastSuccess'
 import { getContracts } from '../js/apis/contracts/contracts'
 
 export default function Pay() {
@@ -21,6 +22,16 @@ export default function Pay() {
   )
   const [contracts, setContracts] = useState([])
   const [loading, setLoading] = useState(true)
+  const [toastTrigger, setToastTrigger] = useState(0)
+
+  // 계약서 수정 완료 후 이동해 온 경우 토스트 표시
+  useEffect(() => {
+    if (location.state?.toast) {
+      setToastTrigger(prev => prev + 1)
+      // state 초기화 (뒤로가기 시 토스트 재표시 방지)
+      window.history.replaceState({}, document.title)
+    }
+  }, [location.state])
 
   useEffect(() => {
     const fetchContracts = async () => {
@@ -46,6 +57,7 @@ export default function Pay() {
 
   return (
     <div className='pay'>
+      <ToastSuccess trigger={toastTrigger} text={location.state?.toast} />
       {isModalOpen && <ModalCalFee onClose={() => setIsModalOpen(false)} />}
       <Header />
 

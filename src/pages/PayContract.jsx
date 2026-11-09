@@ -385,7 +385,7 @@ export default function PayContract() {
           const targetPath = (redirectPath === '/pay/contract/detail' && contractId)
             ? `/pay/contract/detail/${contractId}`
             : (redirectPath || `/pay/contract/detail/${contractId}`)
-          navigate(targetPath, { replace: true })
+          navigate(targetPath, { replace: true, state: { toast: '수정 완료되었습니다' } })
         } catch (e) {
           console.error('계약 수정 실패:', e)
           alert(e.response?.data?.message || '계약 수정 중 오류가 발생했습니다. 다시 시도해주세요.')
@@ -448,7 +448,7 @@ export default function PayContract() {
               : (redirectPath || `/pay/contract/detail/${contractId}`)
             setShowAnalysisModal(false)
             setPendingPatchBody(null)
-            navigate(targetPath, { replace: true })
+            navigate(targetPath, { replace: true, state: { toast: '수정 완료되었습니다' } })
           }}
         />
       )}
