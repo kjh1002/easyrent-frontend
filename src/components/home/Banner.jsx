@@ -208,7 +208,7 @@ export default function Banner({ addressId, paymentId, address, amount, nextPayD
       onShowToast?.('AI가 계약서를 분석 중이에요. 잠시만 기다려주세요.')
       return
     }
-    navigate(style.buttonLink({ addressId, paymentId }))
+    navigate(style.buttonLink({ addressId, paymentId }), { state: { from: 'home' } })
   }
   const addressDisplay = address
     ? truncateMiddle(address, maxLength)
