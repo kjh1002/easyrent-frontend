@@ -61,8 +61,7 @@ export default function ContentPayDetail({ onCancelClick }) {
 
   const isCancelled = detail.status === 'cancelled'
   // 날짜 추론으로 'transferring' 이 됐어도 서버가 취소 가능(송금 전)이라고 하면 완료 상태로 본다
-  const inferredStatus = detail.transferredAt && !isCancelled ? 'transferred' : detail.status
-  const displayStatus = inferredStatus === 'transferring' && detail.cancelable === true ? 'completed' : inferredStatus
+  const displayStatus = detail.status === 'transferring' && detail.cancelable === true ? 'completed' : detail.status
   // 완료 상태라도 서버가 취소 불가로 판정하면(선정산·마감 경과) 버튼만 '취소 불가'로 표시
   const cancelButton =
     displayStatus === 'completed' && detail.cancelable === false

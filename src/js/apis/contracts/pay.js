@@ -32,10 +32,11 @@ export const getPaymentMethodLabel = (method) => {
   return '신용카드'
 }
 
-/** 결제 상태 결정: completed인데 오늘이 월세 납부일이면 송금중(transferring) */
-const resolveStatus = (rawStatus, paymentDay, fallbackForFailed = 'failed') => {
+/** 결제 상태 결정: 송금 완료(transferredAt)면 transferred, completed인데 오늘이 월세 납부일이면 송금중(transferring) */
+const resolveStatus = (rawStatus, paymentDay, fallbackForFailed = 'failed', transferredAt = null) => {
   const isCompleted = rawStatus === 'SUCCESS' || rawStatus === 'COMPLETED'
   if (!isCompleted) return fallbackForFailed
+  if (transferredAt) return 'transferred'
   const day = paymentDay != null ? Number(paymentDay) : null
   if (day && new Date().getDate() === day) return 'transferring'
   return 'completed'
@@ -65,6 +66,7 @@ export const getPaymentHistoryRecent = async () => {
     return payments.map(p => {
       const approvedAt = def(p.approved_at, def(p.approvedAt, p.createdAt));
       const paymentDay = def(p.payment_day, def(p.paymentDay, null));
+      const transferredAt = def(p.transferred_at, def(p.transferredAt, null));
       return {
         id: p.id,
         contractId: def(p.contract_id, p.contractId),
@@ -78,12 +80,12 @@ export const getPaymentHistoryRecent = async () => {
         method: def(p.method, p.paymentMethod),
         cardCompany: def(p.card_company, def(p.cardCompany, '')),
         cardNumber: def(p.card_number, def(p.cardNumber, '')),
-        transferredAt: def(p.transferred_at, def(p.transferredAt, null)),
+        transferredAt,
         cancelledAt: def(p.cancelled_at, def(p.cancelledAt, null)),
         paymentDay,
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
-        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'failed')
+        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'failed', transferredAt)
       }
     })
   } catch (error) {
@@ -108,6 +110,7 @@ export const getPaymentHistoryAll = async (page = 0, size = 20) => {
     return payments.map(p => {
       const approvedAt = def(p.approved_at, def(p.approvedAt, p.createdAt));
       const paymentDay = def(p.payment_day, def(p.paymentDay, null));
+      const transferredAt = def(p.transferred_at, def(p.transferredAt, null));
       return {
         id: p.id,
         contractId: def(p.contract_id, p.contractId),
@@ -122,13 +125,13 @@ export const getPaymentHistoryAll = async (page = 0, size = 20) => {
         method: def(p.method, p.paymentMethod),
         cardCompany: def(p.card_company, def(p.cardCompany, '')),
         cardNumber: def(p.card_number, def(p.cardNumber, '')),
-        transferredAt: def(p.transferred_at, def(p.transferredAt, null)),
+        transferredAt,
         cancelledAt: def(p.cancelled_at, def(p.cancelledAt, null)),
         paymentDay,
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
         category: def(p.category, 'home'),
-        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled')
+        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt)
       }
     })
   } catch (error) {
@@ -170,7 +173,7 @@ export const getLastPaymentDateByContractId = async (contractId) => {
     const paid = list.filter(
       p =>
         Number(p.contractId) === Number(contractId) &&
-        (p.status === 'completed' || p.status === 'transferring') &&
+        (p.status === 'completed' || p.status === 'transferring' || p.status === 'transferred') &&
         p.dateRaw
     )
     if (paid.length === 0) return null
@@ -228,7 +231,8 @@ export const getPaymentDetail = async (paymentId) => {
     const paymentDay = def(p.payment_day, def(p.paymentDay, null));
     const paymentType = def(p.payment_type, def(p.paymentType, null));
     const nextPaymentDate = def(p.next_payment_date, def(p.nextPaymentDate, null));
-    const status = p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled');
+    const transferredAt = def(p.transferred_at, def(p.transferredAt, null));
+    const status = p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt);
     const paymentDayLabel =
       paymentType === 'ONE_TIME' && nextPaymentDate
         ? formatPaymentDate(nextPaymentDate)
@@ -245,7 +249,7 @@ export const getPaymentDetail = async (paymentId) => {
       status,
       paymentId: displayId,
       receiptUrl: def(p.receipt_url, def(p.receiptUrl, '')),
-      transferredAt: def(p.transferred_at, def(p.transferredAt, null)),
+      transferredAt,
       cancelledAt: def(p.cancelled_at, def(p.cancelledAt, null)),
       // 서버 판정(선정산 불가, 일반정산은 납부일 전날 23:00까지). 구버전 응답엔 없음(undefined).
       cancelable: typeof p.cancelable === 'boolean' ? p.cancelable : undefined,
