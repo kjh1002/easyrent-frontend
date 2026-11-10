@@ -74,8 +74,10 @@
         }
 
         .image-badge {
-          width: 10.7vw;
+          min-width: 10.7vw;
           height: 5.3vw;
+          padding: 0 1.6vw;
+          white-space: nowrap;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -202,8 +204,9 @@
           }
 
           .image-badge {
-            width: 40px;
+            min-width: 40px;
             height: 20px;
+            padding: 0 6px;
             border-radius: 30px;
 
             .badge-text {
