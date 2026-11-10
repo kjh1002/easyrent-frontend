@@ -177,13 +177,14 @@
     color: var(--color-white);
   }
 
-  /* 결제 완료 상태별 색상 슬롯 (background-color / color 만 채워 사용) */
+  /* 결제 완료 상태별 색상 슬롯 (background-color / color 만 채워 사용)
+     뱃지 글자색은 기본 규칙과 같은 깊이(.payDetail-summaryBadge .payDetail-summaryBadgeText)로 써야 덮어써진다 */
   .payDetail-summary.status-completed {
     .payDetail-summaryBadge {
       background-color: var(--color-primary-lighter);
     }
 
-    .payDetail-summaryBadgeText {
+    .payDetail-summaryBadge .payDetail-summaryBadgeText {
       color: var(--color-primary);
     }
 
@@ -201,7 +202,7 @@
       background-color: var(--overlay-success-08);
     }
 
-    .payDetail-summaryBadgeText {
+    .payDetail-summaryBadge .payDetail-summaryBadgeText {
       color: var(--color-success);
     }
 
@@ -219,7 +220,7 @@
       background-color: var(--color-primary-lighter);
     }
 
-    .payDetail-summaryBadgeText {
+    .payDetail-summaryBadge .payDetail-summaryBadgeText {
       color: var(--color-primary);
     }
 
