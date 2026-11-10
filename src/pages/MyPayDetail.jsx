@@ -15,7 +15,7 @@ export default function MyPayDetail() {
 
   return (
     <div className='payDetail'>
-      <HeaderSimple title='상세 내역' onBack={() => navigate('/my/pay/history', { state: { from: location.state?.from } })}/>
+      <HeaderSimple title='상세 내역' onBack={() => navigate(location.state?.from === 'home' ? '/' : '/my/pay/history')}/>
       <ContentPayDetail onCancelClick={() => setIsCancelModalOpen(true)} />
       <FooterPayDetail />
       {isCancelModalOpen && (
