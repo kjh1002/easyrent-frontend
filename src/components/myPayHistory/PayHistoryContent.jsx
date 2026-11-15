@@ -17,6 +17,7 @@ const STATUS_LABEL = {
   transferring: '송금중',
   transferred: '송금 완료',
   transfer_failed: '송금 실패',
+  cancel_requested: '취소 처리 중',
   cancelled: '취소',
 };
 
@@ -50,7 +51,7 @@ export default function PayHistoryContent({ filter = 'all' }) {
 
   const filteredList = historyList.filter((item) => {
     if (filter === 'all') return true
-    if (filter === 'complete') return ['completed', 'transferring', 'transferred', 'transfer_failed'].includes(item.status)
+    if (filter === 'complete') return ['completed', 'transferring', 'transferred', 'transfer_failed', 'cancel_requested'].includes(item.status)
     if (filter === 'cancelled') return item.status === 'cancelled'
     return true
   })

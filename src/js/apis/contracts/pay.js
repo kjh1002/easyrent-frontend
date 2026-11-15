@@ -85,7 +85,7 @@ export const getPaymentHistoryRecent = async () => {
         paymentDay,
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
-        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'failed', transferredAt)
+        status: p.transferFailed ? 'transfer_failed' : p.cancelRequested ? 'cancel_requested' : resolveStatus(p.status, paymentDay, 'failed', transferredAt)
       }
     })
   } catch (error) {
@@ -131,7 +131,7 @@ export const getPaymentHistoryAll = async (page = 0, size = 20) => {
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
         category: def(p.category, 'home'),
-        status: p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt)
+        status: p.transferFailed ? 'transfer_failed' : p.cancelRequested ? 'cancel_requested' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt)
       }
     })
   } catch (error) {
@@ -253,6 +253,8 @@ export const getPaymentDetail = async (paymentId) => {
       cancelledAt: def(p.cancelled_at, def(p.cancelledAt, null)),
       // 서버 판정(선정산 불가, 일반정산은 납부일 전날 23:00까지). 구버전 응답엔 없음(undefined).
       cancelable: typeof p.cancelable === 'boolean' ? p.cancelable : undefined,
+      // 취소 요청 접수(PG 처리 대기) — 결제는 아직 취소 전
+      cancelRequested: !!p.cancelRequested,
       paymentType,
       paymentInfo: {
         type: paymentType === 'RECURRING' ? '정기 결제' : '일회성 결제',

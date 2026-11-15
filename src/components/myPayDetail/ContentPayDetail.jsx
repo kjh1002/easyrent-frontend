@@ -28,6 +28,8 @@ const CANCEL_BUTTON_MAP = {
   cancelled: { label: '결제 취소 완료', disabled: true },
 }
 
+const CANCEL_REQUESTED_INFO = '취소 요청이 접수되었습니다. PG사 정책에 따라 영업일 기준 3~5일 소요될 수 있습니다.'
+
 const formatAmount = (amount) => amount.toLocaleString() + '원'
 
 export default function ContentPayDetail({ onCancelClick }) {
@@ -63,10 +65,14 @@ export default function ContentPayDetail({ onCancelClick }) {
   // 날짜 추론으로 'transferring' 이 됐어도 서버가 취소 가능(송금 전)이라고 하면 완료 상태로 본다
   const displayStatus = detail.status === 'transferring' && detail.cancelable === true ? 'completed' : detail.status
   // 완료 상태라도 서버가 취소 불가로 판정하면(선정산·마감 경과) 버튼만 '취소 불가'로 표시
-  const cancelButton =
-    displayStatus === 'completed' && detail.cancelable === false
+  // 취소 요청 접수(PG 처리 대기) — 스타일은 기존 상태 것을 쓰고 문구만 바꾼다
+  const cancelRequested = detail.cancelRequested && !isCancelled
+  const cancelButton = cancelRequested
+    ? { label: '취소 처리 중', disabled: true }
+    : displayStatus === 'completed' && detail.cancelable === false
       ? CANCEL_BUTTON_MAP.transferring
       : CANCEL_BUTTON_MAP[displayStatus]
+  const statusInfo = cancelRequested ? CANCEL_REQUESTED_INFO : STATUS_INFO_MAP[displayStatus]
   const totalLabel = isCancelled ? '결제 취소 금액' : '총 결제 금액'
 
   return (
@@ -76,13 +82,13 @@ export default function ContentPayDetail({ onCancelClick }) {
         <div className='payDetail-summaryTop'>
           <p className='payDetail-summaryAmount'>{formatAmount(detail.amount)}</p>
           <div className='payDetail-summaryBadge'>
-            <p className='payDetail-summaryBadgeText'>{STATUS_MAP[displayStatus]}</p>
+            <p className='payDetail-summaryBadgeText'>{cancelRequested ? '취소 처리 중' : STATUS_MAP[displayStatus]}</p>
           </div>
         </div>
         <p className='payDetail-summaryId'>{detail.paymentId}</p>
-        {STATUS_INFO_MAP[displayStatus] && (
+        {statusInfo && (
           <div className='payDetail-summaryBottom'>
-            <p className='payDetail-summaryInfo'>{STATUS_INFO_MAP[displayStatus]}</p>
+            <p className='payDetail-summaryInfo'>{statusInfo}</p>
           </div>
         )}
       </div>
@@ -246,7 +252,7 @@ export default function ContentPayDetail({ onCancelClick }) {
 
       {cancelButton && (
         <button
-          className={`payDetail-cancelButton status-${cancelButton === CANCEL_BUTTON_MAP.transferring ? "transferring" : displayStatus}`}
+          className={`payDetail-cancelButton status-${cancelButton.disabled && displayStatus !== 'cancelled' ? "transferring" : displayStatus}`}
           disabled={cancelButton.disabled}
           onClick={onCancelClick}
         >
