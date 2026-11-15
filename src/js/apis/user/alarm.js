@@ -52,10 +52,6 @@ const NOTIFICATION_TYPE_MAP = {
   CONTRACT_REVIEW: {
     label: '계약 검수 알림',
     iconUrl: reviewPendingIcon
-  },
-  DORMANCY: {
-    label: '휴면 안내',
-    iconUrl: noticeIcon
   }
 };
 
@@ -97,7 +93,6 @@ function getRelativeTime(dateString) {
  *   COUPON_EXPIRE → relatedId = 쿠폰 id
  *   EVENT / ANNOUNCEMENT / MARKETING → relatedId 없음
  *   CONTRACT_REVIEW → relatedId = contract.id
- *   DORMANCY → relatedId = user.id (이동할 화면 없음)
  */
 function resolveLinkUrl(type, relatedId) {
   switch (type) {
@@ -118,8 +113,6 @@ function resolveLinkUrl(type, relatedId) {
       return '/alarm/setting';
     case 'CONTRACT_REVIEW':
       return relatedId ? `/pay/contract/detail/${relatedId}` : '/pay';
-    case 'DORMANCY':
-      return null;
     default:
       return relatedId ? `/pay/${relatedId}` : null;
   }

@@ -18,10 +18,9 @@
  *  src/js/apis/ad/notification.js
  */
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 import Header from '../components/_common/Header'
-import ToastSuccess from '../components/_common/ToastSuccess'
 
 import BannerGroup from '../components/home/BannerGroup'
 import Notification from '../components/home/Notification'
@@ -37,26 +36,8 @@ import AddOn from '../components/home/AddOn'
 
 export default function Home() {
   const navigate = useNavigate()
-  const location = useLocation()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [minFeeRate, setMinFeeRate] = useState(null)
-  const [toastTrigger, setToastTrigger] = useState(0)
-  const [toastText, setToastText] = useState('')
-
-  // OAuth 콜백에서 dormancy_restored=1 쿼리로 도착한 경우 토스트 노출 후 쿼리 정리
-  useEffect(() => {
-    const params = new URLSearchParams(location.search)
-    if (params.get('dormancy_restored') === '1') {
-      setToastText('휴면 상태가 해제됐어요')
-      setToastTrigger((prev) => prev + 1)
-      params.delete('dormancy_restored')
-      const newSearch = params.toString()
-      navigate(
-        { pathname: location.pathname, search: newSearch ? `?${newSearch}` : '' },
-        { replace: true }
-      )
-    }
-  }, [location.search, location.pathname, navigate])
 
   // 로그인 + 회원가입 완료 여부 체크
   useEffect(() => {
@@ -129,7 +110,6 @@ export default function Home() {
         onClose={handleCloseModal}
         onConfirm={handleConfirmModal}
       />
-      <ToastSuccess trigger={toastTrigger} text={toastText} />
     </div>
   )
 }
