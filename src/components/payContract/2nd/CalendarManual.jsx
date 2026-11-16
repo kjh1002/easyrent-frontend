@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react'
 import arrowBlack from '@img/pay/calendarArrowBlack.svg'
 import arrowGray from '@img/pay/calendarArrowGray.svg'
 
+import { usePreSettlementFeatures } from '../../../js/hooks/usePreSettlementEnabled'
 import '../../../styles/payContract/2nd/CalendarManual.css'
 
 const TABLET_MIN_WIDTH = 690;
 
 export default function CalendarManual({ selectedDay, onSelectDay }) {
   const today = new Date();
+  const { earliestDueDate } = usePreSettlementFeatures();
   const selectedDate = selectedDay ? new Date(selectedDay) : null;
 
   const [isTablet, setIsTablet] = useState(
@@ -28,7 +30,11 @@ export default function CalendarManual({ selectedDay, onSelectDay }) {
   // 당일 23:30 이 지나면 당일 선택 불가 (최소 선택일을 다음날로 이동)
   const isPastCutoff = today.getHours() > 23 || (today.getHours() === 23 && today.getMinutes() >= 30);
   const minDateOffset = isPastCutoff ? 1 : 0;
-  const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + minDateOffset);
+  const cutoffMinDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + minDateOffset);
+  // 선정산이 꺼져 있으면 서버가 알려 주는 다음 영업일부터만 고를 수 있다(당일·영업일 없는 날짜는 결제 불가).
+  const [y, m, d] = (earliestDueDate ?? '').split('-').map(Number);
+  const serverMinDate = y ? new Date(y, m - 1, d) : cutoffMinDate;
+  const minDate = serverMinDate > cutoffMinDate ? serverMinDate : cutoffMinDate;
   const maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
 
   const canGoPrev = () => {

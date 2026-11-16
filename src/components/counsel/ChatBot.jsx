@@ -10,9 +10,11 @@ import cancelWhiteIcon from '@img/my/cancelWhiteIcon.svg'
 import '../../styles/counsel/ChatBot.css'
 
 import { GREETING, SUGGESTIONS, getTime, getBotReply } from '../../js/funtions/chatbot'
+import usePreSettlementEnabled from '../../js/hooks/usePreSettlementEnabled'
 import { useKoreanInput } from '../../js/hooks/useKoreanInput'
 
 export default function ChatBot() {
+  const preSettlementEnabled = usePreSettlementEnabled()
   const [isOpen, setIsOpen] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
   const [messages, setMessages] = useState([])
@@ -87,7 +89,7 @@ export default function ChatBot() {
     setIsLoading(true)
 
     setTimeout(() => {
-      const botMsg = { type: 'bot', text: getBotReply(text), time: getTime() }
+      const botMsg = { type: 'bot', text: getBotReply(text, preSettlementEnabled), time: getTime() }
       setMessages((prev) => [...prev, botMsg])
       setIsLoading(false)
     }, 800)

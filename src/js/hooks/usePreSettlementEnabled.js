@@ -2,28 +2,37 @@ import { useEffect, useState } from 'react'
 import { apiClient } from '../apis/httpClient'
 
 // 서버 운영 스위치(app_settings.presettlement_enabled). 한 번만 조회해 화면들이 같이 쓴다.
+const OFF = { enabled: false, earliestDueDate: null }
 let cached = null
 
-const fetchEnabled = () => {
+const fetchFeatures = () => {
   cached ??= apiClient
     .get('/api/v1/public/home/features')
-    .then((res) => !!res.data?.preSettlementEnabled)
+    .then((res) => ({
+      enabled: !!res.data?.preSettlementEnabled,
+      earliestDueDate: res.data?.earliestDueDate ?? null, // 'YYYY-MM-DD' — 지금 고를 수 있는 가장 이른 납부일
+    }))
     .catch(() => {
       cached = null // 다음 화면에서 다시 시도
-      return false
+      return OFF
     })
   return cached
 }
 
-/** 선정산이 켜져 있는지. 조회 전·실패 시에는 false — 꺼진 기능의 안내를 보여 주지 않는 쪽으로. */
-export default function usePreSettlementEnabled() {
-  const [enabled, setEnabled] = useState(false)
+/** 선정산 스위치와 가장 이른 납부일. 조회 전·실패 시에는 꺼진 것으로 본다. */
+export function usePreSettlementFeatures() {
+  const [features, setFeatures] = useState(OFF)
   useEffect(() => {
     let alive = true
-    fetchEnabled().then((v) => alive && setEnabled(v))
+    fetchFeatures().then((v) => alive && setFeatures(v))
     return () => {
       alive = false
     }
   }, [])
-  return enabled
+  return features
+}
+
+/** 선정산이 켜져 있는지 — 꺼진 기능의 안내를 보여 주지 않는 데 쓴다. */
+export default function usePreSettlementEnabled() {
+  return usePreSettlementFeatures().enabled
 }

@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import usePreSettlementEnabled from '../../../js/hooks/usePreSettlementEnabled'
 import '../../../styles/payContract/2nd/ModalPayGuide.css'
 
 export default function ModalPayGuide({ onClose }) {
+  const preSettlementEnabled = usePreSettlementEnabled()
   const [isClosing, setIsClosing] = useState(false)
 
   const handleClose = () => {
@@ -21,13 +23,13 @@ export default function ModalPayGuide({ onClose }) {
           <p className='header-title'>결제·취소 안내</p>
         </div>
         <div className='modalPayGuide-content'>
-          <p className='modalPayGuide-subtitle'>시간 제한 없이 언제든 결제하실 수 있어요</p>
+          <p className='modalPayGuide-subtitle'>{preSettlementEnabled ? '시간 제한 없이 언제든 결제하실 수 있어요' : '납부일 전 영업일까지 결제해 주세요'}</p>
 
           <div className='modalPayGuide-info send'>
             <p className='info-title'>납부일 당일 송금</p>
             <p className='info-subtitle'>선택하신 납부일(월세일)에 임대인 계좌로 송금돼요.</p>
             <p className='info-description'>결제를 미리 해두셔도 송금은 납부일에 진행돼요.</p>
-            <p className='info-highlight'>납부일이 결제 당일·주말·공휴일·연휴여도 그날 바로 송금돼요</p>
+            <p className='info-highlight'>{preSettlementEnabled ? '납부일이 결제 당일·주말·공휴일·연휴여도 그날 바로 송금돼요' : '납부일 당일, 그리고 납부일까지 은행 영업일이 없는 날에는 결제할 수 없어요'}</p>
           </div>
 
           <div className='modalPayGuide-info cancel'>

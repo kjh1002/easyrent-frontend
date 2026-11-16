@@ -141,8 +141,8 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
   return (
     <div className='payProceed-navigator'>
       <button
-        className={`navigator-button ${isActive ? 'active' : ''}`}
-        disabled={!isActive || isProcessing}
+        className={`navigator-button ${isActive && !paymentInfo?.paymentBlocked ? 'active' : ''}`}
+        disabled={!isActive || isProcessing || !!paymentInfo?.paymentBlocked}
         onClick={handleIntegratedPayment}
       >
         {paymentInfo ? `${formatNumber(animatedTotalAmount)}원 결제하기` : <><Skeleton variant='text' className='skeleton-navAmount' />원 결제하기</>}
