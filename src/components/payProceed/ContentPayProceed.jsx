@@ -9,6 +9,7 @@ import { getPaymentProceed } from '../../js/apis/contracts/contracts'
 import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 import '../../styles/payProceed/ContentPayProceed.css'
+import usePreSettlementEnabled from '../../js/hooks/usePreSettlementEnabled'
 import { calcPaymentFee } from '../../js/funtions/paymentFee'
 
 export default function ContentPayProceed({ onShowToast, onTotalAmountChange, onUsedPointsChange, paymentInfo, onPaymentInfoChange, onOpenCouponModal, onRefreshReady, onLoadError, onPendingContract }) {
@@ -85,6 +86,7 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
   const schedule = paymentInfo?.schedule ?? {}
   const amount = paymentInfo?.amount ?? {}
   const benefits = paymentInfo?.benefits ?? {}
+  const preSettlementEnabled = usePreSettlementEnabled()
   const preSettlement = paymentInfo?.preSettlement ?? {}
   const isPreSettlement = !!preSettlement.applicable
   const scheduleTypeText = schedule.type === 'auto' ? '자동 결제' : '일회성 결제'
@@ -336,8 +338,15 @@ export default function ContentPayProceed({ onShowToast, onTotalAmountChange, on
       </div>
 
       <div className='content-footer'>
-        <p className='footer-text'>선정산 서비스를 통해 주말·공휴일·연휴에도 당일 결제·당일 송금이 가능합니다.</p>
-        <p className='footer-text'>선정산 수수료 +1.0%가 포함되며, 결제 진행 중 선정산 서비스 적용 시간이 되면, 기존 결제가 자동 취소되고 재결제가 진행됩니다.</p>
+        {paymentInfo?.paymentBlocked && (
+          <p className='footer-text' role='alert'>납부일 당일이거나 납부일까지 은행 영업일이 없어 지금은 결제할 수 없어요. 납부일 전 영업일까지 결제해 주세요.</p>
+        )}
+        {preSettlementEnabled && (
+          <>
+            <p className='footer-text'>선정산 서비스를 통해 주말·공휴일·연휴에도 당일 결제·당일 송금이 가능합니다.</p>
+            <p className='footer-text'>선정산 수수료 +1.0%가 포함되며, 결제 진행 중 선정산 서비스 적용 시간이 되면, 기존 결제가 자동 취소되고 재결제가 진행됩니다.</p>
+          </>
+        )}
       </div>
     </div>
   )

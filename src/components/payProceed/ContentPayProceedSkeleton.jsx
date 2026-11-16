@@ -121,8 +121,6 @@ export default function ContentPayProceedSkeleton() {
       </div>
 
       <div className='content-footer'>
-        <p className='footer-text'>선정산 서비스를 통해 주말·공휴일·연휴에도 당일 결제·당일 송금이 가능합니다.</p>
-        <p className='footer-text'>선정산 수수료 +1.0%가 포함되며, 결제 진행 중 선정산 서비스 적용 시간이 되면, 기존 결제가 자동 취소되고 재결제가 진행됩니다.</p>
       </div>
     </SkeletonGroup>
   )

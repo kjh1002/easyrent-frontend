@@ -58,6 +58,11 @@ export default function NavigatorPayProceed({ isActive, totalAmount, paymentInfo
       return
     }
 
+    if (paymentInfo.paymentBlocked) {
+      onShowToast?.('납부일 전 영업일까지만 결제할 수 있어요.')
+      return
+    }
+
     // 당일 송금은 납부일 당일 23:30 마감 — 이후엔 당일 결제 불가
     const SAME_DAY_CUTOFF_MINUTES = 23 * 60 + 30
     if (

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import '../../styles/pay/FeePay.css'
 import { getMinFeeRateFromStorage, refreshMinFeeRate } from '../../js/funtions/minFeeRate'
 import { calcPaymentFee } from '../../js/funtions/paymentFee'
+import usePreSettlementEnabled from '../../js/hooks/usePreSettlementEnabled'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 
 const formatCurrency = (amount) => {
@@ -9,6 +10,7 @@ const formatCurrency = (amount) => {
 }
 
 export default function FeePay({ onOpenModal }) {
+  const preSettlementEnabled = usePreSettlementEnabled()
   const [minFeeRate, setMinFeeRate] = useState(null)
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function FeePay({ onOpenModal }) {
         </div>
         <div className='content-info'>
           <p className='info-title'>월세를 등록하고 내 수수료를 확인해 보세요</p>
-          <p className='info-description'>일반정산 기준이며, 선정산은 1.0%p가 추가돼요</p>
+          {preSettlementEnabled && <p className='info-description'>일반정산 기준이며, 선정산은 1.0%p가 추가돼요</p>}
           <p className='info-description'>쿠폰을 사용하면 수수료를 낮출 수 있어요</p>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react'
 
 import dotIcon from '@img/benefit/dotIcon.svg'
+import usePreSettlementEnabled from '../../js/hooks/usePreSettlementEnabled'
 
 import '../../styles/payInfo/FooterPayInfo.css'
 
 export default function FooterPayInfo() {
+  const preSettlementEnabled = usePreSettlementEnabled()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [openToLeft, setOpenToLeft] = useState(false)
   const detailWrapRef = useRef(null)
@@ -47,6 +49,7 @@ export default function FooterPayInfo() {
           <img className='payInfo-noticeIcon' src={dotIcon} alt="" />
           <p className='payInfo-noticeText'>결제 취소는 납부일 전날 23:00까지 가능해요. 납부일 당일 결제·송금 건은 취소할 수 없어요.</p>
         </div>
+        {preSettlementEnabled ? (
         <div className='payInfo-notice'>
           <img className='payInfo-noticeIcon' src={dotIcon} alt="" />
           <p className='payInfo-noticeText'>납부일에 임박해 결제하면 선정산이 적용돼 수수료가 올라갈 수 있어요. <span className='payInfo-detailWrap' ref={detailWrapRef}><button type='button' className='detail' onClick={() => (isModalOpen ? setIsModalOpen(false) : openModal())}>자세히 보기</button>{isModalOpen && (
@@ -59,6 +62,12 @@ export default function FooterPayInfo() {
             </div>
           )}</span></p>
         </div>
+        ) : (
+          <div className='payInfo-notice'>
+            <img className='payInfo-noticeIcon' src={dotIcon} alt="" />
+            <p className='payInfo-noticeText'>납부일 당일, 그리고 납부일까지 은행 영업일이 없는 주말·공휴일에는 결제할 수 없어요. 납부일 전 영업일까지 결제해 주세요.</p>
+          </div>
+        )}
       </div>
     </div>
   )

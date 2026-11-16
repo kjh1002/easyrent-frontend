@@ -5,9 +5,11 @@ import useAnimatedNumber from '../../js/hooks/useAnimatedNumber'
 
 import '../../styles/coupon/Fee.css'
 
+import usePreSettlementEnabled from '../../js/hooks/usePreSettlementEnabled'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 
 export default function Fee({ finalFeeRate = 2.9, hasCoupon = false }) {
+  const preSettlementEnabled = usePreSettlementEnabled()
   const displayRate = useAnimatedNumber(finalFeeRate, 300, 2)
 
   return (
@@ -19,7 +21,7 @@ export default function Fee({ finalFeeRate = 2.9, hasCoupon = false }) {
           <p className='info-value'>{formatFeePercent(displayRate)}%</p>
         </div>
         <span className='feeCard-description'>
-          {hasCoupon ? '쿠폰 할인이 적용된 수수료예요' : '일반정산 기본 수수료예요 (선정산은 +1.0%p)'}
+          {hasCoupon ? '쿠폰 할인이 적용된 수수료예요' : preSettlementEnabled ? '일반정산 기본 수수료예요 (선정산은 +1.0%p)' : '기본 수수료예요'}
         </span>
       </div>
     </div>

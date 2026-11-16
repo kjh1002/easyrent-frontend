@@ -274,6 +274,8 @@ export const getPaymentProceed = async (contractId) => {
       feeRate: data.preSettlementFeeRate != null ? Number(data.preSettlementFeeRate) : 1.0,
       fee: data.preSettlementFee != null ? Number(data.preSettlementFee) : 0,
     },
+    // 선정산이 꺼져 있어 지금은 결제할 수 없는 계약(당일 송금·납부일까지 영업일 없음)
+    paymentBlocked: !!data.paymentBlocked,
     userId: String(data.userId ?? data.tenantId ?? ''),
     orderId: data.orderId ?? `ORDER_${Date.now()}_${data.id}`,
   }
