@@ -324,8 +324,9 @@ export default function PayContract() {
           if (init?.thirdData) {
             const lessor = thirdData?.nameData?.lessorName ?? ''
             const initLessor = init.thirdData?.nameData?.lessorName ?? ''
-            const depositor = thirdData?.nameData?.depositorName ?? thirdData?.nameData?.lessorName ?? ''
-            const initDep = (init.thirdData?.nameData?.depositorName || init.thirdData?.nameData?.lessorName) ?? ''
+            const effectiveDepositor = n => (n?.isDifferentDepositor && n?.depositorName ? n.depositorName : n?.lessorName) ?? ''
+            const depositor = effectiveDepositor(thirdData?.nameData)
+            const initDep = effectiveDepositor(init.thirdData?.nameData)
             const bank = thirdData?.bankData?.selectedBank
             const initBank = init.thirdData?.bankData?.selectedBank
             const acc = thirdData?.bankData?.accountNumber ?? ''
