@@ -8,7 +8,7 @@ import { getUserFee } from '../../js/apis/user/fee'
 import { findBestFeeCoupon } from '../../js/funtions/minFeeRate'
 
 import iconHouse from '@img/home/house-icon.svg'
-import iconStore from '@img/home/store-icon.svg'
+import iconStore from '@img/home/building-icon.svg'
 import arrowWhite from '@img/pay/arrowWhite.svg'
 import iconCheckBlue from '@img/pay/iconCheckBlue.svg'
 

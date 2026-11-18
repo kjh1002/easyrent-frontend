@@ -7,9 +7,9 @@ import imgBannerBgWideGray from '@img/home/banner-bg-wide-gray.svg'
 import imgBannerBgWhite from '@img/home/banner-bg-white.svg'
 import imgBannerBgWideWhite from '@img/home/banner-bg-wide-white.svg'
 import imgHouseIcon from '@img/home/house-icon.svg'
-import imgStoreIcon from '@img/home/store-icon.svg'
+import imgStoreIcon from '@img/home/building-icon.svg'
 import imgHouseIconBlue from '@img/home/house-icon-blue.svg'
-import imgStoreIconBlue from '@img/home/store-icon-blue.svg'
+import imgStoreIconBlue from '@img/home/building-icon-blue.svg'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatFeePercent } from '../../js/funtions/format/currency'
 import { truncateMiddle } from '../../js/funtions/format/address'
@@ -234,7 +234,7 @@ export default function Banner({ addressId, paymentId, address, amount, nextPayD
                   ? (style.labelIconStore || imgStoreIcon)
                   : (style.labelIconHouse || imgHouseIcon)}
                 alt=''
-                className='label-icon'
+                className={`label-icon${category === 'store' ? ' is-store' : ''}`}
               />
               <span className='label-text' style={{ color: style.labelTextColor }}>
                 {addressDisplay}

@@ -1,7 +1,7 @@
 import AppImage from '../_common/AppImage.jsx'
 import Skeleton, { SkeletonGroup } from '../_common/Skeleton'
 import iconHouse from '@img/home/house-icon.svg'
-import iconStore from '@img/home/store-icon.svg'
+import iconStore from '@img/home/building-icon.svg'
 import '../../styles/payInfo/ContentPayInfo.css'
 
 /**

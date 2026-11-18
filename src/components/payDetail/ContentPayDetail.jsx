@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { getContractDetail } from '../../js/apis/contract'
 
 import iconHouse from '@img/home/house-icon.svg'
-import iconStore from '@img/home/store-icon.svg'
+import iconStore from '@img/home/building-icon.svg'
 import iconCheckBlue from '@img/signUp/check-circle-blue.svg'
 import ContentPayDetailSkeleton from './ContentPayDetailSkeleton'
 import '../../styles/payDetail/ContentPayDetail.css'

@@ -191,6 +191,11 @@
             height: 4.3vw;
           }
 
+            .label-icon.is-store {
+              width: 4.8vw;
+              height: 4.8vw;
+            }
+
           .label-text {
             font-family: 'Pretendard';
             font-weight: 600;
@@ -488,6 +493,11 @@
               width: 16px;
               height: 16px;
             }
+
+              .label-icon.is-store {
+                width: 18px;
+                height: 18px;
+              }
 
             .label-text {
               font-size: 12px;
