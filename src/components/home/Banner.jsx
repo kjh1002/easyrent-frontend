@@ -194,7 +194,7 @@ const BANNER_STATUS_STYLE = {
 
 const BANNER_STATUS_FALLBACK = BANNER_STATUS_STYLE.DRAFT
 
-export default function Banner({ addressId, paymentId, address, amount, nextPayDate, paymentDateLabel, isCorporate = false, isRecurring = false, feeRate, status, onShowToast }) {
+export default function Banner({ addressId, paymentId, address, amount, nextPayDate, paymentDateLabel, category, isRecurring = false, feeRate, status, onShowToast }) {
   const navigate = useNavigate()
   const maxLength = useAddressMaxLength()
   const style = BANNER_STATUS_STYLE[status] ?? BANNER_STATUS_FALLBACK
@@ -230,7 +230,7 @@ export default function Banner({ addressId, paymentId, address, amount, nextPayD
           <div className='content-top'>
             <div className='top-label'>
               <img
-                src={isCorporate
+                src={category === 'store'
                   ? (style.labelIconStore || imgStoreIcon)
                   : (style.labelIconHouse || imgHouseIcon)}
                 alt=''

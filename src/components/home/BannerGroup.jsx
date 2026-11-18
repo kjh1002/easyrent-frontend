@@ -6,7 +6,7 @@ import BannerLast from './BannerLast'
 import ToastFail from '../_common/ToastFail'
 import BannerGroupSkeleton from './BannerGroupSkeleton'
 import imgChevronRightBlue from '@img/home/chevron-right-blue.svg'
-import { getContracts, getDraftRent } from '../../js/apis/contracts/contracts'
+import { getContracts, getDraftRent, mapAliasToCategory } from '../../js/apis/contracts/contracts'
 import { touchSlide } from '../../js/funtions/animation/slideTransition'
 import { getMinFeeRateFromStorage } from '../../js/funtions/minFeeRate'
 import { formatNumberWithComma } from '../../js/funtions/format/currency'
@@ -27,11 +27,10 @@ const buildFormDraftEntry = (draft) => {
     amountNumber: 0,
     nextPayDate: '',
     paymentDateLabel: '',
-    isCorporate: !!draft.thirdData?.nameData?.isCorporation,
     isRecurring: !!draft.secondData?.dateSelection?.autoDay,
     status: 'FORM_DRAFT',
     stateChangedAt: draft.updatedAt ?? null,
-    category: null,
+    category: mapAliasToCategory(draft.secondData?.addressSelection?.alias),
   }
 }
 
@@ -161,7 +160,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
                   amount={addr.amount}
                   nextPayDate={addr.nextPayDate}
                   paymentDateLabel={addr.paymentDateLabel}
-                  isCorporate={addr.isCorporate}
+                  category={addr.category}
                   isRecurring={addr.isRecurring}
                   feeRate={displayFeeRate}
                   status={addr.transferFailed ? 'TRANSFER_FAILED' : addr.status}

@@ -4,7 +4,7 @@ import { getContractFileUrl } from '../contract'
 import { resolveBankId } from '../../../components/payContract/3rd/banks'
 import { calcPaymentFee } from '../../funtions/paymentFee'
 
-const mapAliasToCategory = (alias) => {
+export const mapAliasToCategory = (alias) => {
   const map = { home: 'house', store: 'store', etc: 'etc' }
   return map[alias] || 'house'
 }
