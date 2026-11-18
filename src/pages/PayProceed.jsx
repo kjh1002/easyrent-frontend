@@ -19,7 +19,9 @@ export default function PayProceed() {
   const { id } = useParams()
   const location = useLocation()
   // payDetail(계약 상세)에서 진입한 경우에만 뒤로가기를 payDetail 경로로, 그 외에는 홈(/)으로
-  const backUrl = location.state?.from ?? '/'
+  // 홈 배너는 from 에 경로가 아닌 플래그('home')를 싣는다 — 절대 경로일 때만 뒤로가기 경로로 쓴다
+  const from = location.state?.from
+  const backUrl = from?.startsWith('/') ? from : '/'
   const [toastTrigger, setToastTrigger] = useState(0)
   const [toastText, setToastText] = useState(POINT_TOAST_TEXT)
 
