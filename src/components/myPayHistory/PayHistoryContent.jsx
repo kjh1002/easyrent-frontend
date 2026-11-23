@@ -21,6 +21,9 @@ const STATUS_LABEL = {
   cancelled: '취소',
 };
 
+// 취소 처리 중(PG 처리 대기)도 결제 취소와 같은 탭·같은 색으로 보여준다
+const isCancelStatus = (status) => status === 'cancelled' || status === 'cancel_requested'
+
 const CATEGORY_ICON = {
   home: iconHome,
   store: iconStore,
@@ -51,8 +54,8 @@ export default function PayHistoryContent({ filter = 'all' }) {
 
   const filteredList = historyList.filter((item) => {
     if (filter === 'all') return true
-    if (filter === 'complete') return ['completed', 'transferring', 'transferred', 'transfer_failed', 'cancel_requested'].includes(item.status)
-    if (filter === 'cancelled') return item.status === 'cancelled'
+    if (filter === 'complete') return ['completed', 'transferring', 'transferred', 'transfer_failed'].includes(item.status)
+    if (filter === 'cancelled') return isCancelStatus(item.status)
     return true
   })
 
@@ -78,7 +81,7 @@ export default function PayHistoryContent({ filter = 'all' }) {
         {filteredList.map((item) => (
           <Link
             key={item.id}
-            className={`historyList-container${item.status === 'cancelled' ? ' cancelled' : ''}`}
+            className={`historyList-container${isCancelStatus(item.status) ? ' cancelled' : ''}`}
             to={`/my/pay/history/${item.id}`}
           >
             <div className='container-image'>
