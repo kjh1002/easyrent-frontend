@@ -85,7 +85,7 @@ export const getPaymentHistoryRecent = async () => {
         paymentDay,
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
-        status: p.transferFailed ? 'transfer_failed' : p.cancelRequested ? 'cancel_requested' : resolveStatus(p.status, paymentDay, 'failed', transferredAt)
+        status: p.cancelRequested ? 'cancel_requested' : p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'failed', transferredAt)
       }
     })
   } catch (error) {
@@ -131,7 +131,7 @@ export const getPaymentHistoryAll = async (page = 0, size = 20) => {
         paymentType: def(p.payment_type, def(p.paymentType, null)),
         nextPaymentDate: def(p.next_payment_date, def(p.nextPaymentDate, null)),
         category: def(p.property_address_alias, def(p.propertyAddressAlias, 'home')),
-        status: p.transferFailed ? 'transfer_failed' : p.cancelRequested ? 'cancel_requested' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt)
+        status: p.cancelRequested ? 'cancel_requested' : p.transferFailed ? 'transfer_failed' : resolveStatus(p.status, paymentDay, 'cancelled', transferredAt)
       }
     })
   } catch (error) {
