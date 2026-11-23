@@ -79,7 +79,7 @@ export default function PayHistory({ onOpenModal }) {
                     {item.status === 'transferring' && '송금중'}
                     {item.status === 'transferred' && '송금 완료'}
                     {item.status === 'transfer_failed' && '송금 실패'}
-                    {item.status === 'cancel_requested' && '취소 처리 중'}
+                    {item.status === 'cancel_requested' && '취소 접수'}
                     {item.status === 'failed' && '결제 취소'}
                   </span>
                 </div>

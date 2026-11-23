@@ -17,7 +17,7 @@ const STATUS_LABEL = {
   transferring: '송금중',
   transferred: '송금 완료',
   transfer_failed: '송금 실패',
-  cancel_requested: '취소 처리 중',
+  cancel_requested: '취소 접수',
   cancelled: '결제 취소',
 };
 
