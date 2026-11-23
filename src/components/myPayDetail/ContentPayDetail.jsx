@@ -83,7 +83,7 @@ export default function ContentPayDetail({ onCancelClick }) {
         <div className='payDetail-summaryTop'>
           <p className='payDetail-summaryAmount'>{formatAmount(detail.amount)}</p>
           <div className='payDetail-summaryBadge'>
-            <p className='payDetail-summaryBadgeText'>{cancelRequested ? '취소 처리 중' : STATUS_MAP[displayStatus]}</p>
+            <p className='payDetail-summaryBadgeText'>{cancelRequested ? '취소 접수' : STATUS_MAP[displayStatus]}</p>
           </div>
         </div>
         <p className='payDetail-summaryId'>{detail.paymentId}</p>
