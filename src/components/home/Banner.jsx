@@ -166,7 +166,7 @@ const BANNER_STATUS_STYLE = {
     titleInfoColor: 'var(--color-white)',
     titleTextColor: 'var(--color-white)',
     infoLabel: '임대인 계좌를 확인해 주세요',
-    buttonText: '계좌 수정하기',
+    buttonText: '계좌수정',
     buttonBgColor: 'var(--color-gray-650)',
     borderColor: 'var(--color-gray-650)',
     buttonLink: ({ addressId }) => `/pay/contract/detail/${addressId}`,
@@ -196,7 +196,7 @@ const BANNER_STATUS_STYLE = {
 BANNER_STATUS_STYLE.TRANSFER_FAILED_UNCANCELLED = {
   ...BANNER_STATUS_STYLE.TRANSFER_FAILED,
   infoLabel: '결제를 먼저 취소해 주세요',
-  buttonText: '결제 취소하기',
+  buttonText: '결제취소',
   buttonLink: ({ paymentId }) => `/my/pay/history/${paymentId}`,
 }
 
