@@ -38,6 +38,7 @@ export const getContracts = async () => {
         isRecurring: !!c.isRecurring,
         status: c.status ?? 'REGISTERED',
         transferFailed: !!c.transferFailed,
+        cancelRequiredPaymentId: c.cancelRequiredPaymentId ?? null,
         stateChangedAt: c.stateChangedAt ?? null,
         category: mapAliasToCategory(c.propertyAddressAlias),
       })),
@@ -288,6 +289,7 @@ export const getContractDetail = async (contractId) => {
     isUnderReview: data.status === 'DRAFT' || data.status === 'REVIEW_PENDING',
     status: data.status,
     transferFailed: !!data.transferFailed,
+    cancelRequiredPaymentId: data.cancelRequiredPaymentId ?? null,
     rejectReason: data.rejectReason ?? null,
     tenant: {
       name: data.tenantName ?? '',

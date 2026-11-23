@@ -155,7 +155,9 @@ export default function ContentPayInfo({ category, onShowToast }) {
         <div className='container-main'>
           {payInfo.transferFailed && (
             <p className='info-text' style={{ color: 'var(--color-error)', marginBottom: 8 }}>
-              입력하신 임대인 계좌로 송금하지 못했어요. 결제 취소 후 계좌 정보를 수정해 주세요.
+              {payInfo.cancelRequiredPaymentId
+                ? '입력하신 임대인 계좌로 송금하지 못했어요. 결제 취소 후 계좌 정보를 수정해 주세요.'
+                : '입력하신 임대인 계좌로 송금하지 못했어요. 계좌 정보를 확인하고 수정해 주세요.'}
             </p>
           )}
           <div className='container-info'>
@@ -208,6 +210,11 @@ export default function ContentPayInfo({ category, onShowToast }) {
               상세보기
             </button>
             <button className='button-pay' onClick={() => {
+              // 송금 실패 건은 결제 취소가 먼저 — 취소 전에는 결제 상세로, 취소 후에는 계좌 수정으로
+              if (payInfo.cancelRequiredPaymentId) {
+                navigate(`/my/pay/history/${payInfo.cancelRequiredPaymentId}`)
+                return
+              }
               if (payInfo.transferFailed) {
                 navigate(`/pay/contract/detail/${id}`)
                 return
@@ -228,7 +235,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
               // payDetail(결제 정보)에서 진입했음을 표시 — proceed 헤더 뒤로가기 경로 분기용
               navigate(`/pay/proceed/${id}`, { state: { from: `/pay/${id}?category=${category}` } })
             }}>
-              {payInfo.transferFailed ? '계좌 수정하기' : '지금 결제하기'}
+              {payInfo.cancelRequiredPaymentId ? '결제 취소하기' : payInfo.transferFailed ? '계좌 수정하기' : '지금 결제하기'}
             </button>
           </div>
         </div>

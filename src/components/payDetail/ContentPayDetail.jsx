@@ -25,7 +25,7 @@ export default function ContentPayDetail({ id, category, onDeleteClick, onStatus
         const data = await getContractDetail(id);
         if (cancelled) return
         setDetail(data);
-        onStatusChange?.(data.status, data.transferFailed);
+        onStatusChange?.(data.status, data.transferFailed, data.cancelRequiredPaymentId);
       } catch (error) {
         if (import.meta.env.DEV) console.debug('[ContentPayDetail] 계약 상세 정보 조회 실패:', error);
         if (cancelled) return

@@ -155,7 +155,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
               <div className='banner-slide' key={addr.id}>
                 <Banner
                   addressId={addr.id}
-                  paymentId={addr.paymentId}
+                  paymentId={addr.cancelRequiredPaymentId ?? addr.paymentId}
                   address={addr.address}
                   amount={addr.amount}
                   nextPayDate={addr.nextPayDate}
@@ -163,7 +163,7 @@ export default function BannerGroup({ onOpenModal, minFeeRate: minFeeRateFromHom
                   category={addr.category}
                   isRecurring={addr.isRecurring}
                   feeRate={displayFeeRate}
-                  status={addr.transferFailed ? 'TRANSFER_FAILED' : addr.status}
+                  status={addr.cancelRequiredPaymentId ? 'TRANSFER_FAILED_UNCANCELLED' : addr.transferFailed ? 'TRANSFER_FAILED' : addr.status}
                   onShowToast={handleShowToast}
                 />
               </div>

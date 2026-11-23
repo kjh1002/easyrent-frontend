@@ -6,7 +6,7 @@ import iconBack from '@img/signUp/iconBack.svg'
 import '../../styles/_common/HeaderSimple.css'
 
 
-export default function HeaderSimplePayDetail({ title, contractId, category, status, transferFailed, onEditBlocked }) {
+export default function HeaderSimplePayDetail({ title, contractId, category, status, transferFailed, cancelRequiredPaymentId, onEditBlocked }) {
   const navigate = useNavigate()
 
   const handleBack = () => {
@@ -14,6 +14,11 @@ export default function HeaderSimplePayDetail({ title, contractId, category, sta
   }
 
   const handleEdit = () => {
+    // 송금 실패한 결제를 취소하기 전에는 수정 불가 — 취소 버튼이 있는 결제 상세로 보낸다
+    if (cancelRequiredPaymentId) {
+      navigate(`/my/pay/history/${cancelRequiredPaymentId}`)
+      return
+    }
     // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)·송금 완료(PAID) 후에는 수정 불가
     if (status === 'PAID' || ((status === 'SCHEDULED' || status === 'TRANSFERRING') && !transferFailed)) {
       onEditBlocked?.()

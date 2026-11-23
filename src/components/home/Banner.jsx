@@ -192,6 +192,14 @@ const BANNER_STATUS_STYLE = {
   },
 }
 
+// 송금 실패 후 아직 결제를 취소하지 않은 건 — 계좌 수정보다 결제 취소가 먼저
+BANNER_STATUS_STYLE.TRANSFER_FAILED_UNCANCELLED = {
+  ...BANNER_STATUS_STYLE.TRANSFER_FAILED,
+  infoLabel: '결제를 먼저 취소해 주세요',
+  buttonText: '결제 취소하기',
+  buttonLink: ({ paymentId }) => `/my/pay/history/${paymentId}`,
+}
+
 const BANNER_STATUS_FALLBACK = BANNER_STATUS_STYLE.DRAFT
 
 export default function Banner({ addressId, paymentId, address, amount, nextPayDate, paymentDateLabel, category, isRecurring = false, feeRate, status, onShowToast }) {

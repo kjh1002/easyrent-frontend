@@ -11,6 +11,12 @@ export default function NavigatorContractDetail({ isUnderReview, onShowToast, co
   const handleEdit = async () => {
     if (!contractData) return
 
+    // 송금 실패한 결제를 취소하기 전에는 수정 불가 — 취소 버튼이 있는 결제 상세로 보낸다
+    if (contractData.cancelRequiredPaymentId) {
+      navigate(`/my/pay/history/${contractData.cancelRequiredPaymentId}`)
+      return
+    }
+
     // 결제 완료 후 송금 완료 전(SCHEDULED, TRANSFERRING)·송금 완료(PAID) 후에는 수정 불가
     if (contractData.status === 'PAID' || ((contractData.status === 'SCHEDULED' || contractData.status === 'TRANSFERRING') && !contractData.transferFailed)) {
       onEditBlocked?.()
