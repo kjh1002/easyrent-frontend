@@ -19,11 +19,12 @@ const STATUS_INFO_MAP = {
   completed: '결제가 완료되었어요. 납부일이 되면 집주인에게 송금해 드릴게요',
   transferring: '오늘 집주인에게 월세를 송금해 드릴게요',
   transferred: '결제하신 월세를 집주인에게 송금 완료했어요',
-  transfer_failed: '입력하신 임대인 계좌로 송금하지 못했어요. 월세 정보에서 계좌를 확인하고 수정해 주세요',
+  transfer_failed: '입력하신 임대인 계좌로 송금하지 못했어요. 결제 취소 후 월세 정보에서 계좌를 수정해 주세요',
 }
 
 const CANCEL_BUTTON_MAP = {
   completed: { label: '결제 취소', disabled: false },
+  transfer_failed: { label: '결제 취소', disabled: false },
   transferring: { label: '취소 불가', disabled: true },
   cancelled: { label: '결제 취소 완료', disabled: true },
 }
@@ -69,7 +70,7 @@ export default function ContentPayDetail({ onCancelClick }) {
   const cancelRequested = detail.cancelRequested && !isCancelled
   const cancelButton = cancelRequested
     ? { label: '취소 처리 중', disabled: true }
-    : displayStatus === 'completed' && detail.cancelable === false
+    : (displayStatus === 'completed' || displayStatus === 'transfer_failed') && detail.cancelable === false
       ? CANCEL_BUTTON_MAP.transferring
       : CANCEL_BUTTON_MAP[displayStatus]
   const statusInfo = cancelRequested ? CANCEL_REQUESTED_INFO : STATUS_INFO_MAP[displayStatus]
