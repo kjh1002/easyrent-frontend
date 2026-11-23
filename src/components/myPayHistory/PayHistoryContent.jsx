@@ -13,12 +13,12 @@ import '../../styles/myPayHistory/PayHistoryContent.css'
 import { Link } from 'react-router-dom'
 
 const STATUS_LABEL = {
-  completed: '완료',
+  completed: '결제 완료',
   transferring: '송금중',
   transferred: '송금 완료',
   transfer_failed: '송금 실패',
   cancel_requested: '취소 처리 중',
-  cancelled: '취소',
+  cancelled: '결제 취소',
 };
 
 // 취소 처리 중(PG 처리 대기)도 결제 취소와 같은 탭·같은 색으로 보여준다
