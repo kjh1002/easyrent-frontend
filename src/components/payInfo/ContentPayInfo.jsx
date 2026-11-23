@@ -155,7 +155,7 @@ export default function ContentPayInfo({ category, onShowToast }) {
         <div className='container-main'>
           {payInfo.transferFailed && (
             <p className='info-text' style={{ color: 'var(--color-error)', marginBottom: 8 }}>
-              입력하신 임대인 계좌로 송금하지 못했어요. 계좌 정보를 확인하고 수정해 주세요.
+              입력하신 임대인 계좌로 송금하지 못했어요. 결제 취소 후 계좌 정보를 수정해 주세요.
             </p>
           )}
           <div className='container-info'>
