@@ -13,7 +13,6 @@ export const withdrawUser = async (reason) => {
       success: true,
       message: response.data?.message || '회원 탈퇴가 완료되었습니다.',
       deletedAt: response.data?.deletedAt,
-      recoverableUntil: response.data?.recoverableUntil,
     };
   } catch (error) {
     console.error('탈퇴 실패:', error);

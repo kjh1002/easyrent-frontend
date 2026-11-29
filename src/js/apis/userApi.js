@@ -53,15 +53,6 @@ export const withdraw = async (data) => {
 };
 
 /**
- * 회원 복구 (탈퇴 후 30일 이내)
- * @param {object} data { email }
- */
-export const restore = async (data) => {
-    const response = await apiClient.post('/api/v1/users/restore', data);
-    return response.data;
-};
-
-/**
  * 내 추천인 코드 조회
  */
 export const getReferral = async () => {

@@ -46,7 +46,7 @@ export default function FooterWithdraw() {
         </div>
         <div className='withdraw-notice'>
           <img className='withdraw-noticeIcon' src={dotIcon} alt="" />
-          <p className='withdraw-noticeText highlight'>탈퇴하면 계정을 다시 사용할 수 없으며, 회원 정보는 30일 후 파기됩니다</p>
+          <p className='withdraw-noticeText highlight'>탈퇴하면 계정을 다시 사용할 수 없으며, 회원 정보는 즉시 파기됩니다</p>
         </div>
         <div className='withdraw-notice'>
           <img className='withdraw-noticeIcon' src={dotIcon} alt="" />

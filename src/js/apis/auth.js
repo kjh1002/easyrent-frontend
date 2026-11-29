@@ -48,20 +48,10 @@ export const validateWithdrawal = async () => {
 /**
  * 회원탈퇴
  * @param {string} reason - 탈퇴 사유
- * @returns {Promise<{message: string, deletedAt: string, recoverableUntil: string}>}
+ * @returns {Promise<{message: string, deletedAt: string}>}
  */
 export const withdraw = async (reason) => {
     const response = await apiClient.post('/api/v1/users/withdrawal', { reason });
-    return response.data;
-};
-
-/**
- * 계정 복구 (탈퇴 후 30일 이내, SMS 인증 필수)
- * @param {object} data - { phone: string, verifyToken: string }
- * @returns {Promise<{message: string, user: object}>}
- */
-export const restoreAccount = async (data) => {
-    const response = await apiClient.post('/api/v1/users/restore', data);
     return response.data;
 };
 
