@@ -52,6 +52,10 @@ export default function FooterWithdraw() {
           <img className='withdraw-noticeIcon' src={dotIcon} alt="" />
           <p className='withdraw-noticeText'>결제·송금 기록은 관련 법령에 따라 5년간 보관한 뒤 파기됩니다</p>
         </div>
+        <div className='withdraw-notice'>
+          <img className='withdraw-noticeIcon' src={dotIcon} alt="" />
+          <p className='withdraw-noticeText'>부정이용 방지를 위해 휴대폰 번호를 되돌릴 수 없게 변환한 값만 1년간 보관한 뒤 파기하며, 이 기간에는 같은 번호로 다른 소셜 계정 가입이 제한됩니다</p>
+        </div>
       </div>
     </div>
   )
